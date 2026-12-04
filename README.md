@@ -16,6 +16,13 @@ Wholesale truck, trailer, OTR, forklift, farm, used and retread tires from Easte
 | Promises (minimum order, reply time) | `src/site.ts` → `PROMISES` |
 | More sizes | `src/catalog.ts` → `TIRES` |
 
+## Cloudflare setup (done Dec 4, 2026)
+- Zone easterntiresco.com on Cloudflare (nameservers betty/rayden.ns.cloudflare.com, set at name.com). Always Use HTTPS on.
+- Worker `easterntires` builds from `beltus78/easterntires` `main` (deploy command `npx wrangler deploy`); custom domains easterntiresco.com + www.
+- D1 `easterntires` (id aedc960d-47eb-44d8-b39a-209926102e69).
+- Email Sending onboarded: the site sends from quotes@. Incoming sales@ mail: Zoho Mail Free mailbox (to be created; then add Zoho's MX/SPF/DKIM records in Cloudflare DNS).
+- Search Console verified (DNS TXT — keep it), sitemap submitted.
+
 ## See quote requests
 Cloudflare dashboard → Storage & databases → D1 → `easterntires` → Console:
 ```

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "easterntires",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": false },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "easterntires", "database_id": "aedc960d-47eb-44d8-b39a-209926102e69", "migrations_dir": "migrations" }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SALES_EMAIL": "sales@easterntiresco.com",
+    "EMAIL_FROM": "Eastern Tires <quotes@easterntiresco.com>"
+  },
+  "observability": { "enabled": true }
+}

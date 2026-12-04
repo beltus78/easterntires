@@ -1,0 +1,191 @@
+import { BRANDS, BY_SLUG, CATS, MACHINES, TIRES } from "./catalog";
+import { GUIDES } from "./guides";
+import { esc, layout, setVerify, type Page } from "./html";
+import * as P from "./pages";
+import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, STATE_CODES, addressLine, type PayMethod } from "./site";
+
+export interface Env {
+  ASSETS: Fetcher;
+  DB: D1Database;
+  EMAIL?: SendEmail; // Cloudflare Email Sending binding (optional)
+  SALES_EMAIL: string;
+  EMAIL_FROM: string;
+  GOOGLE_SITE_VERIFICATION?: string;
+  BING_SITE_VERIFICATION?: string;
+}
+const SEC = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "SAMEORIGIN",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "strict-transport-security": "max-age=31536000",
+};
+const html = (pg: Page, status = 200) => new Response(layout(pg), { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", ...SEC } });
+const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", ...SEC } });
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
+    const path = url.pathname;
+    if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
+    setVerify({ google: env.GOOGLE_SITE_VERIFICATION, bing: env.BING_SITE_VERIFICATION });
+
+    if (req.method === "POST") {
+      if (path === "/api/quote") return quoteReq(req, env);
+      if (path === "/api/contact") return contactMsg(req, env);
+      return json({ ok: false }, 405);
+    }
+    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thanks\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (path === "/sitemap.xml") return sitemap();
+    if (/\.[a-z0-9]+$/i.test(path)) return env.ASSETS.fetch(req);
+    const pg = route(path, url);
+    return pg ? html(pg) : html(P.notFound(), 404);
+  },
+};
+
+function route(path: string, url: URL): Page | null {
+  switch (path) {
+    case "/": return P.home();
+    case "/tires": return P.tiresAll();
+    case "/brands": return P.brands();
+    case "/equipment": return P.equipment();
+    case "/quote": return P.quote();
+    case "/thanks": return P.thanks((url.searchParams.get("n") ?? "").replace(/[^A-Z0-9-]/g, "").slice(0, 30));
+    case "/how-to-order": return P.howToOrder();
+    case "/shipping": return P.shipping();
+    case "/size-guide": return P.sizeGuide();
+    case "/faq": return P.faq();
+    case "/about": return P.about();
+    case "/contact": return P.contact();
+    case "/terms": return P.terms();
+    case "/privacy": return P.privacy();
+    case "/guides": return P.guides();
+  }
+  let m;
+  if ((m = path.match(/^\/tires\/([a-z0-9-]+)$/))) return P.category(m[1]!);
+  if ((m = path.match(/^\/tire\/([a-z0-9-]+)$/))) return P.tire(m[1]!);
+  if ((m = path.match(/^\/brands\/([a-z0-9-]+)$/))) return P.brand(m[1]!);
+  if ((m = path.match(/^\/equipment\/([a-z0-9-]+)$/))) return P.machine(m[1]!);
+  if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
+  return null;
+}
+
+// ---------- sitemap ----------
+const CONTENT_UPDATED = "2026-12-04";
+function sitemap() {
+  const u = (p: string, d = CONTENT_UPDATED) => [p, d] as [string, string];
+  const pages: [string, string][] = [
+    ...["/", "/tires", "/brands", "/equipment", "/quote", "/how-to-order", "/shipping", "/size-guide", "/faq", "/about", "/contact"].map((p) => u(p)),
+    ...CATS.map((c) => u(`/tires/${c.slug}`)),
+    ...TIRES.map((t) => u(`/tire/${t.slug}`)),
+    ...BRANDS.map((b) => u(`/brands/${b.slug}`)),
+    ...MACHINES.map((m) => u(`/equipment/${m.slug}`)),
+    u("/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!),
+    ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
+  ];
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
+    { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
+}
+
+// ---------- database (tables are created on first use; migrations/0001_init.sql has the same schema) ----------
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS quote_requests (id TEXT PRIMARY KEY, request_number TEXT NOT NULL UNIQUE, company TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, state TEXT NOT NULL, city TEXT NOT NULL, delivery TEXT NOT NULL, port TEXT, biz_type TEXT, payment TEXT, condition TEXT, order_size TEXT, brands TEXT, items TEXT NOT NULL, other TEXT, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`,
+  `CREATE TABLE IF NOT EXISTS contact_messages (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, topic TEXT, message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`,
+];
+let schemaReady = false;
+async function ensureSchema(env: Env) {
+  if (schemaReady) return;
+  await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+  schemaReady = true;
+}
+
+// ---------- forms ----------
+class UserError extends Error {}
+function v() {
+  const fail = (msg: string): never => { throw new UserError(msg); };
+  const str = (x: unknown, max: number, required = true) => {
+    const s = typeof x === "string" ? x.trim() : "";
+    if (required && !s) fail("Please fill in all required fields.");
+    if (s.length > max) fail("One of the fields is too long.");
+    return s;
+  };
+  const email = (x: unknown) => { const s = str(x, 200).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) fail("Please enter a valid email address."); return s; };
+  return { fail, str, email };
+}
+const one = <T extends string>(x: unknown, list: readonly T[], dflt: T): T => (list.includes(x as T) ? (x as T) : dflt);
+const ymd = () => new Date().toISOString().slice(2, 10).replace(/-/g, "");
+const rnd = () => crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36).toUpperCase().padStart(6, "0").slice(0, 5);
+const handle = (env: Env, fn: () => Promise<Response>) => ensureSchema(env).then(fn).catch((e) => {
+  if (e instanceof UserError) return json({ ok: false, error: e.message }, 400);
+  console.error(e);
+  return json({ ok: false, error: `Something went wrong. Please try again or email ${SITE.email}.` }, 500);
+});
+
+async function quoteReq(req: Request, env: Env) {
+  return handle(env, async () => {
+    const d = (await req.json()) as Record<string, unknown>;
+    if (d["website"]) return json({ ok: true, requestNumber: "ET-OK" });
+    const c = v();
+    const r = {
+      company: c.str(d["company"], 160), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40),
+      state: c.str(d["state"], 2).toUpperCase(), city: c.str(d["city"], 120),
+      delivery: one(d["delivery"], ["port", "door", "unsure"] as const, "port"), port: one(d["port"], ["", ...PORTS], ""),
+      biz: one(d["bizType"], BIZ, "Other"), payment: one(d["payment"], PAY, "wire") as PayMethod,
+      condition: c.str(d["condition"], 60, false), orderSize: one(d["orderSize"], ORDER_SIZES, "Not sure yet"),
+      brands: c.str(d["brands"], 200, false) || null, other: c.str(d["other"], 3000, false) || null, message: c.str(d["message"], 2000, false) || null,
+    };
+    if (!STATE_CODES.includes(r.state)) c.fail("Please choose your US state. We ship to buyers in the United States only.");
+    const raw = (d["items"] && typeof d["items"] === "object" ? d["items"] : {}) as Record<string, unknown>;
+    const items = Object.entries(raw).map(([slug, q]) => {
+      const t = BY_SLUG.get(slug); const qty = Math.floor(Number(q));
+      if (!t || !(qty >= 1 && qty <= 20000)) return null;
+      return { slug: t.slug, name: t.name, size: t.size, cond: t.cond, qty };
+    }).filter((x): x is NonNullable<typeof x> => !!x).slice(0, 60);
+    if (!items.length && !r.other) c.fail("Please add at least one tire to your list, or type the sizes you need.");
+
+    const n = `ET-${ymd()}-${rnd()}`;
+    await env.DB.prepare(`INSERT INTO quote_requests (id, request_number, company, name, email, phone, state, city, delivery, port, biz_type, payment, condition, order_size, brands, items, other, message) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+      .bind(crypto.randomUUID(), n, r.company, r.name, r.email, r.phone, r.state, r.city, r.delivery, r.port || null, r.biz, r.payment, r.condition || null, r.orderSize, r.brands, JSON.stringify(items), r.other, r.message).run();
+
+    const table = items.length ? `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #E3DCCB"><td>${esc(i.name)} <span style="color:#6B6B6B">(${esc(i.cond)})</span></td><td align="right"><b>${i.qty.toLocaleString("en-US")}</b> tires</td></tr>`).join("")}</table>` : "";
+    const deliv = r.delivery === "door" ? `Door delivery to ${r.city}, ${r.state}` : r.delivery === "port" ? `Port / rail ramp${r.port ? `: ${r.port}` : " nearest to " + r.city + ", " + r.state}` : `Not sure — advise (${r.city}, ${r.state})`;
+    await Promise.all([
+      sendEmail(env, env.SALES_EMAIL, `Quote request ${n} — ${r.company} (${r.city}, ${r.state}) — ${r.orderSize}`,
+        mail("New quote request", fields([["Request", n], ["Company", r.company], ["Contact", r.name], ["Email", r.email], ["Phone / WhatsApp", r.phone], ["Business type", r.biz], ["Delivery", deliv], ["Order size", r.orderSize], ["Condition", r.condition], ["Brands", r.brands], ["Preferred payment", PAY_LABEL[r.payment]], ["Other sizes / details", r.other], ["Message", r.message]]) + table +
+          `<p style="margin-top:16px">Next step: reply with the written quote (tires, brand/model, price, pallet or container plan, freight, what's included, payment terms, validity). Reference: ${n}.</p>`), r.email),
+      sendEmail(env, r.email, `We received your tire quote request ${n} — ${SITE.name}`,
+        mail("Thank you — your quote request is in", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your quote request <b>${n}</b> for ${esc(r.company)}.</p>${table}${r.other ? `<p><b>Other sizes / details:</b> ${esc(r.other)}</p>` : ""}
+<p><b>Delivery:</b> ${esc(deliv)}</p><p>Within ${PROMISES.replyHours} we'll email your written quote: prices, brand and model, the pallet or container plan and freight to your port or yard. Nothing is charged until you accept it.</p>
+<p style="font-size:13px">Only pay to payment details sent from ${SITE.email}. We never ask for card numbers, passwords or one-time codes.</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
+    ]);
+    return json({ ok: true, requestNumber: n });
+  });
+}
+
+async function contactMsg(req: Request, env: Env) {
+  return handle(env, async () => {
+    const d = (await req.json()) as Record<string, unknown>;
+    if (d["website"]) return json({ ok: true });
+    const c = v();
+    const m = { name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40, false) || null, topic: c.str(d["topic"], 60, false) || null, message: c.str(d["message"], 3000) };
+    await env.DB.prepare("INSERT INTO contact_messages (id, name, email, phone, topic, message) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(), m.name, m.email, m.phone, m.topic, m.message).run();
+    await sendEmail(env, env.SALES_EMAIL, `Website message: ${m.topic ?? "General"} — ${m.name}`, mail("New contact message", fields([["Name", m.name], ["Email", m.email], ["Phone", m.phone], ["Topic", m.topic], ["Message", m.message]])), m.email);
+    return json({ ok: true });
+  });
+}
+
+const fields = (rows: [string, unknown][]) => rows.filter(([, x]) => x != null && x !== "").map(([k, x]) => `<p style="margin:0 0 6px"><b>${esc(k)}:</b> ${esc(x)}</p>`).join("");
+const mail = (title: string, body: string) => `<!doctype html><html lang="en"><body style="margin:0;background:#F4F1EA;font-family:Arial,Helvetica,sans-serif;color:#1B1D22">
+<div style="max-width:620px;margin:0 auto;background:#fff"><div style="background:#14161B;padding:18px 24px;border-bottom:4px solid #D9A521"><p style="margin:0;font:800 22px Arial,sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase">Eastern <span style="color:#D9A521">Tires</span></p></div>
+<div style="padding:24px"><h1 style="font:700 22px Arial,sans-serif;margin:0 0 14px">${esc(title)}</h1>${body}<hr style="border:none;border-top:1px solid #E3DCCB;margin:22px 0">
+<p style="font-size:12px;color:#6B6B6B">${esc(SITE.company)} · ${esc(addressLine())} · ${SITE.email} · ${SITE.url}</p></div></div></body></html>`;
+
+async function sendEmail(env: Env, to: string, subject: string, htmlBody: string, replyTo?: string) {
+  const text = htmlBody.replace(/<(br|\/p|\/tr|\/h1|hr)[^>]*>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\n{3,}/g, "\n\n").trim();
+  const fm = env.EMAIL_FROM.match(/^(.*?)\s*<([^>]+)>$/);
+  const from = fm ? { name: fm[1]!.trim(), email: fm[2]!.trim() } : env.EMAIL_FROM;
+  if (!env.EMAIL) { console.warn(`Email not sent (no EMAIL binding): ${subject}`); return false; }
+  try { await env.EMAIL.send({ from, to, subject, html: htmlBody, text, ...(replyTo ? { replyTo } : {}) }); return true; }
+  catch (e) { console.error(`Email Sending failed: ${(e as Error).message} — ${subject}`); return false; }
+}

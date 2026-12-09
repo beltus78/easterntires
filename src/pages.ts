@@ -131,13 +131,50 @@ export function tiresAll(): P {
     body: listBody(TIRES, "", "All tires", "Truck, trailer, OTR, forklift, farm, used and retread tires — shipped from Thailand to US buyers by the pallet or container."),
   };
 }
+// Extra buying-guide content for category pages (markdown + FAQ). General facts only — no prices, stock or transit promises.
+const CAT_MORE: Record<string, { md: string; qa: [string, string][] }> = {
+  "forklift-industrial-tires": {
+    md: `## Pneumatic, solid or cushion — which forklift tire?
+- **Air pneumatic** — air-filled, with a deep industrial lug. The smoothest ride for outdoor yards, gravel and uneven ground, but they can puncture.
+- **Solid pneumatic** — solid rubber built to fit the same rims as pneumatic sizes (6.50-10, 7.00-12, 28x9-15…). No flats, longer wear and good stability; the usual upgrade for yards with nails, glass or scrap.
+- **Press-on (cushion)** — smooth or lightly treaded bands pressed onto a steel hub, sized like 21x7x15. They suit cushion-tire forklifts on smooth indoor floors and don't swap with pneumatic sizes. Ask us if you need cushion sizes.
+- **Non-marking** — grey or white compounds for food, pharma and retail floors, in pneumatic and solid versions.
+
+## Common forklift sizes by truck capacity
+
+| Truck capacity (approx.) | Drive axle | Steer axle |
+|---|---|---|
+| 1.5–2.5 ton (3,000–5,000 lb) | 6.50-10 · 21x8-9 | 5.00-8 · 18x7-8 |
+| 2.5–3.5 ton (5,000–7,000 lb) | 7.00-12 · 28x9-15 | 6.00-9 · 6.50-10 |
+| 4–5 ton (8,000–10,000 lb) | 250-15 · 300-15 | 7.00-12 |
+| 7–10 ton (15,000–22,000 lb) | 8.25-15 · 300-15 · 9.00-20 | 8.25-15 |
+
+These are typical pairings only — always read the size on the sidewall or the truck's data plate, because makes and masts differ.
+
+## How to find your forklift tire size
+- **Read the sidewall** — the size is molded on it (e.g. **28x9-15** or **8.15-15**; both can appear on the same tire).
+- **Check the type** (air pneumatic, solid pneumatic or press-on). The rim tells you: split or multi-piece rims take pneumatic-size tires; a smooth steel band takes press-on.
+- **List drive and steer separately** — they are often different sizes.
+- **Send the sizes, type and quantity** on the [quote form](/quote). Pallets can mix forklift, telehandler and truck tires.
+
+## Telehandler and rough-terrain forklift tires
+Telehandlers run larger industrial sizes such as 405/70-24, 400/70-20 and 12.5/80-18, usually with an industrial (MPT or R4) tread. See tires for [Manitou](/equipment/manitou) and [JCB](/equipment/jcb) machines, or read the [tire size guide](/size-guide).`,
+    qa: [
+      ["Is 28x9-15 the same as 8.15-15?", "Yes. 28x9-15 and 8.15-15 are two ways of marking the same forklift tire size, and the tires swap on the same rim."],
+      ["Can I replace air pneumatic forklift tires with solid tires?", "Usually yes — solid pneumatic tires are made in the same sizes to fit the same rims. They don't go flat but ride firmer. Press-on cushion tires are different and need a press-on hub."],
+      ["What is the minimum order for forklift tires?", `The minimum is ${PROMISES.minOrder}. Forklift tires are small, so one pallet holds many — and you can mix sizes and add truck or OTR tires.`],
+      ["Do you supply non-marking forklift tires?", "Yes, non-marking compounds can be quoted in common pneumatic and solid sizes. Note 'non-marking' and the size on your quote request."],
+    ],
+  },
+};
 export function category(slug: string): P | null {
   const c = CAT_BY.get(slug); if (!c) return null;
   const items = TIRES.filter((t) => t.cat === slug);
+  const more = CAT_MORE[slug];
   return {
     path: `/tires/${slug}`, title: c.title, rawTitle: true, description: c.intro, image: SITE.url + img(c.img),
-    jsonLd: [listLd(c.name, items), crumbLd([["/tires", "Tires"], [`/tires/${slug}`, c.name]])], scriptData: { tires: quoteData() },
-    body: listBody(items, slug, c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p></div>`),
+    jsonLd: [listLd(c.name, items), ...(more ? [faqLd(more.qa)] : []), crumbLd([["/tires", "Tires"], [`/tires/${slug}`, c.name]])], scriptData: { tires: quoteData() },
+    body: listBody(items, slug, c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}</div>`),
   };
 }
 
@@ -195,18 +232,48 @@ export function brands(): P {
 <p class="note">All brand names are trademarks of their respective owners and are used only to describe the tires we can supply. Eastern Tires is an independent supplier and is not affiliated with, authorized by or sponsored by these manufacturers.</p></div></section>${ctaBand("Need a brand that isn't listed?", "Tell us the brand, size and quantity — we check availability and quote it.")}`,
   };
 }
+const CAT_WORD: Record<string, string> = {
+  "truck-tires": "Truck", "trailer-tires": "Trailer", "otr-tires": "OTR", "forklift-industrial-tires": "Forklift",
+  "agricultural-tires": "Farm", "used-retread-tires": "Retread",
+};
+const CAT_MACHINES: Record<string, string[]> = {
+  "truck-tires": ["mack", "volvo", "dump-trucks"], "trailer-tires": ["trailers"], "otr-tires": ["caterpillar", "komatsu", "bomag"],
+  "forklift-industrial-tires": ["forklifts", "manitou"], "agricultural-tires": ["tractors"], "used-retread-tires": ["trailers"],
+};
+const joinAnd = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")}${xs.length > 2 ? "," : ""} and ${xs.at(-1)}`;
 export function brand(slug: string): P | null {
   const b = BRAND_BY.get(slug); if (!b) return null;
-  const pop = ["295-75r22-5-drive", "11r22-5-drive", "295-75r22-5-trailer", "385-65r22-5-wide-base", "20-5-25-loader", "18-4-38-tractor"].map((s) => BY_SLUG.get(s)!);
+  const cats = b.focus.map((c) => CAT_BY.get(c)!).filter(Boolean);
+  // Popular sizes: the first New tires of each focus category, round-robin, up to 6.
+  const pools = cats.map((c) => TIRES.filter((t) => t.cat === c.slug && t.cond === "New"));
+  const pop: Tire[] = [];
+  for (let i = 0; pop.length < 6 && i < 6; i++) for (const p of pools) { const t = p[i]; if (t && pop.length < 6) pop.push(t); }
+  const words = joinAnd(b.focus.map((c) => CAT_WORD[c] ?? ""));
+  const ms = [...new Set(b.focus.flatMap((c) => CAT_MACHINES[c] ?? []))].map((m) => MACHINE_BY.get(m)!).filter(Boolean);
+  const alts = BRANDS.filter((x) => x.slug !== slug && x.focus[0] === b.focus[0]).slice(0, 5);
+  const sizes = pop.slice(0, 3).map((t) => t.size);
+  const qa: [string, string][] = [
+    [`Can I order ${b.name} ${pop[0]?.size ?? ""} tires by the pallet?`.replace("  ", " "), `Yes. The minimum order is ${PROMISES.minOrder}, and ${b.name} sizes can be mixed with other sizes and brands on the same pallet or in the same container. Availability of each ${b.name} size changes, so your quote names the exact model.`],
+    [`What if the ${b.name} size I need is not available?`, `We tell you in the quote and, if you want, offer an equivalent size from another brand — for example ${joinAnd(alts.slice(0, 2).map((x) => x.name)) || "a comparable brand"}. You choose; nothing is swapped without your approval.`],
+    [`Are you an authorized ${b.name} dealer?`, `No. Eastern Tires is an independent supplier based in Chonburi, Thailand. ${b.name} is a trademark of its owner; we use the name only to describe the tires we can quote. Warranty terms, if any, are stated in your quote.`],
+  ];
+  const tw = words.replace(/,? and /, " & ");
+  const bn = b.name.replace(/ Tires$/, "");
+  const title = `${bn} ${tw} Tires — Wholesale USA`;
   return {
-    path: `/brands/${slug}`, title: `${b.name} Truck & OTR Tires — Wholesale Quotes`,
-    description: `Request wholesale quotes for ${b.name} tires in the US: truck, trailer and off-road sizes by the pallet or container from Eastern Tires.`,
-    jsonLd: [crumbLd([["/brands", "Brands"], [`/brands/${slug}`, b.name]])],
-    body: `<section class="page-h"><div class="wrap">${crumbs([["/brands", "Brands"], [`/brands/${slug}`, b.name]])}<h1 class="h1">${esc(b.name)} tires</h1>
-<p class="lead">${esc(b.name)} (${esc(b.origin)}) — ${esc(b.note)}. Tell us the ${esc(b.name)} size and model you need and we'll quote it with freight to your US port or yard.</p></div></section>
-<section class="sec tight"><div class="wrap"><div class="sec-h"><h2 class="h2">Popular sizes to ask about</h2></div><div class="grid" data-stagger>${pop.map((t) => card(t)).join("")}</div>
-<div class="prose" data-reveal><h2>How to order ${esc(b.name)} tires</h2><ul><li>Add the sizes to your quote list, or type "${esc(b.name)}" with the size and model on the <a href="/quote">quote form</a>.</li><li>We confirm availability and, if a size is short, offer an equivalent from another brand — you choose.</li><li>Minimum order ${esc(PROMISES.minOrder)}; mixed containers welcome.</li></ul>
-<p class="note">${esc(b.name)} is a trademark of its owner. Eastern Tires is an independent supplier and is not affiliated with or authorized by ${esc(b.name)}.</p></div></div></section>${ctaBand()}`,
+    path: `/brands/${slug}`, title: title.length > 65 ? `${bn} ${tw} Tires` : title,
+    description: `Wholesale ${b.name} ${words.toLowerCase().replace("otr", "OTR")} tires for US buyers: ${sizes.join(", ")} and more, by the pallet or container. Request a quote.`,
+    jsonLd: [faqLd(qa), crumbLd([["/brands", "Brands"], [`/brands/${slug}`, b.name]])], scriptData: { tires: quoteData() },
+    body: `<section class="page-h"><div class="wrap">${crumbs([["/brands", "Brands"], [`/brands/${slug}`, b.name]])}<h1 class="h1">${esc(b.name)} ${esc(tw.toLowerCase().replace("otr", "OTR"))} tires</h1>
+<p class="lead">${esc(b.name)} (${esc(b.origin)}) — ${esc(b.note)}. US buyers usually ask us for ${esc(b.ask)}. Tell us the size and model and we'll quote it with freight to your US port or yard.</p>
+<nav class="pills" aria-label="${esc(b.name)} tire types">${cats.map((c) => `<a href="/tires/${c.slug}">${esc(c.short)}</a>`).join("")}</nav></div></section>
+<section class="sec tight"><div class="wrap"><div class="sec-h"><h2 class="h2">${esc(b.name)} sizes to ask about</h2></div><div class="grid" data-stagger>${pop.map((t) => card(t)).join("")}</div>
+<div class="split top"><div class="prose" data-reveal><h2>Where ${esc(b.name)} tires fit</h2>${cats.map((c) => `<h3><a href="/tires/${c.slug}">${esc(c.name)}</a></h3><p>${esc(c.body)}</p>`).join("")}
+${ms.length ? `<h3>Machines</h3><p>${ms.map((m) => `<a href="/equipment/${m.slug}">${esc(m.name)}</a>`).join(" · ")}</p>` : ""}
+<h2>How to order ${esc(b.name)} tires</h2><ul><li>Add the sizes to your quote list, or type "${esc(b.name)}" with the size and model on the <a href="/quote">quote form</a>.</li><li>We confirm availability and, if a size is short, offer an equivalent from another brand — you choose.</li><li>Minimum order ${esc(PROMISES.minOrder)}; mixed containers welcome.</li></ul></div>
+<div data-reveal><h2 class="h3">${esc(b.name)} questions</h2>${faqHtml(qa)}
+${alts.length ? `<h3>Similar brands we quote</h3><p>${alts.map((x) => `<a href="/brands/${x.slug}">${esc(x.name)}</a>`).join(" · ")}</p>` : ""}
+<p class="note">${esc(b.name)} is a trademark of its owner. Eastern Tires is an independent supplier and is not affiliated with or authorized by ${esc(b.name)}.</p></div></div></div></section>${ctaBand()}`,
   };
 }
 
@@ -339,16 +406,78 @@ US customs duties and fees depend on the tire type and current US trade rules. M
 }
 
 export function sizeGuide(): P {
-  return simple("/size-guide", "Tire Size Guide — Truck, OTR, Forklift & Tractor Sizes", "A quick reference of common truck, trailer, OTR loader, forklift and tractor tire sizes, what they fit and how to read them — with links to quote each size.",
-    "Tire size guide", "The sizes US buyers ask us for most, in one table. Click a size to see details and add it to your quote.",
+  const qa: [string, string][] = [
+    ["Is 295/75R22.5 the same as 11R22.5?", "No, but they are close. 295/75R22.5 is a low-profile size and 11R22.5 is a conventional size; their overall diameters are similar, so many fleets run either on the same 22.5-inch wheels. Don't mix the two on the same dual assembly or axle."],
+    ["What does load range G or H mean?", "Load range is the tire's strength rating. On 22.5-inch truck tires, load range G is equal to a 14-ply rating and H to a 16-ply rating. Use the load range your vehicle's data plate or your fleet spec calls for."],
+    ["What is the difference between 20.5-25 and 20.5R25?", "The dash (20.5-25) means bias construction; the R (20.5R25) means radial. They share rim size, but radials usually run cooler and last longer on long haul cycles, while bias tires resist sidewall cuts and cost less up front."],
+    ["What do L3, E3 and G2 mean on OTR tires?", "They are tread codes. The letter is the machine type (L loader/dozer, E earthmover/haul, G grader, C compactor) and the number is the tread style (1 rib, 2 traction, 3 rock, 4 deep rock, 5 extra-deep rock)."],
+    ["How do I find my forklift tire size?", "Read the size on the sidewall, e.g. 6.50-10 or 28x9-15 (also marked 8.15-15). Note drive and steer sizes separately, and whether the tires are air pneumatic, solid or press-on."],
+  ];
+  return simple("/size-guide", "Tire Size Guide — Truck, OTR, Forklift & Tractor Sizes", "How to read truck, OTR, forklift and tractor tire sizes, load ranges and tread codes, with a table of common sizes US buyers quote — click a size to see details.",
+    "Tire size guide", "How to read the size on your tire, what the codes mean, and the sizes US buyers ask us for most. Click a size to see details and add it to your quote.",
     `${md(`## How to read a size
 - **295/75R22.5** — 295 mm wide, sidewall 75% of width, Radial, 22.5" rim.
 - **11R22.5** — about 11" wide, Radial, 22.5" rim.
 - **20.5-25** — 20.5" wide, bias (dash), 25" rim. **20.5R25** is the radial version.
 - **18.4-38** — tractor tire 18.4" wide on a 38" rim.
+- **405/70-24** — telehandler tire 405 mm wide, 70% sidewall, 24" rim.
+- **28x9-15** — forklift tire about 28" tall and 9" wide on a 15" rim (also marked **8.15-15**).
 
-More detail: [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) and [loader tire sizes & tread ratings](/guides/loader-tire-sizes-and-tread-ratings).`)}
-<div class="tbl"><table><thead><tr><th>Size</th><th>Type</th><th>Position / use</th><th>Condition</th></tr></thead><tbody>${TIRES.map((t) => `<tr><td><a href="/tire/${t.slug}">${esc(t.size)}</a></td><td>${esc(CAT_BY.get(t.cat)!.short)}</td><td>${esc(t.position)}</td><td>${t.cond}</td></tr>`).join("")}</tbody></table></div>`);
+## Truck tires: metric and conventional sizes
+Low-profile metric sizes and conventional sizes often run on the same wheels. Common pairings US fleets compare:
+
+| Low-profile size | Conventional size it is compared with | Wheel |
+|---|---|---|
+| 295/75R22.5 | 11R22.5 | 22.5" |
+| 285/75R24.5 | 11R24.5 | 24.5" |
+| 315/80R22.5 | 12R22.5 (heavy-duty, mixed service) | 22.5" |
+
+Sizes in the same row are close in diameter, not identical — keep one size per axle and never mix sizes on duals. More in [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes).
+
+## Load range and ply rating
+- **Load range G** = 14-ply rating — common on steer and drive 22.5" tires.
+- **Load range H** = 16-ply rating — heavier steer axles, mixed service and wide-base.
+- **Load range J / L** = 18 / 20-ply rating — heavy-duty and super-single positions.
+
+The load index and speed symbol after the size (for example 144/141L) give the load per tire in single/dual fitment and the speed rating. Match or exceed your vehicle's spec.
+
+## Positions: steer, drive, trailer
+- **Steer** — rib tread for handling and even wear on the front axle.
+- **Drive** — lug or closed-shoulder tread for traction on powered axles.
+- **Trailer** — free-rolling rib tread that resists scrub and curbing.
+- **All-position** — rib tread rated for steer, drive (light traction) or trailer use.
+
+## OTR tread codes
+
+| Code | Machine | Tread |
+|---|---|---|
+| L2 / L3 / L4 / L5 | Loaders and dozers | Traction / rock / deep rock / extra-deep rock |
+| E3 / E4 | Haul trucks and scrapers | Rock / deep rock |
+| G2 | Graders | Traction |
+| C1 | Compactors | Smooth |
+
+See [loader tire sizes & tread ratings](/guides/loader-tire-sizes-and-tread-ratings).
+
+## Forklift and telehandler sizes
+- Pneumatic-size forklift tires: **5.00-8, 6.00-9, 6.50-10, 7.00-12, 28x9-15 (8.15-15), 250-15, 300-15** — air-filled or solid.
+- Press-on (cushion) sizes are marked like **21x7x15** and fit a smooth steel hub; they don't swap with pneumatic sizes.
+- Telehandlers: **405/70-24, 400/70-20, 12.5/80-18** with industrial tread.
+
+Full buying notes on [forklift & industrial tires](/tires/forklift-industrial-tires).
+
+## Tractor tire codes
+- **R1** — standard agricultural lug, the usual farm tread.
+- **R1W** — deeper lug for wet or heavy soil.
+- **R2** — very deep lug for rice and cane fields.
+- **R3** — turf tread for lawns and golf courses.
+- **R4** — industrial lug for backhoes and tractor loaders.
+
+Bias tractor sizes such as **18.4-38** have metric radial equivalents (18.4R38 is often listed as **460/85R38**) — tell us which you run.
+
+## Common sizes we quote`)}
+<div class="tbl"><table><thead><tr><th>Size</th><th>Type</th><th>Position / use</th><th>Condition</th></tr></thead><tbody>${TIRES.map((t) => `<tr><td><a href="/tire/${t.slug}">${esc(t.size)}</a></td><td>${esc(CAT_BY.get(t.cat)!.short)}</td><td>${esc(t.position)}</td><td>${t.cond}</td></tr>`).join("")}</tbody></table></div>
+<p class="note">Don't see your size? We quote many more than we list — type it on the <a href="/quote">quote form</a>.</p>
+<h2>Questions</h2>${faqHtml(qa)}`, [faqLd(qa)]);
 }
 
 export function faq(): P {

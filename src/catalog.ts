@@ -275,26 +275,28 @@ export const TIRES: Tire[] = [
 ];
 export const BY_SLUG = new Map(TIRES.map((t) => [t.slug, t]));
 
-export type Brand = { slug: string; name: string; origin: string; note: string };
+// focus = category slugs the brand is mostly asked for (drives the brand page's title, sizes and links).
+// ask = what US buyers typically ask us for under this brand — general, no stock or model claims.
+export type Brand = { slug: string; name: string; origin: string; note: string; focus: string[]; ask: string };
 export const BRANDS: Brand[] = [
-  { slug: "michelin", name: "Michelin", origin: "France", note: "premium long-haul and regional truck tires, plus a large OTR and agricultural range" },
-  { slug: "bridgestone", name: "Bridgestone", origin: "Japan", note: "truck, bus and OTR tires used widely by US fleets and mines" },
-  { slug: "goodyear", name: "Goodyear", origin: "United States", note: "an American name in truck, trailer and OTR tires" },
-  { slug: "continental", name: "Continental", origin: "Germany", note: "truck, bus and industrial tires with a strong regional and trailer line-up" },
-  { slug: "pirelli", name: "Pirelli", origin: "Italy", note: "an Italian brand; ask us which truck and industrial sizes are available" },
-  { slug: "dunlop", name: "Dunlop", origin: "United Kingdom (brand origin)", note: "truck and commercial tires sold in many markets" },
-  { slug: "hankook", name: "Hankook", origin: "South Korea", note: "good-value truck and bus radials for long-haul and regional work" },
-  { slug: "yokohama", name: "Yokohama", origin: "Japan", note: "truck, bus and OTR tires, including large earthmover sizes" },
-  { slug: "toyo", name: "Toyo Tires", origin: "Japan", note: "commercial truck tires popular with US regional fleets" },
-  { slug: "bfgoodrich", name: "BFGoodrich", origin: "United States (brand origin)", note: "commercial truck tires for regional and on/off-road work" },
-  { slug: "firestone", name: "Firestone", origin: "United States (brand origin)", note: "truck, agricultural and OTR tires" },
-  { slug: "kumho", name: "Kumho", origin: "South Korea", note: "truck and bus radials at a competitive price" },
-  { slug: "double-coin", name: "Double Coin", origin: "China", note: "budget-friendly truck, trailer and OTR tires" },
-  { slug: "alliance", name: "Alliance", origin: "Israel (brand origin)", note: "agricultural, forestry and industrial tires" },
-  { slug: "bkt", name: "BKT", origin: "India", note: "off-highway tires for farm, construction and industrial machines" },
-  { slug: "mitas", name: "Mitas", origin: "Czech Republic", note: "agricultural and industrial tires" },
-  { slug: "trelleborg", name: "Trelleborg", origin: "Sweden (brand origin)", note: "agricultural, forestry and material-handling tires" },
-  { slug: "titan", name: "Titan", origin: "United States", note: "agricultural and construction tires and wheels" },
+  { slug: "michelin", name: "Michelin", origin: "France", note: "premium long-haul and regional truck tires, plus a large OTR and agricultural range", focus: ["truck-tires", "trailer-tires", "otr-tires"], ask: "long-haul steer and drive tires in 295/75R22.5 and 11R22.5, wide-base singles, and radial loader and haul-truck sizes for quarries" },
+  { slug: "bridgestone", name: "Bridgestone", origin: "Japan", note: "truck, bus and OTR tires used widely by US fleets and mines", focus: ["truck-tires", "trailer-tires", "otr-tires"], ask: "line-haul and regional truck tires, trailer tires for van and reefer fleets, and radial OTR tires for loaders and dump trucks" },
+  { slug: "goodyear", name: "Goodyear", origin: "United States", note: "an American name in truck, trailer and OTR tires", focus: ["truck-tires", "trailer-tires", "otr-tires"], ask: "regional and long-haul drive tires, mixed-service tires for dump and vocational trucks, and earthmover sizes" },
+  { slug: "continental", name: "Continental", origin: "Germany", note: "truck, bus and industrial tires with a strong regional and trailer line-up", focus: ["truck-tires", "trailer-tires", "forklift-industrial-tires"], ask: "regional steer and trailer tires in 295/75R22.5 and 11R22.5, plus forklift and material-handling sizes" },
+  { slug: "pirelli", name: "Pirelli", origin: "Italy", note: "an Italian brand; ask us which truck and industrial sizes are available", focus: ["truck-tires", "trailer-tires"], ask: "truck and trailer sizes for regional work — availability varies, so we confirm sizes in each quote" },
+  { slug: "dunlop", name: "Dunlop", origin: "United Kingdom (brand origin)", note: "truck and commercial tires sold in many markets", focus: ["truck-tires", "trailer-tires"], ask: "steer, drive and trailer tires for regional and mixed fleets" },
+  { slug: "hankook", name: "Hankook", origin: "South Korea", note: "good-value truck and bus radials for long-haul and regional work", focus: ["truck-tires", "trailer-tires"], ask: "value steer, drive and trailer radials for long-haul and regional fleets, including 295/75R22.5 and 11R22.5" },
+  { slug: "yokohama", name: "Yokohama", origin: "Japan", note: "truck, bus and OTR tires, including large earthmover sizes", focus: ["truck-tires", "otr-tires"], ask: "long-haul and regional truck tires and large radial OTR sizes for loaders and articulated haulers" },
+  { slug: "toyo", name: "Toyo Tires", origin: "Japan", note: "commercial truck tires popular with US regional fleets", focus: ["truck-tires", "trailer-tires"], ask: "regional and long-haul truck tires and trailer tires for US fleets" },
+  { slug: "bfgoodrich", name: "BFGoodrich", origin: "United States (brand origin)", note: "commercial truck tires for regional and on/off-road work", focus: ["truck-tires"], ask: "regional and on/off-road truck tires for vocational and dump trucks" },
+  { slug: "firestone", name: "Firestone", origin: "United States (brand origin)", note: "truck, agricultural and OTR tires", focus: ["truck-tires", "agricultural-tires", "otr-tires"], ask: "truck tires, R1 and R1W tractor tires for farms and dealers, and OTR sizes" },
+  { slug: "kumho", name: "Kumho", origin: "South Korea", note: "truck and bus radials at a competitive price", focus: ["truck-tires", "trailer-tires"], ask: "competitively priced steer, drive and trailer radials for regional fleets and dealers" },
+  { slug: "double-coin", name: "Double Coin", origin: "China", note: "budget-friendly truck, trailer and OTR tires", focus: ["truck-tires", "trailer-tires", "otr-tires"], ask: "budget steer, drive and trailer tires and bias OTR loader sizes for cost-focused fleets" },
+  { slug: "alliance", name: "Alliance", origin: "Israel (brand origin)", note: "agricultural, forestry and industrial tires", focus: ["agricultural-tires", "forklift-industrial-tires", "otr-tires"], ask: "tractor and implement tires, telehandler tires and industrial sizes for farms and equipment dealers" },
+  { slug: "bkt", name: "BKT", origin: "India", note: "off-highway tires for farm, construction and industrial machines", focus: ["agricultural-tires", "otr-tires", "forklift-industrial-tires"], ask: "R1 tractor tires, loader, backhoe and skid steer tires, and industrial and forklift sizes" },
+  { slug: "mitas", name: "Mitas", origin: "Czech Republic", note: "agricultural and industrial tires", focus: ["agricultural-tires", "forklift-industrial-tires"], ask: "tractor and implement tires and industrial tires for telehandlers and forklifts" },
+  { slug: "trelleborg", name: "Trelleborg", origin: "Sweden (brand origin)", note: "agricultural, forestry and material-handling tires", focus: ["agricultural-tires", "forklift-industrial-tires"], ask: "tractor and implement tires and material-handling tires for forklifts and telehandlers" },
+  { slug: "titan", name: "Titan", origin: "United States", note: "agricultural and construction tires and wheels", focus: ["agricultural-tires", "otr-tires"], ask: "farm tractor tires and construction tires for loaders and backhoes" },
 ];
 export const BRAND_BY = new Map(BRANDS.map((b) => [b.slug, b]));
 

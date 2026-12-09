@@ -73,8 +73,13 @@ function route(path: string, url: URL): Page | null {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-04";
+// Pages rewritten after launch (bump the date when a page's content really changes).
+const PAGE_UPDATED: Record<string, string> = {
+  "/size-guide": "2026-12-09", "/tires/forklift-industrial-tires": "2026-12-09",
+  ...Object.fromEntries(BRANDS.map((b) => [`/brands/${b.slug}`, "2026-12-09"])),
+};
 function sitemap() {
-  const u = (p: string, d = CONTENT_UPDATED) => [p, d] as [string, string];
+  const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];
   const pages: [string, string][] = [
     ...["/", "/tires", "/brands", "/equipment", "/quote", "/how-to-order", "/shipping", "/size-guide", "/faq", "/about", "/contact"].map((p) => u(p)),
     ...CATS.map((c) => u(`/tires/${c.slug}`)),

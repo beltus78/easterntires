@@ -2,6 +2,9 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-09 — Australia office address
+- Added Beltus's second office, 109 Auburn Street, Wollongong NSW 2500, Australia, to the footer, /contact, /about and Organization schema (location). The Chonburi registered address and reg. no. are unchanged.
+
 ## 2026-12-09 — WhatsApp number
 - WhatsApp +66 80 209 7336 (from Beltus) now shown site-wide (first Workers build failed with no code error — local dry-run OK — redeployed): footer link, floating WhatsApp button, /contact, /quote sidebar (wa.me click-to-chat). Organization schema gets a sales ContactPoint with it. Phone number still a placeholder (hidden).
 

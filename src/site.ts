@@ -15,11 +15,14 @@ export const SITE = {
   phone: "[+66 00 000 0000]",
   whatsapp: "+66 80 209 7336",
   hours: "Monday–Saturday, 8 AM–6 PM Thailand time (we answer US emails every morning, Eastern Time)",
+  // Second office (Beltus, 2026-12-09). The Thai address above stays the registered address.
+  office2: { label: "Australia office", street: "109 Auburn Street", city: "Wollongong", region: "NSW", postcode: "2500", country: "Australia" },
   indexNowKey: "e3a91c7d52f04b6a8d17c2f95e40b8a1",
 };
 
 /** Hides "[placeholder]" values on public pages. */
 export const shown = (s: string) => (s.includes("[") ? "" : s);
+export const office2Line = () => { const o = SITE.office2; return `${o.street}, ${o.city} ${o.region} ${o.postcode}, ${o.country}`; };
 export const addressLine = () => `${SITE.street}, ${SITE.district}, ${SITE.province}, ${SITE.country}`;
 
 /** Promises shown on the site. Change them here only. */

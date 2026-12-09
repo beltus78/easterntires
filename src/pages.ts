@@ -333,7 +333,7 @@ export function quote(): P {
 <p class="note">We only use your details to answer this request (<a href="/privacy">privacy</a>). Payment details are never requested on this site.</p>
 </form>
 <aside class="qside"><div class="card-box"><h2 class="h3">What you'll get</h2><ul class="ticks"><li>Price per tire, brand and model</li><li>Pallet or container plan</li><li>Freight to your port, ramp or door</li><li>What's included: duties, fees, insurance</li><li>Payment terms and quote validity</li></ul></div>
-<div class="card-box dark"><h2 class="h3">Prefer email?</h2><p>Send your list to <a href="mailto:${SITE.email}">${SITE.email}</a>${shown(SITE.whatsapp) ? ` or WhatsApp ${esc(SITE.whatsapp)}` : ""}.</p></div></aside>
+<div class="card-box dark"><h2 class="h3">Prefer email?</h2><p>Send your list to <a href="mailto:${SITE.email}">${SITE.email}</a>${shown(SITE.whatsapp) ? ` or message us on <a href="https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}">WhatsApp ${esc(SITE.whatsapp)}</a>` : ""}.</p></div></aside>
 </div></section>`,
   };
 }

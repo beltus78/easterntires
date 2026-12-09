@@ -2,6 +2,9 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-09 — WhatsApp number
+- WhatsApp +66 80 209 7336 (from Beltus) now shown site-wide: footer link, floating WhatsApp button, /contact, /quote sidebar (wa.me click-to-chat). Organization schema gets a sales ContactPoint with it. Phone number still a placeholder (hidden).
+
 ## 2026-12-09 — Brand pages, forklift page, size guide
 - 18 brand pages de-duplicated: each brand now has its own focus (truck/trailer/OTR/farm/forklift) that sets a unique title, H1, description, the sizes shown, "where it fits" category copy, machine links, similar-brand links and a 3-question FAQ (FAQPage schema). Trademark / not-affiliated notes kept. Why: the 18 pages were near-identical templates (same sizes, same copy).
 - /tires/forklift-industrial-tires expanded: pneumatic vs solid vs press-on, typical sizes by truck capacity, how to find your size, telehandler sizes, 4-question FAQ (FAQPage schema).

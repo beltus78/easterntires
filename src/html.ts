@@ -45,6 +45,7 @@ export const orgLd = () => {
   return {
     "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, legalName: SITE.company, url: SITE.url,
     logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, email: SITE.email, ...(phone ? { telephone: phone } : {}),
+    ...(shown(SITE.whatsapp) ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: SITE.whatsapp, email: SITE.email, areaServed: "US", availableLanguage: "English" } } : {}),
     foundingDate: "2020-12-04", taxID: SITE.regNo,
     address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: "Sriracha", addressRegion: "Chonburi", addressCountry: "TH" },
     areaServed: { "@type": "Country", name: "United States" },

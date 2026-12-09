@@ -1,5 +1,5 @@
 import { CATS, img, type Tire } from "./catalog";
-import { SITE, addressLine, shown, office2Line } from "./site";
+import { SITE, addressLine, shown } from "./site";
 
 export const esc = (v: unknown) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -48,7 +48,6 @@ export const orgLd = () => {
     ...(shown(SITE.whatsapp) ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: SITE.whatsapp, email: SITE.email, areaServed: "US", availableLanguage: "English" } } : {}),
     foundingDate: "2020-12-04", taxID: SITE.regNo,
     address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: "Sriracha", addressRegion: "Chonburi", addressCountry: "TH" },
-    location: { "@type": "Place", name: SITE.office2.label, address: { "@type": "PostalAddress", streetAddress: SITE.office2.street, addressLocality: SITE.office2.city, addressRegion: SITE.office2.region, postalCode: SITE.office2.postcode, addressCountry: "AU" } },
     areaServed: { "@type": "Country", name: "United States" },
     knowsAbout: ["Truck tires", "Trailer tires", "OTR tires", "Forklift tires", "Agricultural tires", "Retread tires"],
   };
@@ -87,7 +86,7 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <footer class="ft"><div class="wrap">
 <div class="ft-top"><p class="ft-big">Rubber from the East.<br><em>Rolling on American roads.</em></p><a class="btn btn-gold" href="/quote">Request a quote</a></div>
 <div class="ft-grid">
-<div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.district}, ${SITE.province}`)}<br>${esc(SITE.country)}<br>Company reg. no. ${SITE.regNo}<br>${esc(SITE.office2.label)}: ${esc(office2Line())}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}</p></div>
+<div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.district}, ${SITE.province}`)}<br>${esc(SITE.country)}<br>Company reg. no. ${SITE.regNo}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}</p></div>
 <div><h4>Tires</h4><a href="/tires">All tires</a>${CATS.map((c) => `<a href="/tires/${c.slug}">${esc(c.name)}</a>`).join("")}<a href="/size-guide">Tire size guide</a></div>
 <div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Shipping to the USA</a><a href="/equipment">Tires by machine</a><a href="/brands">Brands</a><a href="/faq">FAQ</a></div>
 <div><h4>Company</h4><a href="/about">About Eastern Tires</a><a href="/guides">Tire guides</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>

@@ -2,7 +2,7 @@ import { BRANDS, BRAND_BY, BY_SLUG, CATS, CAT_BY, MACHINES, MACHINE_BY, TIRES, i
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
 import { ORN, card, crumbLd, crumbs, esc, type Page } from "./html";
-import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, US_STATES, addressLine, shown, office2Line } from "./site";
+import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, US_STATES, addressLine, shown } from "./site";
 
 type P = Page;
 const faqLd = (items: [string, string][]) => ({
@@ -500,7 +500,7 @@ We supply new, used and retreaded tires to buyers in the United States: truck an
 - **To your door.** Delivery to any US port, rail ramp or yard.`)}
 <h2>Company details</h2><div class="specs"><table>
 <tr><th>Company</th><td>${esc(SITE.company)}</td></tr><tr><th>Registration no.</th><td>${SITE.regNo}</td></tr><tr><th>Registered</th><td>${esc(SITE.registered)}</td></tr>
-<tr><th>Registered capital</th><td>${esc(SITE.capital)}</td></tr><tr><th>Registered address</th><td>${esc(addressLine())}</td></tr><tr><th>${esc(SITE.office2.label)}</th><td>${esc(office2Line())}</td></tr><tr><th>Email</th><td><a href="mailto:${SITE.email}">${SITE.email}</a></td></tr></table></div>
+<tr><th>Registered capital</th><td>${esc(SITE.capital)}</td></tr><tr><th>Address</th><td>${esc(addressLine())}</td></tr><tr><th>Email</th><td><a href="mailto:${SITE.email}">${SITE.email}</a></td></tr></table></div>
 <p class="note">Brand and machine names on this site are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any manufacturer.</p>`);
 }
 
@@ -517,7 +517,7 @@ export function contact(): P {
 <label class="full">Message *<textarea name="message" required rows="6" maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" data-err hidden role="alert"></p><p class="ok" data-ok hidden role="status">Thank you — your message has been sent. We'll reply within ${PROMISES.replyHours}.</p>
 <button class="btn btn-gold" type="submit">Send message</button></form>
-<div class="card-box dark"><h2 class="h3">${esc(SITE.company)}</h2><p>${esc(SITE.street)}<br>${esc(SITE.district)}, ${esc(SITE.province)}<br>${esc(SITE.country)}</p><p><b>${esc(SITE.office2.label)}</b><br>${esc(SITE.office2.street)}<br>${esc(`${SITE.office2.city} ${SITE.office2.region} ${SITE.office2.postcode}`)}<br>${esc(SITE.office2.country)}</p>
+<div class="card-box dark"><h2 class="h3">${esc(SITE.company)}</h2><p>${esc(SITE.street)}<br>${esc(SITE.district)}, ${esc(SITE.province)}<br>${esc(SITE.country)}</p>
 <p><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}</p><p class="small">${esc(SITE.hours)}</p><p class="small">Company reg. no. ${SITE.regNo}</p></div>
 </div></section>`,
   };

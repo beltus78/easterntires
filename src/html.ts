@@ -62,7 +62,7 @@ export function layout(pg: Page) {
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   const nav: [string, string][] = [["/tires", "All tires"], ["/tires/truck-tires", "Truck"], ["/tires/otr-tires", "OTR"], ["/tires/used-retread-tires", "Used & retread"], ["/equipment", "By machine"], ["/brands", "Brands"], ["/shipping", "Shipping"]];
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
-  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-HVJVE3KJH6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HVJVE3KJH6');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
 ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="canonical" href="${url}">`}
 <meta property="og:site_name" content="${SITE.name}"><meta property="og:type" content="${pg.ogType ?? "website"}"><meta property="og:title" content="${esc(title)}">

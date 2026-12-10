@@ -239,5 +239,377 @@ Used tires are removed from service with tread left on them, then sorted and gra
 See [new truck tires](/tires/truck-tires), [trailer tires](/tires/trailer-tires) and [used & retread tires](/tires/used-retread-tires) — then [request a quote](/quote) for a pallet or a mixed container.
 `,
   },
+  {
+    slug: "how-to-read-dot-tire-date-code",
+    title: "How to Read a DOT Tire Date Code on Truck Tires",
+    description: "Find the DOT code on a truck, trailer or OTR tire, read the week and year it was made, and know what the plant and size codes tell you before you buy.",
+    published: "2026-12-10",
+    img: "truck-wheel",
+    body: `
+Every new tire sold for US highway use carries a **DOT code** (the Tire Identification Number, or TIN) molded into the sidewall. It tells you who made the tire, where, and — most usefully for a buyer — **when**.
+
+## Where to find it
+Look on the lower sidewall for the letters **DOT** followed by a string of letters and numbers. The full code is molded on at least one sidewall; on dual wheels it is often on the inside face, so check both sides or look from under the truck.
+
+## What each part means
+A typical code reads like this: **DOT 4B 3K ABCD 2326**
+- **DOT** — the tire is certified by the maker as meeting US Federal Motor Vehicle Safety Standards.
+- **4B** — the plant code: which factory made the tire.
+- **3K** — the tire size code used by the maker.
+- **ABCD** — an optional code the maker uses for type or brand details.
+- **2326** — the date code: the **23rd week of 2026**.
+
+Since 2000 the date code has four digits: the first two are the week, the last two the year. A three-digit date code means the tire was made in the 1990s and should not be in service.
+
+## How old is too old?
+There is no single federal age limit for truck tires. Tire makers and fleets set their own policies, and many fleets look harder at casings that are several years old before retreading them. What matters most is condition: cracking in the sidewall or tread base, bulges, repairs and how the tire was stored. When you buy:
+- Ask for the **date range** of the tires in your quote.
+- For used and retread tires, ask for **photos of the DOT code** on sample tires.
+- Store spares indoors, out of sunlight and away from electric motors (ozone).
+
+## DOT codes on retreads, OTR and forklift tires
+Retreads carry the original casing's DOT code plus a retreader's code. OTR, forklift and farm tires built only for off-highway use don't need the DOT highway marking — they follow the markings for off-highway tires instead. See [are your truck tires DOT approved?](/faq).
+
+## Ready to order?
+Your quote names the brand, model and markings of every tire. Browse [truck tires](/tires/truck-tires) or [used & retread tires](/tires/used-retread-tires), then [request a quote](/quote).
+`,
+  },
+  {
+    slug: "minimum-tread-depth-truck-tires",
+    title: "Minimum Tread Depth for Truck Tires: 4/32 Steer, 2/32 Drive",
+    description: "The FMCSA tread-depth limits for steer, drive and trailer tires, how to measure tread depth correctly, and when to pull a tire for retreading.",
+    published: "2026-12-10",
+    img: "drive-tread",
+    body: `
+Federal rules set the minimum tread depth for commercial truck tires, and roadside inspectors check it. Here is what the rule says and how fleets use it.
+
+## The federal rule (49 CFR 393.75)
+- **Steer tires** — any tire on the front wheels of a truck, truck tractor or bus needs at least **4/32 inch** of tread measured at any point on a major tread groove.
+- **All other tires** — drive and trailer positions need at least **2/32 inch**.
+- **Buses** may not run regrooved, recapped or retreaded tires on the front wheels.
+- Tires may not have fabric exposed through the tread or sidewall, bulges, or cuts that expose the ply or belt material.
+
+State rules and inspection practice build on these federal limits. Always check the current text of 49 CFR 393.75 and your state's rules.
+
+## How to measure
+- Use a **tread depth gauge**, not a coin.
+- Measure in a **major groove**, not on a tread-wear indicator bar.
+- Check several points around the tire and across the width — irregular wear can put one spot under the limit while the rest is fine.
+
+## Pull point vs legal limit
+Most fleets don't run to the legal limit. They pull tires earlier for two reasons:
+- **Retreading:** a casing pulled with some tread left is easier to inspect and more likely to pass for retreading.
+- **Traction:** drive tires lose wet and winter grip well before 2/32 inch.
+
+Set your own pull points by position and write them into your tire policy.
+
+## Buying used or retread tires? Agree a depth
+When you buy [used truck tires](/tires/used-retread-tires), agree a minimum tread depth in your quote — for example 12/32 inch and up for drive tires — and ask for photos. Read more in [new vs used vs retread truck tires](/guides/new-vs-used-vs-retread-truck-tires).
+
+## Related guides
+- [Steer vs drive vs trailer tires](/guides/steer-vs-drive-vs-trailer-tires)
+- [How to read truck tire sizes](/guides/how-to-read-truck-tire-sizes)
+`,
+  },
+  {
+    slug: "11r24-5-vs-285-75r24-5",
+    title: "11R24.5 vs 285/75R24.5: Differences and When to Swap",
+    description: "How 11R24.5 and 285/75R24.5 truck tires compare in height, rim fit and use, why fleets choose 24.5-inch tires, and the rules for mixing them on a truck.",
+    published: "2026-12-10",
+    img: "semi-front",
+    body: `
+24.5-inch truck tires are the taller cousins of the common 22.5-inch sizes. The two you'll see most are **11R24.5** and **285/75R24.5**.
+
+## Same rim, different profile
+Both fit a **24.5 × 8.25** wheel. The difference is the sidewall:
+- **11R24.5** is a conventional "inch" size with a tall sidewall.
+- **285/75R24.5** is a low-profile metric size: 285 mm wide with a sidewall 75% of that width.
+
+The 11R24.5 is slightly taller overall. The difference is small, but it's enough that you **should not mix the two in a dual pair or on the same axle** — the taller tire carries more of the load and both wear badly.
+
+## Why run 24.5 instead of 22.5?
+- **Ground clearance** — taller tires lift the chassis, useful for some vocational and older tractor specs.
+- **Spec match** — some trucks and trailers were built for 24.5 wheels and their fenders, gearing and speedometers are set for that height.
+- **Load** — many 24.5 sizes are offered in load range G and H, like the 22.5 sizes.
+
+Fleets buying new equipment mostly spec 22.5 wheels; 24.5 sizes remain common on existing fleets, some trailers and in certain regions.
+
+## 11R24.5 vs 11R22.5 and 285/75R24.5 vs 295/75R22.5
+The 24.5 sizes are about two inches taller than their 22.5 counterparts. Changing rim diameter means changing wheels — not something to do one tire at a time. See [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) for the 22.5 sizes.
+
+## Ordering 24.5 tires
+24.5-inch steer, drive and trailer tires are quoted on request — type the size, position and load range on the [quote form](/quote), or mix them with [22.5-inch truck tires](/tires/truck-tires) in the same container.
+`,
+  },
+  {
+    slug: "315-80r22-5-dump-truck-tires",
+    title: "315/80R22.5 Dump Truck Tires: Sizes, Load Range, Treads",
+    description: "Why 315/80R22.5 is a go-to size for dump trucks, mixers and heavy vocational trucks, which load ranges and treads to ask for, and what fits next to it.",
+    published: "2026-12-10",
+    img: "dump-tipping",
+    body: `
+Dump trucks, mixers and other vocational trucks carry heavy loads on short, rough runs. **315/80R22.5** is one of the sizes built for that job.
+
+## What the size means
+- **315** mm wide, **80** series sidewall (tall for a metric size), radial, **22.5**-inch rim.
+- Usually fitted on a **22.5 × 9.00** wheel.
+- Commonly offered in **load range L (20-ply rating)**, giving a high load capacity for steer and drive axles on heavy trucks.
+
+Always match the load index and pressure on the sidewall to your axle weights.
+
+## Where it's used
+- **Dump and tipper trucks** on construction and quarry work
+- **Concrete mixers** and **refuse trucks**
+- **Heavy steer axles** on vocational trucks
+- **Mixed on/off-road** work where 11R22.5 is too light
+
+## Which tread?
+- **Steer / all-position:** a rib or block-rib tread that resists cuts and chips on site roads.
+- **Drive:** a deep, open lug that cleans out mud and gravel.
+- **Mixed service:** compounds built for cut and chip resistance rather than highway fuel economy.
+
+See the [315/80R22.5 mixed-service tire](/tire/315-80r22-5-mixed-service) in our catalog.
+
+## Sizes it's compared with
+| Size | Typical use |
+|---|---|
+| 315/80R22.5 | Heavy vocational steer and drive |
+| 11R22.5 | Lighter vocational and highway |
+| 12R22.5 | Older heavy vocational spec |
+| 385/65R22.5 | Wide-base steer and trailer |
+
+Don't mix sizes on one axle or dual pair. For machine-specific sizes see [dump trucks](/equipment/dump-trucks) and the [tire size guide](/size-guide).
+
+## Order
+[Request a quote](/quote) for 315/80R22.5 by the pallet or mixed with [OTR tires](/tires/otr-tires) for your loaders in one container.
+`,
+  },
+  {
+    slug: "wide-base-single-vs-dual-truck-tires",
+    title: "Wide-Base Single vs Dual Truck Tires: Pros and Cons",
+    description: "How wide-base singles like 445/50R22.5 compare with dual 11R22.5 or 295/75R22.5 tires on weight, fuel, wear and downtime, plus what to check before switching.",
+    published: "2026-12-10",
+    img: "truck-axle",
+    body: `
+A wide-base single replaces two dual tires with one wide tire on a wider wheel. Many fleets now run them on drive and trailer axles; others stay with duals. Here's how to decide.
+
+## The common sizes
+- **445/50R22.5** and **455/55R22.5** — wide-base singles that replace duals such as 275/80R22.5, 295/75R22.5 or 11R22.5.
+- **385/65R22.5** and **425/65R22.5** — wide singles used mostly on steer axles, tankers, heavy trailers and cranes. See [385/65R22.5](/tire/385-65r22-5-wide-base) and [425/65R22.5 super single](/tire/425-65r22-5-super-single).
+
+## Why fleets switch to singles
+- **Weight:** one tire and one wide wheel weigh less than two tires and two wheels, so you can carry more payload.
+- **Rolling resistance:** fewer sidewalls flexing means less energy lost; many wide-base models are SmartWay-verified.
+- **Fewer tires to check:** half the tires on the axle to inspect and inflate.
+
+## Why some fleets stay with duals
+- **Limp-home:** with duals, a flat on one tire usually lets you reach a shop. With a single, a flat means a road call.
+- **Availability:** dual sizes are stocked everywhere; a wide-base replacement may take longer to find on the road.
+- **Wheels and hubs:** you need the right wide wheels and correct offset.
+- **Weight rules:** some states limit load per inch of tire width. Check your state's rules before you switch.
+
+## Can you mix them?
+Don't mix singles and duals on the same axle, and keep the same size across an axle group.
+
+## Getting a quote
+Tell us whether you run singles or duals, the size and the position on the [quote form](/quote). Compare sizes in [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) and see [steer vs drive vs trailer tires](/guides/steer-vs-drive-vs-trailer-tires).
+`,
+  },
+  {
+    slug: "forklift-tire-sizes-explained",
+    title: "Forklift Tire Sizes Explained: 6.50-10, 28x9-15, Press-On",
+    description: "How to read pneumatic, solid pneumatic and press-on forklift tire sizes, the three-number cushion code, and how to find the right size for your truck.",
+    published: "2026-12-10",
+    img: "forklift-warehouse",
+    body: `
+Forklift tire sizes come in three formats. Once you know which one your truck uses, finding the right replacement is simple.
+
+## 1. Pneumatic and solid pneumatic: 6.50-10
+Two numbers: **section width – rim diameter**, in inches.
+- **6.50-10** — 6.5 inches wide on a 10-inch rim.
+- **7.00-12** — 7 inches wide on a 12-inch rim.
+- **8.25-15**, **300-15** — larger trucks and container handlers.
+
+Solid pneumatic tires (solid rubber, no air) are made in the **same sizes** to fit the same rims, so you can switch from air to solid without changing wheels. See [6.50-10](/tire/6-50-10-forklift) and [7.00-12](/tire/7-00-12-forklift).
+
+## 2. Overall diameter format: 28x9-15
+Three numbers: **overall diameter x width – rim**.
+- **28x9-15** — 28 inches tall, 9 inches wide, 15-inch rim. It is the same tire as **8.15-15**.
+- **18x7-8**, **21x8-9**, **23x9-10** — other common sizes.
+
+See the [28x9-15 forklift tire](/tire/28x9-15-forklift).
+
+## 3. Press-on (cushion) tires: 21x7x15
+Three numbers separated by x: **outside diameter x width x inside (band) diameter**.
+- **21x7x15** — 21 inches tall, 7 inches wide, pressed onto a 15-inch band.
+Press-on tires need a hydraulic press to fit and are used on smooth indoor floors. They are **not interchangeable** with pneumatic sizes.
+
+## How to find your size
+- Read the size molded on the sidewall of your current tire.
+- Check the truck's data plate or manual.
+- Note whether your truck needs **non-marking** tires (gray or white compound) for indoor floors.
+- Replace both tires on an axle together.
+
+## Order forklift tires by the pallet
+Forklift tires are small, so a pallet holds many. Mix sizes and add truck or OTR tires in the same container. See [forklift & industrial tires](/tires/forklift-industrial-tires) or [request a quote](/quote).
+`,
+  },
+  {
+    slug: "tractor-tire-sizes-and-tread-types",
+    title: "Tractor Tire Sizes Explained: 18.4-38, R1, R1W, R2, R4",
+    description: "How to read bias and radial tractor tire sizes like 18.4-38 and 480/80R46, what R1, R1W, R2, R3 and R4 tread codes mean, and how to pick the right farm tire.",
+    published: "2026-12-10",
+    img: "tractor-field",
+    body: `
+Farm tires use their own size codes and tread ratings. Here is how to read them.
+
+## Bias sizes: 18.4-38
+- **18.4** — section width in inches.
+- **38** — rim diameter in inches.
+- The dash means **bias** construction.
+
+Common rear sizes include [18.4-38](/tire/18-4-38-tractor), [18.4-34](/tire/18-4-34-tractor), [14.9-28](/tire/14-9-28-tractor) and [11.2-24](/tire/11-2-24-tractor).
+
+## Radial sizes: 18.4R38 and 480/80R46
+- **18.4R38** — the same nominal size in radial construction.
+- **480/80R46** — metric radial: 480 mm wide, 80 series sidewall, 46-inch rim.
+- **IF / VF** markings on some radials mean the tire can carry its load at lower pressure, which reduces soil compaction.
+
+## Tread codes
+| Code | Tread | Use |
+|---|---|---|
+| R1 | Regular agricultural lug | Most row-crop and general farm work |
+| R1W | About 20% deeper lug | Wet soils, longer wear |
+| R2 | Very deep lug | Rice and sugarcane fields |
+| R3 | Turf | Lawns, golf, sod |
+| R4 | Industrial | Backhoes, loaders, mixed farm and road |
+| F1 / F2 | Rib front | 2WD tractor front steering |
+
+## Choosing between them
+- **Row crops and tillage:** R1 or R1W.
+- **Very wet fields:** R1W, or R2 for rice and cane.
+- **Loader work and roads:** R4 resists wear on hard surfaces.
+- **Mixing tires on 4WD tractors:** keep the front/rear rolling-circumference ratio the tractor maker specifies, or the driveline can bind.
+
+## Order farm tires before the season
+Planting and harvest windows are short. Order early, by the pallet or mixed container. See [tractor & farm tires](/tires/agricultural-tires), [tires for tractors](/equipment/tractors), or [request a quote](/quote).
+`,
+  },
+  {
+    slug: "skid-steer-tire-sizes-10-16-5-vs-12-16-5",
+    title: "Skid Steer Tire Sizes: 10-16.5 vs 12-16.5 and More",
+    description: "How 10-16.5, 12-16.5 and 14-17.5 skid steer tires differ, which ply rating and tread to choose, and how to match tires to your machine and rim.",
+    published: "2026-12-10",
+    img: "loader-close",
+    body: `
+Skid steers turn by skidding, so they wear tires faster than almost any other machine. Picking the right size and tread makes a big difference.
+
+## The common sizes
+- **10-16.5** — about 10 inches wide on a 16.5-inch rim. Common on smaller and mid-size machines.
+- **12-16.5** — about 12 inches wide on a 16.5-inch rim. Common on mid-size and large machines. See the [12-16.5 skid steer tire](/tire/12-16-5-skid-steer).
+- **14-17.5** and **15-19.5** — larger machines and heavy work.
+
+10-16.5 and 12-16.5 share the 16.5-inch rim diameter but **not the rim width**. Check the rim width stamped on your wheel before changing size.
+
+## Ply rating
+Skid steer tires come in 8, 10, 12 and 14-ply ratings. Higher ply ratings carry more load and resist punctures better, but ride stiffer.
+
+## Tread choices
+- **R4 industrial / lug** — the all-round choice for dirt, gravel and pavement.
+- **Deep lug (heavy duty)** — mud and soft ground; wears faster on pavement.
+- **Non-directional block** — even wear when you spin both ways all day.
+- **Solid / flat-proof** — demolition, scrap and sites with rebar and nails.
+
+## Make them last
+- Keep pressures equal on all four tires.
+- Avoid spinning on concrete when you can.
+- Rotate front to back if wear is uneven.
+- Replace all four together when you can.
+
+## Order
+Skid steer tires mix well with [loader](/tire/17-5-25-loader) and [backhoe](/tire/19-5l-24-backhoe) tires in one pallet or container. See [OTR & construction tires](/tires/otr-tires) or [request a quote](/quote).
+`,
+  },
+  {
+    slug: "truck-tire-cost-per-mile",
+    title: "Truck Tire Cost Per Mile: How to Calculate and Lower It",
+    description: "A simple formula to work out tire cost per mile for your fleet, the numbers to track, and the practical ways fleets lower it with retreads and better pressure.",
+    published: "2026-12-10",
+    img: "semi-highway",
+    body: `
+The purchase price is only part of a tire's cost. Cost per mile tells you what a tire really costs your fleet.
+
+## The basic formula
+**Cost per mile = (tire cost + retread costs + service costs − casing value) ÷ total miles**
+
+- **Tire cost:** what you paid for the new tire, delivered.
+- **Retread costs:** each retread you put on the casing.
+- **Service costs:** mounting, repairs, road calls.
+- **Casing value:** what the casing is worth at the end (credit from a retreader or resale).
+- **Total miles:** all miles across the original tread and every retread.
+
+Track it **by position** (steer, drive, trailer) — they wear very differently.
+
+## What to record
+- Tire brand, model, size and DOT code
+- Mount date, odometer and position
+- Tread depth at each inspection
+- Removal reason (worn out, damage, irregular wear, flat)
+- Retread history
+
+## Ways fleets lower cost per mile
+- **Right tread for the position.** Rib treads on steer and trailer, lug treads on drive. See [steer vs drive vs trailer tires](/guides/steer-vs-drive-vs-trailer-tires).
+- **Correct pressure.** Under-inflation is a leading cause of irregular wear and casing damage.
+- **Alignment.** Steer and drive misalignment shows up as shoulder wear.
+- **Retread good casings.** Pull drive and trailer tires before the casing is damaged. See [new vs used vs retread](/guides/new-vs-used-vs-retread-truck-tires).
+- **Buy by the container.** Larger orders lower the delivered cost per tire.
+
+## Get a delivered quote
+Send your sizes and quantities on the [quote form](/quote) — the quote shows the delivered cost to your [state](/usa), so you can plug it straight into the formula.
+`,
+  },
+  {
+    slug: "buying-tires-by-the-container-checklist",
+    title: "Buying Tires by the Container: A Checklist for US Buyers",
+    description: "What to decide before ordering a 20 ft or 40 ft container of truck, OTR or farm tires: sizes, mix, delivery point, paperwork, payment and receiving.",
+    published: "2026-12-10",
+    img: "container-truck",
+    body: `
+A container order lowers the delivered cost per tire, but it takes more planning than buying a few tires from a local shop. Use this checklist.
+
+## 1. Build your size list
+- List every **size, position and load range** you need.
+- Note **new, used or retread** for each line.
+- For used tires, agree a **minimum tread depth**.
+- Check sizes against your trucks and machines with the [tire size guide](/size-guide).
+
+## 2. Choose the container
+- **One or several pallets** — test a supplier or fill a small gap (the minimum is one pallet).
+- **20 ft** — dealers and fleets mixing a few sizes.
+- **40 ft / 40 ft high-cube** — the lowest cost per tire for large orders.
+
+The tire count depends on the sizes and how they are loaded. Your quote states the exact count.
+
+## 3. Pick the delivery point
+- **Port or rail ramp** — you or your trucker collect the container. See the gateways for [your state](/usa).
+- **Door delivery** — we include trucking to your yard. Make sure the site can take a container truck, and plan how you'll unload (forklift, dock or by hand).
+
+## 4. Customs and paperwork
+- Most buyers use a **licensed US customs broker**.
+- We provide the **commercial invoice, packing list and bill of lading**; a certificate of origin on request.
+- Ask your broker about duties for each tire type **before** you order. Read [buying truck tires from Thailand](/guides/buying-truck-tires-from-thailand).
+
+## 5. Payment
+Payment details come only with your confirmed quote, from our company email. Read [how to order and pay](/how-to-order).
+
+## 6. Receiving
+- Count tires against the packing list.
+- Check sizes, DOT codes and condition.
+- Report any problem promptly with photos.
+
+## Start your list
+Add sizes from the [catalog](/tires) to your quote list and [request a quote](/quote).
+`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

@@ -2,6 +2,11 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — 10 keyword guides
+- New guides (published 2026-12-10): how-to-read-dot-tire-date-code, minimum-tread-depth-truck-tires (49 CFR 393.75: 4/32 steer, 2/32 others), 11r24-5-vs-285-75r24-5, 315-80r22-5-dump-truck-tires, wide-base-single-vs-dual-truck-tires, forklift-tire-sizes-explained, tractor-tire-sizes-and-tread-types, skid-steer-tire-sizes-10-16-5-vs-12-16-5, truck-tire-cost-per-mile, buying-tires-by-the-container-checklist. Why: size/comparison/how-to queries that retailers (tiremart, prioritytire, simpletire) and tire makers rank for; we had 5 guides.
+- State and city pages now link to the guides that match their tire types ("Useful guides").
+- No prices, duty amounts, transit times or invented statistics. Local crawl: 254/254 URLs 200, no duplicates, no broken links.
+
 ## 2026-12-10 — City pages (/usa/<state>/<city>)
 - 98 city pages for freight hubs, port cities, farm, oilfield and mining centers (e.g. Houston, Laredo, Midland, Los Angeles, Ontario, Chicago, Joliet, Savannah, Memphis, Newark, Elko, Williston). Each has its own intro (who buys tires there) and local note, local routes, usual gateway, tire types in local-demand order (sets title/H1/description), size links, 4 rotated tire cards, other cities in the state, a 3-question FAQ (FAQPage + ItemList + BreadcrumbList). State pages and /usa now link to the city pages.
 - Uniqueness check (5-word shingles, main content): average pairwise overlap 0.20, max 0.57 (same-state pairs sharing nav chips).

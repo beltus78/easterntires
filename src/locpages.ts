@@ -34,6 +34,17 @@ export const cityPath = (c: City) => `${statePath(STATE_OF.get(c.st)!)}/${c.slug
 const cityFor = (s: State, name: string) => CITIES.find((c) => c.st === s.code && c.name === name);
 const cityChip = (s: State, name: string) => { const c = cityFor(s, name); return c ? `<a href="${cityPath(c)}">${esc(name)}</a>` : `<span>${esc(name)}</span>`; };
 
+/** Guides most useful for each tire type (internal links from location pages). */
+const GUIDE_FOR: Record<CatSlug, [string, string]> = {
+  "truck-tires": ["/guides/how-to-read-truck-tire-sizes", "How to read truck tire sizes"],
+  "trailer-tires": ["/guides/steer-vs-drive-vs-trailer-tires", "Steer vs drive vs trailer tires"],
+  "otr-tires": ["/guides/loader-tire-sizes-and-tread-ratings", "Loader tire sizes and tread ratings"],
+  "forklift-industrial-tires": ["/guides/forklift-tire-sizes-explained", "Forklift tire sizes explained"],
+  "agricultural-tires": ["/guides/tractor-tire-sizes-and-tread-types", "Tractor tire sizes and tread types"],
+  "used-retread-tires": ["/guides/new-vs-used-vs-retread-truck-tires", "New vs used vs retread truck tires"],
+};
+const guideLinks = (focus: CatSlug[]) => `<h2 class="h3" style="margin-top:34px">Useful guides</h2><ul>${[...focus.map((f) => GUIDE_FOR[f]), ["/guides/buying-tires-by-the-container-checklist", "Buying tires by the container"] as [string, string]].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>`;
+
 /** Short size lists for city pages (different wording from state pages). */
 const SIZES: Record<CatSlug, string> = {
   "truck-tires": "[295/75R22.5](/tire/295-75r22-5-drive) · [11R22.5](/tire/11r22-5-drive) · [315/80R22.5](/tire/315-80r22-5-mixed-service) · [385/65R22.5](/tire/385-65r22-5-wide-base) · [245/70R19.5](/tire/245-70r19-5)",
@@ -82,6 +93,7 @@ ${c.note}`)}</div>
 <section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">${esc(CAT_BY.get(a!)!.name)} for ${esc(c.name)}</h2><a class="link" href="/tires/${a}">See all →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
 <section class="sec"><div class="wrap split top">
 <div data-reveal><h2 class="h3">More in ${esc(s.name)}</h2><p><a class="link" href="${statePath(s)}">Wholesale tires in ${esc(s.name)} →</a></p>${others.length ? `<div class="mchips">${others.map((x) => `<a href="${cityPath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
+${guideLinks(c.focus)}
 <p class="note" style="margin-top:24px">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer — your quote names the brand and model.</p></div>
 <div data-reveal><h2 class="h3">${esc(c.name)} questions</h2>${faqHtml(qa)}</div>
 </div></section>${ctaBand(`Tires delivered to ${esc(c.name)}`, `Send your sizes and quantities — we reply within ${PROMISES.replyHours} with a full quote to your ${esc(c.name)} yard or nearest port.`)}`,
@@ -153,6 +165,7 @@ ${s.local}`)}</div>
 <section class="sec"><div class="wrap split top">
 <div data-reveal><h2 class="h3">Where we deliver in ${esc(s.name)}</h2><p>Door delivery is quoted to any address that can take a pallet or a container, including:</p><div class="mchips">${cities.map((c) => cityChip(s, c)).join("")}</div>
 ${near.length ? `<h2 class="h3" style="margin-top:34px">Nearby states</h2><div class="mchips">${near.map((x) => `<a href="${statePath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
+${guideLinks(s.focus)}
 <p class="note" style="margin-top:24px">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer — we name the brand and model in your quote.</p></div>
 <div data-reveal><h2 class="h3">Questions from ${esc(s.name)} buyers</h2>${faqHtml(qa)}</div>
 </div></section>${ctaBand(`Tires for ${esc(s.name)}`, `Send your sizes and quantities — we reply within ${PROMISES.replyHours} with a full quote delivered to your ${esc(s.name)} port or yard.`)}`,

@@ -611,5 +611,283 @@ Payment details come only with your confirmed quote, from our company email. Rea
 Add sizes from the [catalog](/tires) to your quote list and [request a quote](/quote).
 `,
   },
+  {
+    slug: "445-50r22-5-wide-base-drive-tires",
+    title: "445/50R22.5 Wide-Base Tires: What Fleets Should Know",
+    description: "What the 445/50R22.5 wide-base size means, which dual sizes it replaces, the wheels it needs, and the checks to make before moving drive or trailer axles to singles.",
+    published: "2026-12-10",
+    img: "truck-axle",
+    body: `
+**445/50R22.5** is the most common wide-base single for North American drive and trailer axles. It replaces a dual pair with one wide tire.
+
+## Reading the size
+- **445** mm section width — about 17.5 inches
+- **50** series: a short sidewall, half the width
+- **R** radial, on a **22.5**-inch wheel, usually **22.5 × 14.00**
+
+It is usually offered in **load range L**. Match the load index on the sidewall to your axle weights.
+
+## What it replaces
+A 445/50R22.5 is sized to replace duals such as **275/80R22.5**, **295/75R22.5** or **11R22.5** on the same axle. The overall diameter is close to those sizes so gearing and ride height stay similar — but check the spec for your truck.
+
+## Before you switch
+- **Wheels and offset:** you need wide-base wheels with the right offset so the track width stays legal and the tire clears suspension parts.
+- **Hub and bearing ratings:** confirm with your axle supplier.
+- **State weight rules:** some states cap the load per inch of tire width. Check yours.
+- **Road service:** carry a plan for flats — with a single there is no partner tire to limp home on.
+- **Whole axle groups:** don't mix singles and duals on one axle group.
+
+## Drive vs trailer models
+Drive models have a deep lug or block tread for traction; trailer models use a shallower rib tread for low rolling resistance. Many are SmartWay-verified — ask if you need that for California.
+
+Read the full comparison in [wide-base single vs dual tires](/guides/wide-base-single-vs-dual-truck-tires).
+
+## Order
+445/50R22.5 is quoted on request. Type the size and position on the [quote form](/quote) or mix it with [truck tires](/tires/truck-tires) and [trailer tires](/tires/trailer-tires) in one container.
+`,
+  },
+  {
+    slug: "11r22-5-load-range-g-vs-h",
+    title: "11R22.5 Load Range G vs H: Which One Do You Need?",
+    description: "The difference between 11R22.5 load range G (14-ply) and H (16-ply) truck tires, what 144/142 and 146/143 mean, and how to pick the right one for your axle.",
+    published: "2026-12-10",
+    img: "tread-stack",
+    body: `
+11R22.5 comes in two common load ranges: **G** and **H**. They fit the same wheel and look the same, but they don't carry the same load.
+
+## The basics
+| Load range | Ply rating | Typical load index |
+|---|---|---|
+| G | 14-ply rating | 144/142 |
+| H | 16-ply rating | 146/143 |
+
+The **first load index** number is for a single tire, the **second** for each tire in a dual pair. A higher number means more load at the maker's maximum pressure. Always read the exact figures on the sidewall — they vary by model.
+
+## When G is enough
+- Most **line-haul tractors** at normal gross weights
+- **Trailer** axles on dry vans and reefers
+- Fleets chasing low weight and low rolling resistance
+
+## When to choose H
+- **Heavy steer axles** on vocational trucks and some heavy-spec tractors
+- **Dump, mixer and refuse** trucks
+- **Heavy-haul** and **tanker** work
+- Any axle where the G load index won't cover the axle weight at the pressure you run
+
+## Don't mix on one axle
+Keep the same load range, size and construction across an axle and inside a dual pair. Mixing ranges makes one tire carry more than its share.
+
+## Related
+- [How to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) — ply ratings G, H, J and L explained
+- [11R22.5 drive tire](/tire/11r22-5-drive) and [11R22.5 all-position](/tire/11r22-5-all-position)
+
+Tell us the load range you need on the [quote form](/quote) — we quote G and H.
+`,
+  },
+  {
+    slug: "235-75r17-5-trailer-tires-guide",
+    title: "235/75R17.5 Trailer Tires: Load Range H vs J and Uses",
+    description: "Where 235/75R17.5 tires are used on equipment, gooseneck, car-hauler and low-boy trailers, how load ranges H and J compare, and what to check before you order.",
+    published: "2026-12-10",
+    img: "trailer",
+    body: `
+**235/75R17.5** is the go-to size for trailers that sit low: equipment and gooseneck trailers, car haulers, low-pro deck-overs and some light-duty trucks.
+
+## Reading the size
+- **235** mm wide, **75** series sidewall, radial, **17.5**-inch wheel (usually 17.5 × 6.75)
+- Smaller diameter than 22.5 sizes, which keeps the deck low
+
+## Load ranges
+- **H — 16-ply rating:** the common choice for gooseneck and equipment trailers.
+- **J — 18-ply rating:** for heavier axle loads and trailers that run near their limits.
+
+Check the load index on the sidewall against your trailer's axle rating (on the VIN plate). If the trailer came with H, J is an upgrade, not a requirement — unless you've added weight.
+
+## All-position vs trailer tread
+Many 235/75R17.5 tires are **all-position** rib treads that also work on the steer and drive axles of light trucks. Trailer-only models focus on scrub resistance for tandem and triple axles.
+
+## Wear tips for equipment trailers
+- Tight turns with tandem or triple axles scrub tires — swing wide when you can.
+- Check pressures cold; low pressure plus heavy machines is the usual cause of blowouts.
+- Replace tires in axle sets.
+
+## Order
+See the [235/75R17.5 trailer tire](/tire/235-75r17-5-trailer), browse [trailer tires](/tires/trailer-tires) or [request a quote](/quote). Mix with [215/75R17.5](/tire/215-75r17-5) and [245/70R19.5](/tire/245-70r19-5) on one pallet.
+`,
+  },
+  {
+    slug: "telehandler-tire-sizes",
+    title: "Telehandler Tire Sizes: 405/70-24, 400/70-20 and More",
+    description: "Common telehandler tire sizes, how to read them, industrial (R4) vs foam-filled vs solid options, and how to choose tires for site, farm and yard work.",
+    published: "2026-12-10",
+    img: "forklift-yard",
+    body: `
+Telehandlers carry heavy loads high and far forward, so tires matter for stability as well as traction.
+
+## Common sizes
+| Size | Typical machines |
+|---|---|
+| 405/70-24 | Mid and large telehandlers |
+| 400/70-20 | Compact and mid telehandlers |
+| 12.5/80-18 | Compact telehandlers, backhoe fronts |
+| 13.00-24 | Older and heavy telehandlers |
+| 15.5/80-24 | Rough-terrain forklifts |
+
+See [405/70-24](/tire/405-70-24-telehandler) and [400/70-20](/tire/400-70-20-telehandler).
+
+## Reading the size
+**405/70-24** = 405 mm wide, 70 series sidewall, 24-inch rim, bias construction (the dash). Radial versions show an R, e.g. 405/70R24.
+
+## Tread and fill options
+- **Industrial (R4 / MPT):** the all-round tread for mixed sites, gravel and pavement.
+- **Traction (R1-style lug):** soft ground and farm yards.
+- **Foam-filled:** a standard tire filled with foam so it can't go flat. Heavier and stiffer.
+- **Solid:** the toughest option for scrap, demolition and sites with debris.
+
+## Stability first
+Telehandler load charts assume the tire size, ply rating and pressure the maker specifies. Always match those — changing size or fill can change the machine's rated capacity. Check the manual or the data plate.
+
+## Order
+Telehandler tires mix well with [forklift](/tires/forklift-industrial-tires) and [OTR](/tires/otr-tires) tires in one container. See [Manitou](/equipment/manitou) and [JCB](/equipment/jcb) fitments or [request a quote](/quote).
+`,
+  },
+  {
+    slug: "grader-tire-sizes-14-00-24-17-5r25",
+    title: "Grader Tire Sizes: 14.00-24 vs 17.5R25, G2 vs L2 Treads",
+    description: "Motor grader tire sizes from 13.00-24 and 14.00-24 to 17.5R25, what G1, G2 and G3 tread codes mean, and how to choose between bias and radial grader tires.",
+    published: "2026-12-10",
+    img: "loader-gravel",
+    body: `
+Motor graders run six tires that steer, drive and hold a precise blade angle. The right size and tread keeps the cut true.
+
+## Common grader sizes
+- **13.00-24** — smaller graders
+- **14.00-24** — the classic grader size on many mid-size machines. See [14.00-24 G2](/tire/14-00-24-grader).
+- **17.5-25 / 17.5R25** — larger graders and many newer machines
+- **1400R24** — the radial version of 14.00-24
+
+Never mix bias and radial tires on a grader, and keep all six tires matched in size and wear.
+
+## Tread codes
+| Code | Tread | Use |
+|---|---|---|
+| G1 | Rib | Hard surfaces, steering only |
+| G2 | Traction | The standard grader tread for most work |
+| G3 | Rock | Quarries and sharp rock |
+| L2 | Loader traction | Sometimes used on graders in soft ground |
+
+## Bias vs radial
+- **Bias (14.00-24 G2):** tough sidewalls, lower purchase cost, good for rough sites.
+- **Radial (1400R24, 17.5R25):** smoother ride, better blade control at speed, longer wear on long road-maintenance runs.
+
+## Check before ordering
+- Size and ply rating on the current tire
+- Bias or radial
+- Rim width and number of tires
+- Work type: road maintenance, haul roads, snow, quarry
+
+## Order
+See [OTR & construction tires](/tires/otr-tires), the [loader tire guide](/guides/loader-tire-sizes-and-tread-ratings) and tires for [Caterpillar](/equipment/caterpillar) and [Komatsu](/equipment/komatsu) machines, or [request a quote](/quote).
+`,
+  },
+  {
+    slug: "regrooving-truck-tires-rules",
+    title: "Regrooving Truck Tires: When It's Allowed and When It Isn't",
+    description: "Which truck tires can be regrooved, the federal limits on regrooved tires for steer axles and buses, and how regrooving fits with retreading in a fleet tire program.",
+    published: "2026-12-10",
+    img: "drive-tread",
+    body: `
+Regrooving cuts new grooves into a worn tread to add miles before retreading. It's legal on some tires and positions, and not on others.
+
+## Only "Regroovable" tires
+A tire may be regrooved only if the maker designed it for that — it is marked **"Regroovable"** on the sidewall, and has enough rubber under the original tread. Regrooving a tire that isn't built for it can cut into the belts.
+
+## Federal limits on where they run
+Under the FMCSA rule on tires (49 CFR 393.75):
+- **Buses** may not have regrooved, recapped or retreaded tires on the front wheels.
+- **Trucks and truck tractors** may not run regrooved tires with a load-carrying capacity of 4,920 lb or more on the front wheels.
+
+In practice, regrooved tires go on **drive and trailer** positions. Check the current federal text and your state's rules.
+
+## When regrooving makes sense
+- Drive or trailer tires with a healthy casing and even wear
+- Fleets that want extra miles before the first retread
+- Regional work where traction needs are modest
+
+## When it doesn't
+- Steer tires on trucks and tractors (see the rule above)
+- Tires with cuts, irregular wear or casing damage
+- Tires you plan to retread soon — regrooving uses up rubber the retreader may want
+
+## Related
+- [Minimum tread depth for truck tires](/guides/minimum-tread-depth-truck-tires)
+- [New vs used vs retread truck tires](/guides/new-vs-used-vs-retread-truck-tires)
+- [Truck tire cost per mile](/guides/truck-tire-cost-per-mile)
+`,
+  },
+  {
+    slug: "how-to-store-truck-and-otr-tires",
+    title: "How to Store Truck, OTR and Forklift Tires in Your Yard",
+    description: "How dealers and fleets should store truck, OTR and forklift tires after a container arrives: stacking, sunlight, heat, ozone, rotation of stock and safety.",
+    published: "2026-12-10",
+    img: "warehouse-tires",
+    body: `
+A container of tires is a big investment. Good storage keeps every tire in sellable, safe condition until it's mounted.
+
+## The basics
+- **Cool, dry and dark.** Sunlight and heat age rubber. Indoors is best; outdoors, cover tires with an opaque tarp that lets air move.
+- **Away from ozone.** Electric motors, welders, battery chargers and generators make ozone, which cracks rubber. Keep tires away from them.
+- **Away from chemicals.** Fuel, oil, solvents and grease damage rubber.
+- **Off the ground.** Use pallets or racks so tires don't sit in water.
+
+## Stacking
+- **Truck tires:** store upright in racks, or stack flat on pallets to a safe height. Rotate upright tires occasionally so they don't flat-spot.
+- **OTR tires:** large OTR tires are usually stored upright and chocked so they can't roll. Never let anyone climb a stack.
+- **Forklift tires:** stack flat on pallets, sizes kept apart.
+
+## Stock rotation
+- Sell or mount **oldest DOT dates first** (first in, first out). Read [how to read a DOT date code](/guides/how-to-read-dot-tire-date-code).
+- Label racks by size and position so your shop can pick fast.
+
+## Receiving a container
+- Count against the packing list.
+- Check sizes, DOT codes and condition as you unload.
+- Photograph any damage and report it promptly.
+
+See the [container buying checklist](/guides/buying-tires-by-the-container-checklist) and [request a quote](/quote) for your next load.
+`,
+  },
+  {
+    slug: "how-many-times-can-truck-tires-be-retreaded",
+    title: "How Many Times Can a Truck Tire Be Retreaded?",
+    description: "What decides how many retreads a truck tire casing can take, how casings are inspected, which positions retreads suit, and how to protect casings for more lives.",
+    published: "2026-12-10",
+    img: "used-tire-yard",
+    body: `
+There's no fixed number. A casing can be retreaded as long as it passes inspection — and how you run the tire decides that.
+
+## What decides it
+- **Casing quality:** premium casings are built to be retreaded and often take more than one retread.
+- **How the tire was run:** under-inflation, overloading and running too long are the main casing killers.
+- **Damage:** cuts, impacts, nail holes near the belts and repairs that don't meet standards can disqualify a casing.
+- **Age:** retreaders look at the DOT date and the casing's condition together.
+
+## How casings are inspected
+Retreaders check every casing before they put new tread on it — visual checks inside and out, and often non-destructive testing to find hidden separations. Casings that fail are scrapped, not retreaded.
+
+## Where retreads run
+- **Drive** and **trailer** positions on trucks and tractors are where most retreads go.
+- Buses may not run retreads on the front wheels, and most fleets keep new tires on steer axles.
+
+## Protect your casings
+- Keep pressures right — check them cold, every week.
+- Pull tires **before** they reach the legal tread limit. See [minimum tread depth](/guides/minimum-tread-depth-truck-tires).
+- Fix alignment problems that cause irregular wear.
+- Track every casing's history: see [truck tire cost per mile](/guides/truck-tire-cost-per-mile).
+
+## Buy retreads and casings
+We supply [retread 11R22.5 drives](/tire/retread-11r22-5-drive), [retread 295/75R22.5 trailer tires](/tire/retread-295-75r22-5-trailer) and graded used casings. See [used & retread tires](/tires/used-retread-tires) or [request a quote](/quote).
+`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

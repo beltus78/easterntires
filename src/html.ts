@@ -38,6 +38,24 @@ export const crumbLd = (items: [string, string][]) => ({
 });
 
 const fitTitle = (s: string) => (s.length <= 65 ? s : s.slice(0, 66).replace(/\s+\S*$/, "").replace(/[\s—–|,:-]+$/, ""));
+/** Keeps meta descriptions at 110–160 characters without cutting a sentence off with "…". */
+function fitDesc(raw: string) {
+  let d = raw.trim();
+  if (d.length < 110) {
+    const base = /[.!?]$/.test(d) ? d : `${d}.`;
+    for (const tag of [TAG, "Wholesale tire quotes for US buyers, by the pallet or container.", "Quotes for US buyers by the pallet or container.", "Quote only."]) {
+      if (`${base} ${tag}`.length <= 160) return `${base} ${tag}`;
+    }
+    return base;
+  }
+  if (d.length <= 160) return d;
+  // cut at the last sentence or clause end that keeps at least 110 characters
+  const cut = d.slice(0, 160);
+  const m = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(" — "), cut.lastIndexOf("; "));
+  if (m >= 110) return cut.slice(0, m).replace(/[\s—;]+$/, "") + ".";
+  const w = cut.slice(0, 159).replace(/[\s,:;—–-]+\S*$/, "").replace(/\s+\S*$/, "");
+  return /[.!?]$/.test(w) ? w : `${w}.`;
+}
 const TAG = "Truck, trailer, OTR, forklift and farm tires from Thailand to US buyers by the pallet or container.";
 
 export const orgLd = () => {
@@ -57,8 +75,7 @@ export function layout(pg: Page) {
   const url = SITE.url + pg.path;
   const title = fitTitle(pg.rawTitle || pg.title.includes(SITE.name) || pg.title.length + SITE.name.length + 3 > 65 ? pg.title : `${pg.title} | ${SITE.name}`);
   let d = pg.description;
-  if (d.length < 110) d = `${d.replace(/\s*$/, "")}${/[.!?]$/.test(d) ? "" : "."} ${TAG}`;
-  if (d.length > 160) d = d.slice(0, 159).replace(/\s+\S*$/, "") + "…";
+  d = fitDesc(d);
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   const nav: [string, string][] = [["/tires", "All tires"], ["/tires/truck-tires", "Truck"], ["/tires/otr-tires", "OTR"], ["/tires/used-retread-tires", "Used & retread"], ["/equipment", "By machine"], ["/brands", "Brands"], ["/shipping", "Shipping"]];
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);

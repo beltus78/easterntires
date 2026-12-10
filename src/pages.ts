@@ -126,7 +126,7 @@ ${extra}
 export function tiresAll(): P {
   return {
     path: "/tires", title: "Wholesale Tires — Truck, Trailer, OTR, Forklift & Farm",
-    description: "Browse wholesale truck, trailer, OTR, forklift, tractor, used and retread tires for US buyers. Add sizes to your quote list and get prices within one business day.",
+    description: "Browse wholesale truck, trailer, OTR, forklift, tractor, used and retread tires for US buyers. Add sizes to your quote list for prices within one business day.",
     jsonLd: [listLd("All tires", TIRES), crumbLd([["/tires", "Tires"]])], scriptData: { tires: quoteData() },
     body: listBody(TIRES, "", "All tires", "Truck, trailer, OTR, forklift, farm, used and retread tires — shipped from Thailand to US buyers by the pallet or container."),
   };
@@ -191,7 +191,7 @@ export function tire(slug: string): P | null {
   ];
   return {
     path: `/tire/${slug}`, title: `${t.name} — Wholesale USA`,
-    description: `${t.blurb} ${t.cond} ${t.size} tires by the pallet or container for US buyers — request a quote.`,
+    description: [`${t.blurb} ${t.cond} ${t.size} tires by the pallet or container for US buyers — request a quote.`, `${t.blurb} ${t.cond} ${t.size} tires for US buyers — request a quote.`, `${t.blurb} Wholesale quotes for US buyers.`, t.blurb].find((x) => x.length <= 160)!,
     image: SITE.url + img(t.img), scriptData: { tires: quoteData() },
     jsonLd: [faqLd(qa), crumbLd([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])],
     body: `
@@ -246,7 +246,7 @@ export function brand(slug: string): P | null {
   const words = joinAnd(b.focus.map((c) => CAT_WORD[c] ?? ""));
   const ms = [...new Set(b.focus.flatMap((c) => CAT_MACHINES[c] ?? []))].map((m) => MACHINE_BY.get(m)!).filter(Boolean);
   const alts = BRANDS.filter((x) => x.slug !== slug && x.focus[0] === b.focus[0]).slice(0, 5);
-  const sizes = pop.slice(0, 3).map((t) => t.size);
+  const sizes = [...new Set(pop.map((t) => t.size))].slice(0, 3);
   const qa: [string, string][] = [
     [`Can I order ${b.name} ${pop[0]?.size ?? ""} tires by the pallet?`.replace("  ", " "), `Yes. The minimum order is ${PROMISES.minOrder}, and ${b.name} sizes can be mixed with other sizes and brands on the same pallet or in the same container. Availability of each ${b.name} size changes, so your quote names the exact model.`],
     [`What if the ${b.name} size I need is not available?`, `We tell you in the quote and, if you want, offer an equivalent size from another brand — for example ${joinAnd(alts.slice(0, 2).map((x) => x.name)) || "a comparable brand"}. You choose; nothing is swapped without your approval.`],
@@ -257,7 +257,7 @@ export function brand(slug: string): P | null {
   const title = `${bn} ${tw} Tires — Wholesale USA`;
   return {
     path: `/brands/${slug}`, title: title.length > 65 ? `${bn} ${tw} Tires` : title,
-    description: `Wholesale ${b.name} ${words.toLowerCase().replace("otr", "OTR")} tires for US buyers: ${sizes.join(", ")} and more, by the pallet or container. Request a quote.`,
+    description: `Wholesale ${b.name} ${words.toLowerCase().replace("otr", "OTR").replace(", and", " and")} tires for US buyers: ${sizes.join(", ")} and more, by the pallet or container. Request a quote.`,
     jsonLd: [faqLd(qa), crumbLd([["/brands", "Brands"], [`/brands/${slug}`, b.name]])], scriptData: { tires: quoteData() },
     body: `<section class="page-h"><div class="wrap">${crumbs([["/brands", "Brands"], [`/brands/${slug}`, b.name]])}<h1 class="h1">${esc(b.name)} ${esc(tw.toLowerCase().replace("otr", "OTR"))} tires</h1>
 <p class="lead">${esc(b.name)} (${esc(b.origin)}) — ${esc(b.note)}. US buyers usually ask us for ${esc(b.ask)}. Tell us the size and model and we'll quote it with freight to your US port or yard.</p>

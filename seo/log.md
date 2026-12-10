@@ -56,3 +56,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - /sitemap.xml (94 URLs), robots.txt (blocks /api/, /thanks), canonical on every indexable page; /terms, /privacy, /thanks are noindex on purpose.
 - Local crawl: 94/94 URLs 200, titles ≤ 65, descriptions 110–160, one H1 each, no broken internal links.
 - IndexNow key e3a91c7d52f04b6a8d17c2f95e40b8a1 (public/e3a91c7d52f04b6a8d17c2f95e40b8a1.txt).
+
+## 2026-12-11 — Daily site check (Claude)
+- Search Console (Nov 11–Dec 8) shows buyers search in the plural ("11r22.5 drive tires", "295/75r22.5 steer tires", "20.5-25 loader tires"). /tire/ page titles now use the plural ("11R22.5 drive tires — Wholesale USA"); H1s, URLs and descriptions unchanged. 42 /tire/ pages checked locally: 200, one H1, unique titles.

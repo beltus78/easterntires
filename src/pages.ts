@@ -190,7 +190,7 @@ export function tire(slug: string): P | null {
     [`How do I get a price for ${t.name}?`, `Add it to your quote list (or type the size on the quote form) with the quantity. We reply within ${PROMISES.replyHours} with the price, brand options and freight.`],
   ];
   return {
-    path: `/tire/${slug}`, title: `${t.name} — Wholesale USA`,
+    path: `/tire/${slug}`, title: `${t.name.replace(/ tire$/, " tires")} — Wholesale USA`,
     description: [`${t.blurb} ${t.cond} ${t.size} tires by the pallet or container for US buyers — request a quote.`, `${t.blurb} ${t.cond} ${t.size} tires for US buyers — request a quote.`, `${t.blurb} Wholesale quotes for US buyers.`, t.blurb].find((x) => x.length <= 160)!,
     image: SITE.url + img(t.img), scriptData: { tires: quoteData() },
     jsonLd: [faqLd(qa), crumbLd([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])],

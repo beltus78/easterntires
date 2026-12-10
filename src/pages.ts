@@ -5,22 +5,22 @@ import { ORN, card, crumbLd, crumbs, esc, type Page } from "./html";
 import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, US_STATES, addressLine, shown } from "./site";
 
 type P = Page;
-const faqLd = (items: [string, string][]) => ({
+export const faqLd = (items: [string, string][]) => ({
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") } })),
 });
-const faqHtml = (items: [string, string][]) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${md(a)}</div></details>`).join("")}</div>`;
-const listLd = (name: string, items: Tire[]) => ({
+export const faqHtml = (items: [string, string][]) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${md(a)}</div></details>`).join("")}</div>`;
+export const listLd = (name: string, items: Tire[]) => ({
   "@context": "https://schema.org", "@type": "ItemList", name,
   itemListElement: items.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}/tire/${t.slug}`, name: t.name })),
 });
-const quoteData = () => Object.fromEntries(TIRES.map((t) => [t.slug, { n: t.name, s: t.size, c: t.cond, i: img(t.img) }]));
+export const quoteData = () => Object.fromEntries(TIRES.map((t) => [t.slug, { n: t.name, s: t.size, c: t.cond, i: img(t.img) }]));
 const orn = `<div class="orn-row" aria-hidden="true">${ORN}</div>`;
 const steps = `<ol class="steps" data-stagger>
 <li><b>1</b><h3>Build your list</h3><p>Add sizes to your quote list, or type them in — new, used or retread, any mix.</p></li>
 <li><b>2</b><h3>Get your quote</h3><p>Within ${PROMISES.replyHours} we email prices, the pallet or container plan and freight to your port or yard.</p></li>
 <li><b>3</b><h3>Pay &amp; we ship</h3><p>Accept the quote, pay by wire, Zelle, Chime, Apple Pay or Cash App, and your tires leave Thailand.</p></li></ol>`;
-const ctaBand = (h = "Send us your tire list", p = `Sizes, quantities, new or used — we reply within ${PROMISES.replyHours} with a full quote to your US port or yard.`) =>
+export const ctaBand = (h = "Send us your tire list", p = `Sizes, quantities, new or used — we reply within ${PROMISES.replyHours} with a full quote to your US port or yard.`) =>
   `<section class="sec sec-red"><div class="wrap cta-band" data-reveal><div><h2 class="h2">${h}</h2><p class="lead">${p}</p></div><a class="btn btn-gold" href="/quote">Request a quote</a></div></section>`;
 
 // ---------------- home ----------------
@@ -193,12 +193,7 @@ export function tire(slug: string): P | null {
     path: `/tire/${slug}`, title: `${t.name} — Wholesale USA`,
     description: `${t.blurb} ${t.cond} ${t.size} tires by the pallet or container for US buyers — request a quote.`,
     image: SITE.url + img(t.img), scriptData: { tires: quoteData() },
-    jsonLd: [{
-      "@context": "https://schema.org", "@type": "Product", name: t.name, sku: t.slug, image: pics.map((p) => SITE.url + img(p)), description: t.about,
-      category: c.name, itemCondition: `https://schema.org/${t.cond === "New" ? "NewCondition" : t.cond === "Used" ? "UsedCondition" : "RefurbishedCondition"}`,
-      additionalProperty: t.specs.map(([k, v]) => ({ "@type": "PropertyValue", name: k, value: v })),
-      brand: { "@type": "Brand", name: "Multiple brands — confirmed in quote" },
-    }, faqLd(qa), crumbLd([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])],
+    jsonLd: [faqLd(qa), crumbLd([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])],
     body: `
 <section class="page-h slim"><div class="wrap">${crumbs([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])}</div></section>
 <section class="sec tight"><div class="wrap pdp">
@@ -395,7 +390,7 @@ The smallest order is ${PROMISES.minOrder} — ${PROMISES.palletTires}, fewer fo
 ## Ports and delivery
 ${PORTS.map((p) => `- ${p}`).join("\n")}
 
-Choose **port / rail ramp** to collect yourself, or **door delivery** and we include trucking to your yard.
+Choose **port / rail ramp** to collect yourself, or **door delivery** and we include trucking to your yard. See the usual gateways and routes for [your state](/usa).
 
 ## Documents
 Every shipment comes with a commercial invoice, packing list and bill of lading. A certificate of origin is available on request.

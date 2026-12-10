@@ -189,3 +189,4 @@ h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:.98;letter-spacing:
 .no-motion [data-reveal],.no-motion [data-stagger]>*{opacity:1!important;transform:none!important}
 .no-motion .story{height:auto}.no-motion .story-stage{position:relative;height:auto;min-height:100vh}.no-motion .chap:not(:first-child){display:none}.no-motion .chap{position:relative;top:auto;translate:none}
 @media (prefers-reduced-motion:reduce){.marquee-in{animation:none}}
+.mchips span{color:var(--ink);border:2px solid rgba(20,22,27,.25);padding:7px 14px;border-radius:999px;font:600 1rem var(--cond);letter-spacing:.06em;text-transform:uppercase}

@@ -70,7 +70,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#14161B"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=1">
+<link rel="stylesheet" href="/styles.css?v=2">
 ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +88,7 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.district}, ${SITE.province}`)}<br>${esc(SITE.country)}<br>Company reg. no. ${SITE.regNo}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}</p></div>
 <div><h4>Tires</h4><a href="/tires">All tires</a>${CATS.map((c) => `<a href="/tires/${c.slug}">${esc(c.name)}</a>`).join("")}<a href="/size-guide">Tire size guide</a></div>
-<div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Shipping to the USA</a><a href="/equipment">Tires by machine</a><a href="/brands">Brands</a><a href="/faq">FAQ</a></div>
+<div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Shipping to the USA</a><a href="/usa">Tires by state</a><a href="/equipment">Tires by machine</a><a href="/brands">Brands</a><a href="/faq">FAQ</a></div>
 <div><h4>Company</h4><a href="/about">About Eastern Tires</a><a href="/guides">Tire guides</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
 <p class="small ft-pay">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer. Payment by bank wire, Zelle, Chime, Apple Pay or Cash App — details are sent with your confirmed quote only.</p>

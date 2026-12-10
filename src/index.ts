@@ -1,5 +1,7 @@
 import { BRANDS, BY_SLUG, CATS, MACHINES, TIRES } from "./catalog";
 import { GUIDES } from "./guides";
+import { STATES } from "./locations";
+import { statePage, statePath, usaHub } from "./locpages";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
 import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, STATE_CODES, addressLine, type PayMethod } from "./site";
@@ -61,6 +63,7 @@ function route(path: string, url: URL): Page | null {
     case "/terms": return P.terms();
     case "/privacy": return P.privacy();
     case "/guides": return P.guides();
+    case "/usa": return usaHub();
   }
   let m;
   if ((m = path.match(/^\/tires\/([a-z0-9-]+)$/))) return P.category(m[1]!);
@@ -68,15 +71,18 @@ function route(path: string, url: URL): Page | null {
   if ((m = path.match(/^\/brands\/([a-z0-9-]+)$/))) return P.brand(m[1]!);
   if ((m = path.match(/^\/equipment\/([a-z0-9-]+)$/))) return P.machine(m[1]!);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
+  if ((m = path.match(/^\/usa\/([a-z0-9-]+)$/))) return statePage(m[1]!);
   return null;
 }
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-04";
+const LOC_UPDATED = "2026-12-10"; // /usa and /usa/<state> pages
 // Pages rewritten after launch (bump the date when a page's content really changes).
 const PAGE_UPDATED: Record<string, string> = {
-  "/size-guide": "2026-12-09", "/tires/forklift-industrial-tires": "2026-12-09",
+  "/size-guide": "2026-12-09", "/shipping": "2026-12-10", "/tires/forklift-industrial-tires": "2026-12-09",
   ...Object.fromEntries(BRANDS.map((b) => [`/brands/${b.slug}`, "2026-12-09"])),
+  ...Object.fromEntries(TIRES.map((t) => [`/tire/${t.slug}`, "2026-12-10"])), // Product markup removed (SC-030)
 };
 function sitemap() {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];
@@ -88,6 +94,8 @@ function sitemap() {
     ...MACHINES.map((m) => u(`/equipment/${m.slug}`)),
     u("/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
+    u("/usa", LOC_UPDATED),
+    ...STATES.map((s) => u(statePath(s), LOC_UPDATED)),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });

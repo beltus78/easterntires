@@ -7,6 +7,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 - 8 new guides: 445-50r22-5-wide-base-drive-tires, 11r22-5-load-range-g-vs-h, 235-75r17-5-trailer-tires-guide, telehandler-tire-sizes, grader-tire-sizes-14-00-24-17-5r25, regrooving-truck-tires-rules (49 CFR 393.75 / "Regroovable" marking), how-to-store-truck-and-otr-tires, how-many-times-can-truck-tires-be-retreaded.
 - Meta descriptions: 19 pages were cut off with "…". Layout now fits descriptions to 110–160 chars at a sentence or clause end (fitDesc in src/html.ts); /tires and /tire/<slug> descriptions rewritten to fit. Brand descriptions no longer repeat a size twice (e.g. Continental).
 - Local crawl: 342/342 sitemap URLs 200, one H1 each, no duplicate titles/descriptions, no "…" descriptions, no broken links.
+- Search Console: sitemap resubmitted (full URL https://easterntiresco.com/sitemap.xml; the domain property rejects a bare "sitemap.xml"). Read right away: Success, 342 discovered pages.
 
 ## 2026-12-10 — 10 keyword guides
 - New guides (published 2026-12-10): how-to-read-dot-tire-date-code, minimum-tread-depth-truck-tires (49 CFR 393.75: 4/32 steer, 2/32 others), 11r24-5-vs-285-75r24-5, 315-80r22-5-dump-truck-tires, wide-base-single-vs-dual-truck-tires, forklift-tire-sizes-explained, tractor-tire-sizes-and-tread-types, skid-steer-tire-sizes-10-16-5-vs-12-16-5, truck-tire-cost-per-mile, buying-tires-by-the-container-checklist. Why: size/comparison/how-to queries that retailers (tiremart, prioritytire, simpletire) and tire makers rank for; we had 5 guides.

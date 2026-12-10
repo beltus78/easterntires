@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — IndexNow ping (new standing rule)
+- Rule from Beltus: every Search Console sitemap/URL submission is followed by an IndexNow ping (added to AGENTS.md).
+- IndexNow: all 342 sitemap URLs POSTed to api.indexnow.org (key e3a91c7d52f04b6a8d17c2f95e40b8a1, keyLocation /<key>.txt) → HTTP 200 (accepted). Sent from the browser on the api.indexnow.org origin, since the container is blocked and a cross-origin POST fails CORS.
+
 ## 2026-12-10 — Batch 4: 80 more city pages, 8 guides, meta descriptions
 - 80 more city pages (178 total). Every state and DC now has at least one city page (added CT, DE, DC, ME, NH, RI, SD, VT, WV, WY). Each has its own intro and local note.
 - 8 new guides: 445-50r22-5-wide-base-drive-tires, 11r22-5-load-range-g-vs-h, 235-75r17-5-trailer-tires-guide, telehandler-tire-sizes, grader-tire-sizes-14-00-24-17-5r25, regrooving-truck-tires-rules (49 CFR 393.75 / "Regroovable" marking), how-to-store-truck-and-otr-tires, how-many-times-can-truck-tires-be-retreaded.

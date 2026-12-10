@@ -2,7 +2,7 @@
 import { CAT_BY, TIRES, img } from "./catalog";
 import { md } from "./content";
 import { card, crumbLd, crumbs, esc, type Page } from "./html";
-import { REGIONS, STATES, STATE_BY, type CatSlug, type State } from "./locations";
+import { CITIES, REGIONS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
 import { ctaBand, faqHtml, faqLd, listLd, quoteData } from "./pages";
 import { PORTS, PROMISES, SITE } from "./site";
 
@@ -23,10 +23,70 @@ const CAT_LINE: Record<CatSlug, (s: State) => string> = {
 
 const low = (l: string) => (l === "OTR" ? l : l.toLowerCase());
 const area = (s: State) => (s.code === "DC" ? "the District" : "the state");
+/** Rotates the card selection so pages with the same focus don't show identical cards. */
+const rot = <T,>(arr: T[], seed: string, n: number) => { if (!arr.length) return arr; let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const k = h % arr.length; return [...arr.slice(k), ...arr.slice(0, k)].slice(0, n); };
 const short = (p: string) => p.replace(/ \(rail ramp\)/, " rail ramp");
 const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} or ${a.at(-1)}`);
 
 export const statePath = (s: State) => `/usa/${s.slug}`;
+const STATE_OF = new Map(STATES.map((s) => [s.code, s]));
+export const cityPath = (c: City) => `${statePath(STATE_OF.get(c.st)!)}/${c.slug}`;
+const cityFor = (s: State, name: string) => CITIES.find((c) => c.st === s.code && c.name === name);
+const cityChip = (s: State, name: string) => { const c = cityFor(s, name); return c ? `<a href="${cityPath(c)}">${esc(name)}</a>` : `<span>${esc(name)}</span>`; };
+
+/** Short size lists for city pages (different wording from state pages). */
+const SIZES: Record<CatSlug, string> = {
+  "truck-tires": "[295/75R22.5](/tire/295-75r22-5-drive) · [11R22.5](/tire/11r22-5-drive) · [315/80R22.5](/tire/315-80r22-5-mixed-service) · [385/65R22.5](/tire/385-65r22-5-wide-base) · [245/70R19.5](/tire/245-70r19-5)",
+  "trailer-tires": "[295/75R22.5 trailer](/tire/295-75r22-5-trailer) · [11R22.5 trailer](/tire/11r22-5-trailer) · [275/70R22.5](/tire/275-70r22-5-trailer) · [235/75R17.5](/tire/235-75r17-5-trailer)",
+  "otr-tires": "[17.5-25](/tire/17-5-25-loader) · [20.5-25](/tire/20-5-25-loader) · [23.5-25](/tire/23-5-25-loader) · [14.00-24 grader](/tire/14-00-24-grader) · [19.5L-24 backhoe](/tire/19-5l-24-backhoe) · [12-16.5 skid steer](/tire/12-16-5-skid-steer)",
+  "forklift-industrial-tires": "[6.50-10](/tire/6-50-10-forklift) · [7.00-12](/tire/7-00-12-forklift) · [28x9-15](/tire/28x9-15-forklift) · [300-15](/tire/300-15-forklift) · [405/70-24 telehandler](/tire/405-70-24-telehandler)",
+  "agricultural-tires": "[18.4-38](/tire/18-4-38-tractor) · [18.4-34](/tire/18-4-34-tractor) · [14.9-28](/tire/14-9-28-tractor) · [11.2-24](/tire/11-2-24-tractor)",
+  "used-retread-tires": "[used 295/75R22.5](/tire/used-295-75r22-5-drive) · [used 11R22.5](/tire/used-11r22-5-mixed) · [retread 11R22.5](/tire/retread-11r22-5-drive) · [retread 295/75R22.5 trailer](/tire/retread-295-75r22-5-trailer) · [used OTR](/tire/used-otr-tires)",
+};
+
+export function cityPage(stateSlug: string, slug: string): Page | null {
+  const s = STATE_BY.get(stateSlug); if (!s) return null;
+  const c = CITIES.find((x) => x.st === s.code && x.slug === slug); if (!c) return null;
+  const [a, b, d] = c.focus;
+  const where = `${c.name}, ${s.code}`;
+  const gws = (c.gw ?? s.gw).map(short);
+  const title = `Wholesale ${LABEL[a!]} Tires in ${where}`;
+  const full = `${LABEL[a!]}, ${low(LABEL[b!])} and ${low(LABEL[d ?? "trailer-tires"])} tires for ${where} fleets, dealers and contractors, shipped from Thailand to ${gws[0]} or your yard. Quote only.`;
+  const desc = full.length > 160 ? full.replace(" fleets, dealers and contractors", " buyers") : full;
+  const pick = rot(TIRES.filter((t) => t.cat === a), c.st + c.slug, 4);
+  const others = CITIES.filter((x) => x.st === c.st && x.slug !== c.slug);
+  const qa: [string, string][] = [
+    [`Do you deliver tires to ${c.name}?`, `Yes. We quote door delivery to your yard in ${where}, or delivery to ${list(gws)} if you prefer to collect. ${s.code === "AK" || s.code === "HI" ? "Deliveries here are quoted case by case." : ""}`.trim()],
+    [`Can I mix tire sizes in one ${c.name} order?`, `Yes. One pallet (${PROMISES.palletTires}) is the minimum, and you can mix ${low(LABEL[a!])}, ${low(LABEL[b!])} and other tires on a pallet or in a 20 ft or 40 ft container.`],
+    [`How fast do you answer a quote request from ${c.name}?`, `We reply within ${PROMISES.replyHours} with prices, brand and model options and freight to ${c.name}. Delivery dates depend on vessel and trucking schedules, so we confirm them in the quote rather than promise them here.`],
+  ];
+  return {
+    path: cityPath(c), title, description: desc, image: SITE.url + img(s.img), scriptData: { tires: quoteData() },
+    jsonLd: [listLd(`Tires for ${where}`, pick), faqLd(qa), crumbLd([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])],
+    body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])}<p class="kicker">${esc(c.name)} · ${esc(s.name)}</p><h1 class="h1">${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires in ${esc(c.name)}, ${esc(s.name)}</h1><p class="lead">${esc(c.intro)}</p></div></section>
+<section class="sec tight"><div class="wrap split top">
+<div class="prose" data-reveal>${md(`## Tires for ${c.name} work
+${c.focus.map((k) => `### ${CAT_BY.get(k)!.name}
+${SIZES[k]} · [all sizes](/tires/${k})`).join("\n\n")}
+
+Need a size that isn't listed? Type it on the [quote form](/quote) — we quote most truck, OTR, forklift and farm sizes. Not sure of your size? Use the [tire size guide](/size-guide).`)}</div>
+<div class="prose" data-reveal>${md(`## Getting tires to ${c.name}
+- **Usual gateway:** ${list(gws)}
+- **Local routes:** ${c.roads}
+- **Door delivery:** to your yard, shop or job site in ${c.name}, quoted with the tires
+- **Paperwork:** commercial invoice, packing list and bill of lading for your customs broker
+
+## What to know in ${c.name}
+${c.note}`)}</div>
+</div></section>
+<section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">${esc(CAT_BY.get(a!)!.name)} for ${esc(c.name)}</h2><a class="link" href="/tires/${a}">See all →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
+<section class="sec"><div class="wrap split top">
+<div data-reveal><h2 class="h3">More in ${esc(s.name)}</h2><p><a class="link" href="${statePath(s)}">Wholesale tires in ${esc(s.name)} →</a></p>${others.length ? `<div class="mchips">${others.map((x) => `<a href="${cityPath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
+<p class="note" style="margin-top:24px">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer — your quote names the brand and model.</p></div>
+<div data-reveal><h2 class="h3">${esc(c.name)} questions</h2>${faqHtml(qa)}</div>
+</div></section>${ctaBand(`Tires delivered to ${esc(c.name)}`, `Send your sizes and quantities — we reply within ${PROMISES.replyHours} with a full quote to your ${esc(c.name)} yard or nearest port.`)}`,
+  };
+}
 
 export function usaHub(): Page {
   const qa: [string, string][] = [
@@ -48,6 +108,7 @@ ${PORTS.map((p) => `- ${p}`).join("\n")}
 
 Prefer door delivery? Choose it on the [quote form](/quote) and we include trucking from the port to your yard. See [shipping to the USA](/shipping).`)}</div>
 ${REGIONS.map((r) => `<h2 class="h3" style="margin-top:34px">${r}</h2><div class="mchips">${STATES.filter((s) => s.region === r).map((s) => `<a href="${statePath(s)}">${esc(s.name)}</a>`).join("")}</div>`).join("")}
+<h2 class="h3" style="margin-top:34px">Freight hubs and cities</h2><div class="mchips">${CITIES.map((c) => `<a href="${cityPath(c)}">${esc(c.name)}, ${c.st}</a>`).join("")}</div>
 <div class="prose" style="margin-top:40px"><h2>Questions</h2>${faqHtml(qa)}</div></div></section>${ctaBand()}`,
   };
 }
@@ -60,7 +121,7 @@ export function statePage(slug: string): Page | null {
   const full = `${LABEL[a!]}, ${low(LABEL[b!])} and ${low(LABEL[s.focus[2] ?? "trailer-tires"])} tires for ${s.name} buyers, shipped from Thailand by the pallet or container to ${gws[0]} or your door. Quote only.`;
   const desc = full.length > 160 ? full.replace(" by the pallet or container", "") : full;
   // 4 tire cards: alternate between the first two focus types
-  const pick = [...TIRES.filter((t) => t.cat === a).slice(0, 2), ...TIRES.filter((t) => t.cat === b).slice(0, 2)];
+  const pick = [...rot(TIRES.filter((t) => t.cat === a), s.slug, 2), ...rot(TIRES.filter((t) => t.cat === b), s.slug + "b", 2)];
   const near = STATES.filter((x) => x.region === s.region && x.slug !== s.slug);
   const qa: [string, string][] = [
     [`Do you deliver tires to ${s.name}?`, `Yes. For ${s.name} we usually quote to ${list(gws)}, or door delivery to your yard anywhere in ${area(s)}${s.code === "AK" || s.code === "HI" ? " (quoted case by case)" : ""}. Name another port or rail ramp on the quote form if it suits you better.`],
@@ -90,7 +151,7 @@ ${s.local}`)}</div>
 </div></section>
 <section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">Popular sizes for ${esc(s.name)}</h2><a class="link" href="/tires">All tires →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
 <section class="sec"><div class="wrap split top">
-<div data-reveal><h2 class="h3">Where we deliver in ${esc(s.name)}</h2><p>Door delivery is quoted to any address that can take a pallet or a container, including:</p><div class="mchips">${cities.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+<div data-reveal><h2 class="h3">Where we deliver in ${esc(s.name)}</h2><p>Door delivery is quoted to any address that can take a pallet or a container, including:</p><div class="mchips">${cities.map((c) => cityChip(s, c)).join("")}</div>
 ${near.length ? `<h2 class="h3" style="margin-top:34px">Nearby states</h2><div class="mchips">${near.map((x) => `<a href="${statePath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
 <p class="note" style="margin-top:24px">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer — we name the brand and model in your quote.</p></div>
 <div data-reveal><h2 class="h3">Questions from ${esc(s.name)} buyers</h2>${faqHtml(qa)}</div>

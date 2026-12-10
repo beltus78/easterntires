@@ -1,7 +1,7 @@
 import { BRANDS, BY_SLUG, CATS, MACHINES, TIRES } from "./catalog";
 import { GUIDES } from "./guides";
-import { STATES } from "./locations";
-import { statePage, statePath, usaHub } from "./locpages";
+import { CITIES, STATES } from "./locations";
+import { cityPage, cityPath, statePage, statePath, usaHub } from "./locpages";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
 import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, STATE_CODES, addressLine, type PayMethod } from "./site";
@@ -72,6 +72,7 @@ function route(path: string, url: URL): Page | null {
   if ((m = path.match(/^\/equipment\/([a-z0-9-]+)$/))) return P.machine(m[1]!);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
   if ((m = path.match(/^\/usa\/([a-z0-9-]+)$/))) return statePage(m[1]!);
+  if ((m = path.match(/^\/usa\/([a-z0-9-]+)\/([a-z0-9-]+)$/))) return cityPage(m[1]!, m[2]!);
   return null;
 }
 
@@ -96,6 +97,7 @@ function sitemap() {
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
     u("/usa", LOC_UPDATED),
     ...STATES.map((s) => u(statePath(s), LOC_UPDATED)),
+    ...CITIES.map((c) => u(cityPath(c), LOC_UPDATED)),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });

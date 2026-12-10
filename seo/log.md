@@ -2,6 +2,11 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — City pages (/usa/<state>/<city>)
+- 98 city pages for freight hubs, port cities, farm, oilfield and mining centers (e.g. Houston, Laredo, Midland, Los Angeles, Ontario, Chicago, Joliet, Savannah, Memphis, Newark, Elko, Williston). Each has its own intro (who buys tires there) and local note, local routes, usual gateway, tire types in local-demand order (sets title/H1/description), size links, 4 rotated tire cards, other cities in the state, a 3-question FAQ (FAQPage + ItemList + BreadcrumbList). State pages and /usa now link to the city pages.
+- Uniqueness check (5-word shingles, main content): average pairwise overlap 0.20, max 0.57 (same-state pairs sharing nav chips).
+- Local crawl: 244/244 sitemap URLs 200, one H1 each, no duplicate titles/descriptions, no broken links.
+
 ## 2026-12-10 — State pages (/usa) + tire-page schema fix (SC-030)
 - New hub /usa and 51 state pages /usa/<state> (50 states + Washington, DC; the site's configured market). Each state has its own hand-written intro (who buys tires there), local-conditions note (climate, terrain, rules such as California SmartWay tires, Colorado I-70 chain law, Michigan multi-axle trucks), main freight routes, usual gateways from PORTS, tire types ordered by local demand (sets title/H1/description), 4 popular-size cards, cities served, nearby-state links and a 4-question FAQ (FAQPage + ItemList + BreadcrumbList). Why: competitors rank with city/state pages (e.g. hanksugi.com "Semi Truck Tires in Houston, Texas", texastrucktire.com, Southern Tire Mart); we had no location pages at all.
 - Links: footer "Tires by state", /shipping links to /usa. Sitemap +52 URLs (lastmod 2026-12-10).

@@ -112,6 +112,6 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}</p></div></footer>
 ${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
 ${pg.scriptData ? `<script>window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};</script>` : ""}
-<script src="/app.js?v=1" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=2" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }

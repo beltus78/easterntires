@@ -1,3 +1,25 @@
+/* GA4 lead events: when a form POST to one of these endpoints succeeds, send generate_lead / sign_up. Never blocks or changes the request. */
+(function () {
+  var MAP = { "/api/quote": ["generate_lead", "quote"], "/api/contact": ["generate_lead", "contact"], "/api/wholesale": ["generate_lead", "wholesale"], "/api/order": ["generate_lead", "order"], "/api/signup": ["sign_up", "account"] };
+  var f = window.fetch;
+  if (!f || f.__leadEvents) return;
+  var w = function (input, init) {
+    var p = f.apply(this, arguments);
+    try {
+      var u = new URL(typeof input === "string" ? input : input.url, location.href);
+      var e = MAP[u.pathname];
+      var m = ((init && init.method) || (input && input.method) || "GET").toUpperCase();
+      if (e && m === "POST" && u.origin === location.origin) {
+        p.then(function (r) {
+          if (r.ok && typeof window.gtag === "function") window.gtag("event", e[0], e[0] === "sign_up" ? { method: "email" } : { lead_type: e[1] });
+        }, function () {});
+      }
+    } catch (_) {}
+    return p;
+  };
+  w.__leadEvents = true;
+  window.fetch = w;
+})();
 /* Eastern Tires — quote list, filters, quote and contact forms. No dependencies. */
 (function () {
   var KEY = "et-quote";

@@ -68,3 +68,5 @@ Every SEO change goes here (newest first): date, what changed, why.
 ## 2026-12-11 — Daily site check (Claude)
 - Search Console (Nov 11–Dec 8) shows buyers search in the plural ("11r22.5 drive tires", "295/75r22.5 steer tires", "20.5-25 loader tires"). /tire/ page titles now use the plural ("11R22.5 drive tires — Wholesale USA"); H1s, URLs and descriptions unchanged. 42 /tire/ pages checked locally: 200, one H1, unique titles.
 - IndexNow: 42 /tire/ URLs submitted after the title change (HTTP 200).
+
+- 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.

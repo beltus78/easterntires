@@ -2,6 +2,14 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-11 — SEO articles run: solid vs pneumatic forklift guide + telehandler section on forklift hub
+- Source: Search Demand sheet row "forklift tires / industrial forklift tires / telehandler tires" (USA, 18 impressions, position 59–77, landing /tires/forklift-industrial-tires, opportunity "no page"). Main keyword: solid vs pneumatic forklift tires.
+- New guide /guides/solid-vs-pneumatic-forklift-tires ("Solid vs Pneumatic Forklift Tires: How to Choose & Buy in Bulk" — shortened from the sheet's wording to keep the title ≤ 65 chars). Comparison table, when to pick each, switching checklist (rim type, multi-piece rim safety, axle pairs, data plate, non-marking), size-by-size table linking every forklift size in TIRES (6.50-10, 7.00-12, 28x9-15, 300-15), bulk-ordering steps, links to the hub, /quote, /equipment/forklifts, forklift and telehandler size guides, /tire/405-70-24-telehandler. Not-affiliated note kept. No prices, stats, transit or stock claims.
+- Hub /tires/forklift-industrial-tires: the one-line telehandler paragraph became a "Telehandler tires" section (table linking /tire/405-70-24-telehandler, /tire/400-70-20-telehandler, /tire/12-5-80-18-backhoe-front; fitment tips; link to the telehandler guide, Manitou/JCB pages; trademark note). Link to the new guide under the pneumatic/solid/cushion list; 2 new FAQs (telehandler sizes, solid vs pneumatic) in FAQPage. Sitemap lastmod for the hub 2026-12-11.
+- Competitors for "solid vs pneumatic forklift tires": tire makers' and forklift OEMs' blogs, parts distributors and a forklift-tire retailer. They explain types but none ties the choice to specific sizes or to ordering mixed pallets — our gap to fill.
+- Local check: both pages 200, one H1, title/description/canonical correct, every body link 200, guide on /guides and in the sitemap.
+- Next ideas: press-on (cushion) forklift tire sizes page/guide (we have no press-on /tire/ pages — e.g. 21x7x15, 18x5x12-1/8); 5.00-8 and 250-15 forklift /tire/ pages (sizes mentioned on the hub but no product page); foam-filled vs solid telehandler tires.
+
 ## 2026-12-10 — IndexNow ping (new standing rule)
 - Rule from Beltus: every Search Console sitemap/URL submission is followed by an IndexNow ping (added to AGENTS.md).
 - IndexNow: all 342 sitemap URLs POSTed to api.indexnow.org (key e3a91c7d52f04b6a8d17c2f95e40b8a1, keyLocation /<key>.txt) → HTTP 200 (accepted). Sent from the browser on the api.indexnow.org origin, since the container is blocked and a cross-origin POST fails CORS.

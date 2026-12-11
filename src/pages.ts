@@ -140,6 +140,8 @@ const CAT_MORE: Record<string, { md: string; qa: [string, string][] }> = {
 - **Press-on (cushion)** — smooth or lightly treaded bands pressed onto a steel hub, sized like 21x7x15. They suit cushion-tire forklifts on smooth indoor floors and don't swap with pneumatic sizes. Ask us if you need cushion sizes.
 - **Non-marking** — grey or white compounds for food, pharma and retail floors, in pneumatic and solid versions.
 
+Not sure which type fits each truck? Read [solid vs pneumatic forklift tires: how to choose](/guides/solid-vs-pneumatic-forklift-tires) — it compares ride, puncture risk, upkeep and rims, size by size.
+
 ## Common forklift sizes by truck capacity
 
 | Truck capacity (approx.) | Drive axle | Steer axle |
@@ -157,12 +159,26 @@ These are typical pairings only — always read the size on the sidewall or the 
 - **List drive and steer separately** — they are often different sizes.
 - **Send the sizes, type and quantity** on the [quote form](/quote). Pallets can mix forklift, telehandler and truck tires.
 
-## Telehandler and rough-terrain forklift tires
-Telehandlers run larger industrial sizes such as 405/70-24, 400/70-20 and 12.5/80-18, usually with an industrial (MPT or R4) tread. See tires for [Manitou](/equipment/manitou) and [JCB](/equipment/jcb) machines, or read the [tire size guide](/size-guide).`,
+## Telehandler tires
+Telehandlers and rough-terrain forklifts are a different job from warehouse forklifts: they carry loads high and far forward over site ground, so they run larger industrial tires with a bias or radial casing and an industrial (MPT or R4) tread.
+
+| Size | Typical machines | Tread |
+|---|---|---|
+| [405/70-24 (405/70R24)](/tire/405-70-24-telehandler) | Full-size telehandlers and rough-terrain forklifts | Industrial SPL / MPT, 14–16 PR |
+| [400/70-20](/tire/400-70-20-telehandler) | Compact telehandlers, compact loaders | Industrial MPT, 14–16 PR |
+| [12.5/80-18](/tire/12-5-80-18-backhoe-front) | Some compact telehandlers, backhoe fronts | Industrial lug |
+
+- **Match the size on all four wheels** — most telehandlers use one size front and rear, and stability depends on equal rolling diameter.
+- **Air, foam-filled or solid** — air rides best on rough sites; foam-filled or solid options remove flats on demolition and scrap jobs.
+- **Tell us the machine** — make, model and the size on the sidewall. Telehandler tires can share a pallet or container with forklift and truck tires.
+
+Read our [telehandler tire sizes guide](/guides/telehandler-tire-sizes) for tread types and fitment, see tires for [Manitou](/equipment/manitou) and [JCB](/equipment/jcb) machines, or check the [tire size guide](/size-guide). Machine makers' names are trademarks of their owners; Eastern Tires is an independent supplier and is not affiliated with them.`,
     qa: [
       ["Is 28x9-15 the same as 8.15-15?", "Yes. 28x9-15 and 8.15-15 are two ways of marking the same forklift tire size, and the tires swap on the same rim."],
       ["Can I replace air pneumatic forklift tires with solid tires?", "Usually yes — solid pneumatic tires are made in the same sizes to fit the same rims. They don't go flat but ride firmer. Press-on cushion tires are different and need a press-on hub."],
       ["What is the minimum order for forklift tires?", `The minimum is ${PROMISES.minOrder}. Forklift tires are small, so one pallet holds many — and you can mix sizes and add truck or OTR tires.`],
+      ["Which telehandler tire sizes do you supply?", "The most requested are 405/70-24 (also 405/70R24) for full-size telehandlers and 400/70-20 for compact machines, with industrial MPT or SPL treads. Send the size from the sidewall and the machine model, and we quote what fits."],
+      ["Should my forklift run solid or pneumatic tires?", "Air pneumatic tires ride softer and suit rough, unpaved yards; solid pneumatic tires can't go flat and suit sites with nails, glass or scrap. Both come in the same sizes for the same rims — see our [solid vs pneumatic forklift tire guide](/guides/solid-vs-pneumatic-forklift-tires)."],
       ["Do you supply non-marking forklift tires?", "Yes, non-marking compounds can be quoted in common pneumatic and solid sizes. Note 'non-marking' and the size on your quote request."],
     ],
   },

@@ -81,7 +81,7 @@ const CONTENT_UPDATED = "2026-12-04";
 const LOC_UPDATED = "2026-12-10"; // /usa and /usa/<state> pages
 // Pages rewritten after launch (bump the date when a page's content really changes).
 const PAGE_UPDATED: Record<string, string> = {
-  "/size-guide": "2026-12-09", "/shipping": "2026-12-10", "/tires/forklift-industrial-tires": "2026-12-09",
+  "/size-guide": "2026-12-09", "/shipping": "2026-12-10", "/tires/forklift-industrial-tires": "2026-12-11",
   ...Object.fromEntries(BRANDS.map((b) => [`/brands/${b.slug}`, "2026-12-09"])),
   ...Object.fromEntries(TIRES.map((t) => [`/tire/${t.slug}`, "2026-12-10"])), // Product markup removed (SC-030)
 };

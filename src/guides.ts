@@ -889,5 +889,82 @@ Retreaders check every casing before they put new tread on it — visual checks 
 We supply [retread 11R22.5 drives](/tire/retread-11r22-5-drive), [retread 295/75R22.5 trailer tires](/tire/retread-295-75r22-5-trailer) and graded used casings. See [used & retread tires](/tires/used-retread-tires) or [request a quote](/quote).
 `,
   },
+  {
+    slug: "solid-vs-pneumatic-forklift-tires",
+    title: "Solid vs Pneumatic Forklift Tires: How to Choose & Buy in Bulk",
+    description: "Solid vs pneumatic forklift tires compared: puncture risk, ride, floors, rims and upkeep, plus how to pick a type for each size and order mixed pallets.",
+    published: "2026-12-11",
+    img: "forklift-yard",
+    body: `
+Most outdoor and mixed-use forklifts in the US run on pneumatic-size tires: 6.50-10, 7.00-12, 28x9-15, 300-15 and similar. For every one of those sizes you have a real choice — **air-filled pneumatic** or **solid pneumatic** rubber on the same rim. Picking the right type for each truck saves downtime and keeps a mixed fleet simple to restock. This guide walks through the trade-offs and then shows how to order both types in one shipment.
+
+## The two tire types in one minute
+- **Air pneumatic** — a tube-type or tubeless tire filled with air, with a deep industrial lug tread. It flexes over bumps, so it rides softly and grips well on gravel, dirt and broken pavement.
+- **Solid pneumatic** — a tire made of solid rubber, usually in layers (a hard base that sits on the rim, a cushioning middle and a wear-resistant tread). It is built in the **same sizes** as air tires and mounts on the same type of rim, but it cannot go flat.
+
+Both are different from **press-on (cushion)** tires such as 21x7x15. Press-ons are pressed onto a smooth steel band and are used on cushion-tire forklifts that work on smooth indoor floors. They do not swap with pneumatic sizes — if your truck has press-on tires, you are choosing between press-on compounds, not between solid and air. Our [forklift tire size guide](/guides/forklift-tire-sizes-explained) shows how to tell the formats apart.
+
+## Side-by-side comparison
+
+| Factor | Air pneumatic | Solid pneumatic |
+|---|---|---|
+| Punctures and blowouts | Can puncture on nails, glass, scrap or rebar | Puncture-proof — no air to lose |
+| Ride and operator comfort | Softer, absorbs bumps | Firmer; more vibration on rough ground |
+| Rough or unpaved surfaces | Best choice for gravel, dirt and potholes | Works, but rides harder |
+| Smooth concrete and docks | Fine | Very good — stable, low roll |
+| Daily upkeep | Pressure checks needed; low pressure hurts stability and wear | No pressure checks |
+| Weight | Lighter | Heavier per tire (matters for freight and handling) |
+| Stability with high loads | Good at correct pressure | Very stable — little sidewall flex |
+| Downtime risk | A flat stops the truck | Mainly scheduled replacement at wear line |
+
+## When air pneumatic makes sense
+- **Long runs on rough ground** — lumber yards, building-supply yards, farms and construction sites where the truck crosses gravel, ruts and potholes all day.
+- **Operator comfort matters most** — long shifts on uneven surfaces, where a softer ride reduces shock to the operator and the truck.
+- **Light-to-moderate debris** — sites that keep scrap and nails under control, so flats are rare.
+- **Speed and distance** — trucks that travel longer distances between buildings tend to suit the flexing sidewall of an air tire.
+
+If you stay with air tires, plan for regular pressure checks and keep spare inner tubes or tires on hand. A forklift running on a soft tire leans more and wears the tread unevenly.
+
+## When solid pneumatic makes sense
+- **Debris on the floor or yard** — recycling, scrap, pallet repair, glass, metal fabrication and demolition sites where punctures are a weekly problem.
+- **Downtime is expensive** — dock and cross-dock work, where one flat can hold up a trailer.
+- **Mostly smooth surfaces with occasional outdoor runs** — warehouses with a paved yard.
+- **No time for pressure checks** — fleets that want one less daily inspection item.
+
+Solid tires ride harder, so they are less pleasant on long, rough runs. Many fleets split the difference: solids on the trucks that work near debris, air tires on the trucks that work rough yards.
+
+## Things to check before switching from air to solid
+- **Same size, same rim type** — solid pneumatic tires are made to fit the same rims, but rim width and design still matter. Read the rim marking or tell us the rim on your quote request so we match the tire to it.
+- **Rim safety** — many forklift wheels are split or multi-piece rims. Have them demounted and mounted only by a trained tire technician with the right tools, and never inflate an air tire on a multi-piece rim outside a safety cage.
+- **Axle pairs** — replace both tires on an axle together and never mix solid and air tires on the same axle; the different deflection makes the truck lean and pull.
+- **Truck specs** — check the truck's data plate and manual, and ask your forklift dealer if you are unsure whether a tire-type change affects the truck's rated capacity or stability.
+- **Non-marking floors** — food, pharmaceutical and retail floors may need non-marking (gray or white) compounds. They are available in both air and solid versions.
+
+## Choosing by size
+These are the forklift sizes we list. Every one can be quoted as air pneumatic or solid pneumatic.
+
+| Size | Typical truck | Common choice |
+|---|---|---|
+| [6.50-10](/tire/6-50-10-forklift) | 2–3 ton (4,000–6,000 lb) forklifts, tow tractors | Solid for warehouses and docks; air for yards |
+| [7.00-12](/tire/7-00-12-forklift) | 2.5–3.5 ton forklifts | Both — often split by site within one fleet |
+| [28x9-15 (8.15-15)](/tire/28x9-15-forklift) | 3–5 ton yard forklifts | Air for lumber and brick yards; solid where scrap is common |
+| [300-15](/tire/300-15-forklift) | 7–10 ton forklifts, container handlers | Solid where debris and heavy loads are the norm, e.g. steel mills and ports |
+
+Drive and steer axles are often different sizes — for example 6.50-10 on the drive axle and 5.00-8 on the steer axle. List both on your request. For the full table of sizes by truck capacity, see [forklift & industrial tires](/tires/forklift-industrial-tires).
+
+## Ordering forklift tires in bulk
+Forklift tires are small, so a single pallet holds many — and you can mix types and sizes on the same pallet. That makes it easy to restock a whole fleet in one order.
+
+- **Count your trucks by size and type** — e.g. twelve trucks on 6.50-10 solid, six on 28x9-15 air.
+- **Decide on spares** — fleets that switch to solids often keep fewer spares; air-tire fleets usually keep a few tires and tubes per size on the shelf.
+- **Note special needs** — non-marking compound, tube-type or tubeless, and the rim type.
+- **Add other tires if you need them** — telehandler, truck or OTR tires can share the shipment. Telehandler sizes such as [405/70-24](/tire/405-70-24-telehandler) are covered in our [telehandler tire guide](/guides/telehandler-tire-sizes).
+
+We quote by email: the brand and model for each line, the type (air or solid) and freight to your US port, rail ramp or door. Brand availability changes by size, so each quote names exactly what you will receive. Brand names are trademarks of their owners; Eastern Tires is an independent supplier, not affiliated with any tire or forklift maker.
+
+## Get a quote
+Send your sizes, tire type and quantities on the [quote form](/quote). Not sure which type fits a truck? Tell us what the truck does and where it works, and we will suggest air or solid for each size. Browse all [forklift and industrial tires](/tires/forklift-industrial-tires) or see tires for [forklifts](/equipment/forklifts).
+`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

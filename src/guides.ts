@@ -316,6 +316,7 @@ When you buy [used truck tires](/tires/used-retread-tires), agree a minimum trea
     title: "11R24.5 vs 285/75R24.5: Differences and When to Swap",
     description: "How 11R24.5 and 285/75R24.5 truck tires compare in height, rim fit and use, why fleets choose 24.5-inch tires, and the rules for mixing them on a truck.",
     published: "2026-12-10",
+    updated: "2026-12-15",
     img: "semi-front",
     body: `
 24.5-inch truck tires are the taller cousins of the common 22.5-inch sizes. The two you'll see most are **11R24.5** and **285/75R24.5**.
@@ -338,7 +339,11 @@ Fleets buying new equipment mostly spec 22.5 wheels; 24.5 sizes remain common on
 The 24.5 sizes are about two inches taller than their 22.5 counterparts. Changing rim diameter means changing wheels — not something to do one tire at a time. See [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) for the 22.5 sizes.
 
 ## Ordering 24.5 tires
-24.5-inch steer, drive and trailer tires are quoted on request — type the size, position and load range on the [quote form](/quote), or mix them with [22.5-inch truck tires](/tires/truck-tires) in the same container.
+Both sizes have their own pages, by position:
+- **11R24.5:** [drive](/tire/11r24-5-drive) · [steer / all-position](/tire/11r24-5-steer-all-position) · [trailer](/tire/11r24-5-trailer) · [retread drive](/tire/retread-11r24-5-drive)
+- **285/75R24.5:** [drive](/tire/285-75r24-5-drive) · [steer / all-position](/tire/285-75r24-5-steer-all-position) · [trailer](/tire/285-75r24-5-trailer) · [retread drive & trailer](/tire/retread-285-75r24-5-drive-trailer)
+
+Type the size, position and load range on the [quote form](/quote), or mix them with [22.5-inch truck tires](/tires/truck-tires) in the same container.
 `,
   },
   {
@@ -394,7 +399,7 @@ Don't mix sizes on one axle or dual pair. For machine-specific sizes see [dump t
 A wide-base single replaces two dual tires with one wide tire on a wider wheel. Many fleets now run them on drive and trailer axles; others stay with duals. Here's how to decide.
 
 ## The common sizes
-- **445/50R22.5** and **455/55R22.5** — wide-base singles that replace duals such as 275/80R22.5, 295/75R22.5 or 11R22.5.
+- **[445/50R22.5](/tire/445-50r22-5-wide-base)** and **[455/55R22.5](/tire/455-55r22-5-wide-base)** — wide-base singles that replace duals such as 275/80R22.5, 295/75R22.5 or 11R22.5.
 - **385/65R22.5** and **425/65R22.5** — wide singles used mostly on steer axles, tankers, heavy trailers and cranes. See [385/65R22.5](/tire/385-65r22-5-wide-base) and [425/65R22.5 super single](/tire/425-65r22-5-super-single).
 
 ## Why fleets switch to singles
@@ -428,7 +433,7 @@ Forklift tire sizes come in three formats. Once you know which one your truck us
 Two numbers: **section width – rim diameter**, in inches.
 - **6.50-10** — 6.5 inches wide on a 10-inch rim.
 - **7.00-12** — 7 inches wide on a 12-inch rim.
-- **8.25-15**, **300-15** — larger trucks and container handlers.
+- **[8.25-15](/tire/8-25-15-forklift)**, **[300-15](/tire/300-15-forklift)** — larger trucks and container handlers.
 
 Solid pneumatic tires (solid rubber, no air) are made in the **same sizes** to fit the same rims, so you can switch from air to solid without changing wheels. See [6.50-10](/tire/6-50-10-forklift) and [7.00-12](/tire/7-00-12-forklift).
 
@@ -473,6 +478,7 @@ Common rear sizes include [18.4-38](/tire/18-4-38-tractor), [18.4-34](/tire/18-4
 ## Radial sizes: 18.4R38 and 480/80R46
 - **18.4R38** — the same nominal size in radial construction.
 - **480/80R46** — metric radial: 480 mm wide, 80 series sidewall, 46-inch rim.
+- **[380/85R34](/tire/380-85r34-tractor)** — the metric radial version of 14.9R34, used on utility tractor rears and MFWD fronts.
 - **IF / VF** markings on some radials mean the tire can carry its load at lower pressure, which reduces soil compaction.
 
 ## Tread codes
@@ -505,7 +511,7 @@ Planting and harvest windows are short. Order early, by the pallet or mixed cont
 Skid steers turn by skidding, so they wear tires faster than almost any other machine. Picking the right size and tread makes a big difference.
 
 ## The common sizes
-- **10-16.5** — about 10 inches wide on a 16.5-inch rim. Common on smaller and mid-size machines.
+- **10-16.5** — about 10 inches wide on a 16.5-inch rim. Common on smaller and mid-size machines. See the [10-16.5 skid steer tire](/tire/10-16-5-skid-steer).
 - **12-16.5** — about 12 inches wide on a 16.5-inch rim. Common on mid-size and large machines. See the [12-16.5 skid steer tire](/tire/12-16-5-skid-steer).
 - **14-17.5** and **15-19.5** — larger machines and heavy work.
 
@@ -616,6 +622,7 @@ Add sizes from the [catalog](/tires) to your quote list and [request a quote](/q
     title: "445/50R22.5 Wide-Base Tires: What Fleets Should Know",
     description: "What the 445/50R22.5 wide-base size means, which dual sizes it replaces, the wheels it needs, and the checks to make before moving drive or trailer axles to singles.",
     published: "2026-12-10",
+    updated: "2026-12-15",
     img: "truck-axle",
     body: `
 **445/50R22.5** is the most common wide-base single for North American drive and trailer axles. It replaces a dual pair with one wide tire.
@@ -643,7 +650,7 @@ Drive models have a deep lug or block tread for traction; trailer models use a s
 Read the full comparison in [wide-base single vs dual tires](/guides/wide-base-single-vs-dual-truck-tires).
 
 ## Order
-445/50R22.5 is quoted on request. Type the size and position on the [quote form](/quote) or mix it with [truck tires](/tires/truck-tires) and [trailer tires](/tires/trailer-tires) in one container.
+See the [445/50R22.5 wide-base tire](/tire/445-50r22-5-wide-base) page, or the taller [455/55R22.5](/tire/455-55r22-5-wide-base). Type the size and position on the [quote form](/quote) or mix it with [truck tires](/tires/truck-tires) and [trailer tires](/tires/trailer-tires) in one container.
 `,
   },
   {
@@ -1042,7 +1049,7 @@ Get the answers in writing, on the quote.
 If you import, you will deal with US customs. A shipment normally comes with a **commercial invoice, packing list and bill of lading**, and a certificate of origin when requested. Duties and rules depend on the tire type, its origin and the rules in force when it lands, so **use a licensed US customs broker** and ask them to confirm the requirements for each line before you order. Tires for highway use must carry DOT markings. Read [buying truck tires from Thailand](/guides/buying-truck-tires-from-thailand) for the general steps.
 
 ## Buying retreads from Eastern Tires
-We export new, used and retread tires from Thailand to US buyers only. The minimum order is one pallet, and you can mix [retread 11R22.5 drive tires](/tire/retread-11r22-5-drive), [retread 295/75R22.5 trailer tires](/tire/retread-295-75r22-5-trailer), graded used tires and new tires on pallets or in a 20 or 40 ft container. We deliver to a US port, rail ramp or your door — see [shipping](/shipping). Each quote states sizes, tread, condition and what is included; it does not promise stock until the quote is confirmed.
+We export new, used and retread tires from Thailand to US buyers only. The minimum order is one pallet, and you can mix [retread 11R22.5 drive tires](/tire/retread-11r22-5-drive), [retread 295/75R22.5 drive tires](/tire/retread-295-75r22-5-drive), [retread 295/75R22.5 trailer tires](/tire/retread-295-75r22-5-trailer), 24.5-inch retreads ([11R24.5 drive](/tire/retread-11r24-5-drive), [285/75R24.5 drive & trailer](/tire/retread-285-75r24-5-drive-trailer)), graded used tires and new tires on pallets or in a 20 or 40 ft container. We deliver to a US port, rail ramp or your door — see [shipping](/shipping). Each quote states sizes, tread, condition and what is included; it does not promise stock until the quote is confirmed.
 
 Brand names are trademarks of their owners; Eastern Tires is an independent supplier, not affiliated with any tire maker or retreader.
 

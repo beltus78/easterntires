@@ -149,7 +149,7 @@ Not sure which type fits each truck? Read [solid vs pneumatic forklift tires: ho
 | 1.5–2.5 ton (3,000–5,000 lb) | 6.50-10 · 21x8-9 | 5.00-8 · 18x7-8 |
 | 2.5–3.5 ton (5,000–7,000 lb) | 7.00-12 · 28x9-15 | 6.00-9 · 6.50-10 |
 | 4–5 ton (8,000–10,000 lb) | 250-15 · 300-15 | 7.00-12 |
-| 7–10 ton (15,000–22,000 lb) | 8.25-15 · 300-15 · 9.00-20 | 8.25-15 |
+| 7–10 ton (15,000–22,000 lb) | [8.25-15](/tire/8-25-15-forklift) · [300-15](/tire/300-15-forklift) · 9.00-20 | 8.25-15 |
 
 These are typical pairings only — always read the size on the sidewall or the truck's data plate, because makes and masts differ.
 

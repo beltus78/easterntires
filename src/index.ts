@@ -84,6 +84,12 @@ const PAGE_UPDATED: Record<string, string> = {
   "/size-guide": "2026-12-09", "/shipping": "2026-12-10", "/tires/forklift-industrial-tires": "2026-12-11",
   ...Object.fromEntries(BRANDS.map((b) => [`/brands/${b.slug}`, "2026-12-09"])),
   ...Object.fromEntries(TIRES.map((t) => [`/tire/${t.slug}`, "2026-12-10"])), // Product markup removed (SC-030)
+  // 2026-12-15 gap products (new listings), OTR tread options, and the category/size-guide pages that list them.
+  ...Object.fromEntries(["retread-295-75r22-5-drive", "retread-11r24-5-drive", "retread-285-75r24-5-drive-trailer", "445-50r22-5-wide-base", "455-55r22-5-wide-base",
+    "11r24-5-drive", "11r24-5-steer-all-position", "11r24-5-trailer", "285-75r24-5-drive", "285-75r24-5-steer-all-position", "285-75r24-5-trailer",
+    "225-70r19-5", "10-16-5-skid-steer", "8-25-15-forklift", "380-85r34-tractor", "20-5-25-loader", "23-5-25-loader", "26-5-25-loader", "29-5-25-loader",
+  ].map((s) => [`/tire/${s}`, "2026-12-15"])),
+  ...Object.fromEntries(["/tires", "/size-guide", "/tires/truck-tires", "/tires/trailer-tires", "/tires/otr-tires", "/tires/forklift-industrial-tires", "/tires/agricultural-tires", "/tires/used-retread-tires"].map((p) => [p, "2026-12-15"])),
 };
 function sitemap() {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];

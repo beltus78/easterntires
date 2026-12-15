@@ -966,5 +966,89 @@ We quote by email: the brand and model for each line, the type (air or solid) an
 Send your sizes, tire type and quantities on the [quote form](/quote). Not sure which type fits a truck? Tell us what the truck does and where it works, and we will suggest air or solid for each size. Browse all [forklift and industrial tires](/tires/forklift-industrial-tires) or see tires for [forklifts](/equipment/forklifts).
 `,
   },
+  {
+    slug: "where-to-buy-retread-truck-tires",
+    title: "Where to Buy Retread Truck Tires in Bulk: A US Fleet Guide",
+    description: "Where US fleets and dealers buy retread truck tires in bulk — local retreaders, dealer networks, wholesalers and imports — and what to check before you order.",
+    published: "2026-12-15",
+    img: "warehouse-tires",
+    body: `
+If you run more than a handful of trucks, buying retreads one or two at a time from whoever has them in stock gets expensive and inconsistent. Buying in bulk means fewer suppliers, matched treads across your fleet and a simpler shop. This guide covers **where to buy retread tires** in volume in the US, how the main options compare, and the questions that separate a good retread load from a bad one.
+
+## Four places fleets buy retreads
+
+### 1. A local or regional retread plant
+Many retreaders sell direct to fleets. The usual model is **casing exchange**: you send in your own worn casings and get them back retreaded, or you buy "stock" retreads built on casings the plant already holds.
+- **Good for:** fleets that want their own casings back and a tread program run by one shop.
+- **Watch for:** capacity at busy times, and whether the plant can supply the tread designs you want in every size you run.
+
+### 2. A commercial tire dealer network
+National and regional commercial tire dealers sell retreads through their branches, often with mounting, road service and casing management bundled in.
+- **Good for:** fleets that want service and tires from one source across several locations.
+- **Watch for:** pricing that depends on a service contract, and tread brands tied to the dealer's own network.
+
+### 3. Used-tire and retread wholesalers
+Wholesalers buy retreads and graded casings in volume and resell them by the pallet or truckload to dealers, resellers and fleets.
+- **Good for:** resellers and fleets that buy on cost and already have their own shop to mount and balance.
+- **Watch for:** mixed quality inside one load. Insist on sorting by size, position and tread depth, and get photos.
+
+### 4. Importing retreads by the pallet or container
+You can also buy retreads and casings from an overseas exporter and bring them in by pallet or ocean container, often mixed with new and used tires in the same load.
+- **Good for:** dealers and larger fleets that order in container volumes and want one shipment covering several tire types.
+- **Watch for:** longer planning, customs paperwork and the need for a customs broker. More on that below.
+
+## How the options compare
+
+| Option | Minimum order | Your own casings? | Who mounts | Planning needed |
+|---|---|---|---|---|
+| Local retread plant | Small batches | Usually yes | Plant or your shop | Low |
+| Dealer network | A few tires | Often yes | Dealer | Low |
+| Wholesaler | Pallet or truckload | No | Your shop | Medium |
+| Import (pallet/container) | One pallet and up | No | Your shop | Higher |
+
+Many fleets combine them: casing exchange with a local plant for their best casings, and pallet or container loads of retreads and used tires for trailers and lower-mileage trucks.
+
+## What to check before you buy
+
+### The retread process
+There are two main ways to put new tread on a casing:
+- **Pre-cure** — the tread rubber is molded and cured first, then bonded to the buffed casing with a thin layer of cushion gum and cured again in a chamber. Tread designs are made in strips, so a plant can offer many patterns.
+- **Mold-cure** (sometimes called hot cap) — uncured rubber is applied to the buffed casing and the tread pattern is formed in a heated mold, much like a new tire.
+
+Both are widely used for truck tires. Ask which process the supplier uses for each size and tread, and keep the same tread design on an axle.
+
+### Casing age and DOT code
+Every casing carries its original **DOT code**, with the week and year it was built in the last four digits. Retreaders also add their own retread identification. Ask for the age range in the load and check it on arrival. Our guide to [reading DOT date codes](/guides/how-to-read-dot-tire-date-code) shows where to look.
+
+### Number of retreads
+Ask whether casings are first-, second- or later-life retreads, and how that is recorded. There is no fixed limit — it depends on inspection — but you should know what you are buying. See [how many times a truck tire can be retreaded](/guides/how-many-times-can-truck-tires-be-retreaded).
+
+### Position: drive, trailer — and steer
+Most bulk retread buying is for **drive** and **trailer** axles: lug treads on drives, rib treads on trailers. On steer axles the federal rule is specific. Under 49 CFR 393.75:
+- **Buses** may not run regrooved, recapped or retreaded tires on the **front wheels**.
+- **Trucks and truck tractors** may not run **regrooved** tires with a load-carrying capacity of 4,920 lb or more on the front wheels.
+
+The federal rule does not ban retreads on truck steer axles, but most fleets keep new tires there by policy, and some states, customers or insurers have their own requirements. Check the current regulation text and your own policy before buying steer retreads. Our [regrooving guide](/guides/regrooving-truck-tires-rules) covers the regroove side.
+
+### Inspection and warranty questions
+- How is each casing inspected before retreading, and what fails it?
+- Are nail-hole and section repairs allowed, and how many per casing?
+- What does the warranty cover (workmanship, tread separation), for how long, and how is a claim handled — especially if the supplier is far away?
+- Will you get photos of the actual tires, sorted by size and position, before payment?
+
+Get the answers in writing, on the quote.
+
+## Importing retreads: the paperwork
+If you import, you will deal with US customs. A shipment normally comes with a **commercial invoice, packing list and bill of lading**, and a certificate of origin when requested. Duties and rules depend on the tire type, its origin and the rules in force when it lands, so **use a licensed US customs broker** and ask them to confirm the requirements for each line before you order. Tires for highway use must carry DOT markings. Read [buying truck tires from Thailand](/guides/buying-truck-tires-from-thailand) for the general steps.
+
+## Buying retreads from Eastern Tires
+We export new, used and retread tires from Thailand to US buyers only. The minimum order is one pallet, and you can mix [retread 11R22.5 drive tires](/tire/retread-11r22-5-drive), [retread 295/75R22.5 trailer tires](/tire/retread-295-75r22-5-trailer), graded used tires and new tires on pallets or in a 20 or 40 ft container. We deliver to a US port, rail ramp or your door — see [shipping](/shipping). Each quote states sizes, tread, condition and what is included; it does not promise stock until the quote is confirmed.
+
+Brand names are trademarks of their owners; Eastern Tires is an independent supplier, not affiliated with any tire maker or retreader.
+
+## Get a quote
+Browse [used & retread tires](/tires/used-retread-tires), read [how to order](/how-to-order), then send your sizes, positions and quantities on the [quote form](/quote).
+`,
+  },
 ];
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));

@@ -78,7 +78,7 @@ export function cityPage(stateSlug: string, slug: string): Page | null {
 <section class="sec tight"><div class="wrap split top">
 <div class="prose" data-reveal>${md(`## Tires for ${c.name} work
 ${c.focus.map((k) => `### ${CAT_BY.get(k)!.name}
-${SIZES[k]} · [all sizes](/tires/${k})`).join("\n\n")}
+${SIZES[k]} · [${k === "truck-tires" ? "all wholesale semi truck tire sizes" : "all sizes"}](/tires/${k})`).join("\n\n")}
 
 Need a size that isn't listed? Type it on the [quote form](/quote) — we quote most truck, OTR, forklift and farm sizes. Not sure of your size? Use the [tire size guide](/size-guide).`)}</div>
 <div class="prose" data-reveal>${md(`## Getting tires to ${c.name}
@@ -149,7 +149,7 @@ export function statePage(slug: string): Page | null {
     body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name]])}<p class="kicker">${esc(s.region)} · ${esc(s.code)}</p><h1 class="h1">${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires for ${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p></div></section>
 <section class="sec tight"><div class="wrap split top">
 <div class="prose" data-reveal>${md(`## What ${s.name} buyers order
-${s.focus.map((c) => `### ${CAT_BY.get(c)!.name}\n${CAT_LINE[c](s)} [See all: ${CAT_BY.get(c)!.name}](/tires/${c}).`).join("\n\n")}`)}</div>
+${s.focus.map((c) => `### ${CAT_BY.get(c)!.name}\n${CAT_LINE[c](s)} [See all: ${c === "truck-tires" ? "wholesale semi truck tires" : CAT_BY.get(c)!.name}](/tires/${c}).`).join("\n\n")}`)}</div>
 <div class="prose" data-reveal>${md(`## Delivery to ${s.name}
 - **Usual gateways:** ${list(gws)}
 - **Main freight routes:** ${s.roads}

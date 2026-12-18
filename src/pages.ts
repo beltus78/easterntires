@@ -131,8 +131,67 @@ export function tiresAll(): P {
     body: listBody(TIRES, "", "All tires", "Truck, trailer, OTR, forklift, farm, used and retread tires — shipped from Thailand to US buyers by the pallet or container."),
   };
 }
+// Size-first hub for /tires/truck-tires: one row per size, links to every steer/drive/trailer/used/retread page we list.
+// Built from TIRES so new listings appear automatically. Load ranges come from each listing's own specs.
+const PLY: Record<string, string> = { F: "12", G: "14", H: "16", J: "18", L: "20" };
+function truckSizeTable() {
+  const pool = TIRES.filter((t) => ["truck-tires", "trailer-tires"].includes(t.cat) || (t.cat === "used-retread-tires" && /R2[24]\.5$/.test(t.size)));
+  const sizes = [...new Set(pool.map((t) => t.size))];
+  const cell = (xs: Tire[]) => xs.length ? xs.map((t) => `[${t.cond === "New" ? t.position.split(" (")[0] : `${t.cond} ${t.position.toLowerCase()}`}](/tire/${t.slug})`).join(" · ") : "—";
+  const rows = sizes.map((sz) => {
+    const all = pool.filter((t) => t.size === sz), nw = all.filter((t) => t.cond === "New");
+    const steer = nw.filter((t) => /steer|all-position/i.test(t.position));
+    const drive = nw.filter((t) => /drive/i.test(t.position));
+    const trailer = nw.filter((t) => /trailer/i.test(t.position));
+    const lr = [...new Set(nw.flatMap((t) => (t.specs.find(([k]) => k === "Load range")?.[1] ?? "").match(/\b[FGHJL]\b/g) ?? []))].sort();
+    return `| **${sz}** | ${cell(steer)} | ${cell(drive)} | ${cell(trailer)} | ${cell(all.filter((t) => t.cond !== "New"))} | ${lr.map((l) => `${l} (${PLY[l]}-ply)`).join(", ") || "See tire page"} |`;
+  });
+  return `| Size | Steer / all-position | Drive | Trailer | Used & retread | Load range |\n|---|---|---|---|---|---|\n${rows.join("\n")}`;
+}
 // Extra buying-guide content for category pages (markdown + FAQ). General facts only — no prices, stock or transit promises.
 const CAT_MORE: Record<string, { md: string; qa: [string, string][] }> = {
+  "truck-tires": {
+    md: `## Semi truck tire sizes we quote, by position
+Find your size in the left column, then pick the position. Every link opens the tire page with its specs and an "add to quote" button. Multi-position tires appear in more than one column.
+
+${truckSizeTable()}
+
+Load ranges shown are the ones we usually quote for each size; the exact load index is on each tire page. Don't see your size, tread or load range? Type it on the [quote form](/quote) — we source many more sizes than we list.
+
+## How wholesale semi truck tire orders work
+- **Minimum one pallet** — ${PROMISES.palletTires}. Most fleets and dealers order by the pallet first, then move to full containers.
+- **20 ft or 40 ft containers** — a container can mix sizes and positions: steer, drive and trailer tires, plus used casings, retreads, OTR or forklift tires. How many fit depends on the sizes and how they are loaded, so we work out the load plan with your quote. Our [container buying checklist](/guides/buying-tires-by-the-container-checklist) covers what to decide first.
+- **Delivered to a US port, rail ramp or your door** — see [shipping and delivery](/shipping) and [how to order](/how-to-order). Imports go through your customs broker; we supply the commercial invoice, packing list and bill of lading.
+- **New tires are DOT-marked for US roads**, and each quote names the brand, model, load range and tread for every line. Brand names are trademarks of their owners; Eastern Tires is an independent supplier, not affiliated with any manufacturer.
+
+## Steer, drive or trailer — choosing by position
+- **Steer** tires carry the front axle and do the turning, so they use a rib tread for straight tracking and even wear. Federal rules ask for more tread depth on steer tires than on other positions — see [minimum tread depth for truck tires](/guides/minimum-tread-depth-truck-tires).
+- **Drive** tires put the engine's torque on the road. Closed-shoulder lug treads suit long haul; open-shoulder treads bite better in snow, mud and on regional routes.
+- **Trailer** tires roll free but fight scrub on tandem axles and curbs, so they use a scrub-resistant rib. Van, reefer and flatbed fleets usually run [295/75R22.5 trailer](/tire/295-75r22-5-trailer) or [11R22.5 trailer](/tire/11r22-5-trailer) tires.
+- **All-position** tires can run on steer or trailer axles — handy for mixed fleets and for keeping fewer SKUs in a shop.
+
+Our guide to [steer vs drive vs trailer tires](/guides/steer-vs-drive-vs-trailer-tires) goes deeper, and [how to read truck tire sizes](/guides/how-to-read-truck-tire-sizes) explains every number on the sidewall.
+
+## 22.5-inch, 24.5-inch, 19.5-inch and wide-base
+- **22.5-inch low profile** (295/75R22.5, 11R22.5) is what most Class 8 tractors and trailers run today.
+- **24.5-inch** (11R24.5, 285/75R24.5) is common on older equipment, heavy haul and some vocational trucks — compare them in [11R24.5 vs 285/75R24.5](/guides/11r24-5-vs-285-75r24-5).
+- **Heavy-duty sizes** like [315/80R22.5](/tire/315-80r22-5-mixed-service) suit dump and mixed-service trucks; see [315/80R22.5 dump truck tires](/guides/315-80r22-5-dump-truck-tires).
+- **19.5 and 17.5-inch** sizes fit medium-duty box trucks, step vans and shuttle buses.
+- **Wide-base singles** (445/50R22.5, 455/55R22.5) replace a pair of duals on one wheel — read [wide-base single vs dual](/guides/wide-base-single-vs-dual-truck-tires) before you switch.
+
+## Load range and ply rating
+Load range is a letter that stands for the tire's strength: F = 12-ply rating, G = 14, H = 16, J = 18 and L = 20. A higher load range carries more weight at a higher inflation pressure. Match the load range on the tires you are replacing, or the one on your vehicle's placard — our [11R22.5 load range G vs H guide](/guides/11r22-5-load-range-g-vs-h) shows how to choose.
+
+## Lower-cost options: retreads and used casings
+Trailer and some drive positions are where many fleets save with [used and retread truck tires](/tires/used-retread-tires). Retreads and graded used tires can share a container with new steer tires. Read [new vs used vs retread truck tires](/guides/new-vs-used-vs-retread-truck-tires) to see where each one fits.`,
+    qa: [
+      ["Do you sell semi truck tires wholesale to US fleets and dealers?", `Yes. We supply new, used and retread semi truck tires to buyers in the United States only, from ${PROMISES.minOrder} up to full 20 ft or 40 ft containers, delivered to a US port, rail ramp or your door.`],
+      ["What is the minimum order for wholesale truck tires?", `The minimum is ${PROMISES.minOrder} — ${PROMISES.palletTires}. You can mix sizes and steer, drive and trailer positions on one pallet.`],
+      ["Can I mix steer, drive and trailer tires in one container?", "Yes. Mixed containers are normal: list each size, position, load range and quantity on the quote form and we plan the load. Used, retread, OTR and forklift tires can go in the same container."],
+      ["Which load range do I need for 11R22.5 or 295/75R22.5?", "Most tractors and trailers run load range G (14-ply) or H (16-ply) in these sizes. Match the tires you run now or the vehicle placard; see our [11R22.5 load range G vs H guide](/guides/11r22-5-load-range-g-vs-h)."],
+      ["How do I get a price for semi truck tires?", `Send your sizes, positions and quantities on the [quote form](/quote). We reply within ${PROMISES.replyHours} with brand and model options and freight to your US delivery point. We don't publish prices on the site.`],
+    ],
+  },
   "forklift-industrial-tires": {
     md: `## Pneumatic, solid or cushion — which forklift tire?
 - **Air pneumatic** — air-filled, with a deep industrial lug. The smoothest ride for outdoor yards, gravel and uneven ground, but they can puncture.
@@ -190,7 +249,7 @@ export function category(slug: string): P | null {
   return {
     path: `/tires/${slug}`, title: c.title, rawTitle: true, description: c.intro, image: SITE.url + img(c.img),
     jsonLd: [listLd(c.name, items), ...(more ? [faqLd(more.qa)] : []), crumbLd([["/tires", "Tires"], [`/tires/${slug}`, c.name]])], scriptData: { tires: quoteData() },
-    body: listBody(items, slug, c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}</div>`),
+    body: listBody(items, slug, c.h1 ?? c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}</div>`),
   };
 }
 

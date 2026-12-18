@@ -90,6 +90,7 @@ const PAGE_UPDATED: Record<string, string> = {
     "225-70r19-5", "10-16-5-skid-steer", "8-25-15-forklift", "380-85r34-tractor", "20-5-25-loader", "23-5-25-loader", "26-5-25-loader", "29-5-25-loader",
   ].map((s) => [`/tire/${s}`, "2026-12-15"])),
   ...Object.fromEntries(["/tires", "/size-guide", "/tires/truck-tires", "/tires/trailer-tires", "/tires/otr-tires", "/tires/forklift-industrial-tires", "/tires/agricultural-tires", "/tires/used-retread-tires"].map((p) => [p, "2026-12-15"])),
+  "/tires/truck-tires": "2026-12-18", // size-first wholesale hub (SD 132, CW 31/81)
 };
 function sitemap() {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];

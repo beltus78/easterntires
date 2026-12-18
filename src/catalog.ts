@@ -4,12 +4,13 @@
 
 export const img = (name: string) => `/img/${name}.webp`;
 
-export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string; body: string };
+export type Cat = { slug: string; name: string; short: string; title: string; intro: string; img: string; body: string; h1?: string };
 export const CATS: Cat[] = [
   {
     slug: "truck-tires", name: "Truck tires (TBR)", short: "Truck", img: "semi-red",
-    title: "Wholesale Truck Tires — 295/75R22.5, 11R22.5 & More",
-    intro: "Steer, drive and all-position truck and bus radial (TBR) tires in the sizes US fleets run most: 295/75R22.5, 11R22.5, 315/80R22.5, 385/65R22.5 and more.",
+    title: "Wholesale Semi Truck Tires — 295/75R22.5, 11R22.5 & More",
+    h1: "Wholesale semi truck tires",
+    intro: "Wholesale semi truck tires by the pallet or container: steer, drive and trailer sizes US fleets run most, from 295/75R22.5 and 11R22.5 to wide-base singles.",
     body: "Long-haul, regional and mixed-service truck tires for Class 8 tractors, dump trucks, vocational trucks and buses. Ask for steer, drive or all-position tread, the load range you need and DOT-marked tires for US roads.",
   },
   {

@@ -11,6 +11,7 @@ Every SEO change goes here (newest first): date, what changed, why.
   - 24 coastal state pages list their main ocean cargo seaports (public geography, e.g. Texas: Houston, Corpus Christi, Freeport, Galveston, Beaumont) with "name it on the quote form if it is closer"; quoted gateways unchanged (PORTS). Inland and Great Lakes-only states unchanged.
   - Sitemap lastmod 2026-12-21 for the 6 category pages and the 24 changed state pages.
   - Still open: indexing can only be confirmed in Search Console after recrawl; the 178 city pages still share one template, so deeper per-city facts would be the next step.
+- IndexNow: 30 changed URLs (6 category + 24 state pages) and the 25 guides POSTed after the deploy went live → HTTP 200 both.
 
 ## 2026-12-18 — SEO articles run: /tires/truck-tires becomes the "wholesale semi truck tires" hub (page improvement)
 - Source: Search Demand row 132 ("semi tires wholesale / wholesale truck tires", USA, 40 impressions, 0 clicks, avg position 74.5, opportunity "no page" — Google matched the query to random /usa/ pages), bundled with Competitor Watch rows 81 (unclewiener.com / utires.com: size filters for semi truck tires wholesale, High) and 31 (simpletire / tires-easy: size hubs with load range/ply, High). Main keyword: wholesale semi truck tires.

@@ -2,7 +2,7 @@
 import { CAT_BY, TIRES, img } from "./catalog";
 import { md } from "./content";
 import { card, crumbLd, crumbs, esc, type Page } from "./html";
-import { CITIES, REGIONS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
+import { CITIES, REGIONS, SEAPORTS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
 import { ctaBand, faqHtml, faqLd, listLd, quoteData } from "./pages";
 import { PORTS, PROMISES, SITE } from "./site";
 
@@ -44,6 +44,47 @@ const GUIDE_FOR: Record<CatSlug, [string, string]> = {
   "used-retread-tires": ["/guides/new-vs-used-vs-retread-truck-tires", "New vs used vs retread truck tires"],
 };
 const guideLinks = (focus: CatSlug[]) => `<h2 class="h3" style="margin-top:34px">Useful guides</h2><ul>${[...focus.map((f) => GUIDE_FOR[f]), ["/guides/buying-tires-by-the-container-checklist", "Buying tires by the container"] as [string, string]].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>`;
+
+/** Which tire type each guide is about (null = general buying/importing guide → every state). Used for state links on guides. */
+const GUIDE_CAT: Record<string, CatSlug | null> = {
+  "how-to-read-truck-tire-sizes": "truck-tires", "steer-vs-drive-vs-trailer-tires": "trailer-tires", "minimum-tread-depth-truck-tires": "truck-tires",
+  "11r24-5-vs-285-75r24-5": "truck-tires", "315-80r22-5-dump-truck-tires": "otr-tires", "wide-base-single-vs-dual-truck-tires": "truck-tires",
+  "truck-tire-cost-per-mile": "truck-tires", "445-50r22-5-wide-base-drive-tires": "truck-tires", "11r22-5-load-range-g-vs-h": "truck-tires",
+  "how-to-read-dot-tire-date-code": "truck-tires", "regrooving-truck-tires-rules": "truck-tires", "235-75r17-5-trailer-tires-guide": "trailer-tires",
+  "loader-tire-sizes-and-tread-ratings": "otr-tires", "skid-steer-tire-sizes-10-16-5-vs-12-16-5": "otr-tires", "grader-tire-sizes-14-00-24-17-5r25": "otr-tires",
+  "how-to-store-truck-and-otr-tires": "otr-tires", "forklift-tire-sizes-explained": "forklift-industrial-tires", "solid-vs-pneumatic-forklift-tires": "forklift-industrial-tires",
+  "telehandler-tire-sizes": "forklift-industrial-tires", "tractor-tire-sizes-and-tread-types": "agricultural-tires",
+  "new-vs-used-vs-retread-truck-tires": "used-retread-tires", "how-many-times-can-truck-tires-be-retreaded": "used-retread-tires", "where-to-buy-retread-truck-tires": "used-retread-tires",
+  "buying-truck-tires-from-thailand": null, "buying-tires-by-the-container-checklist": null,
+};
+const PHRASE: Record<CatSlug, string> = {
+  "truck-tires": "semi truck tires", "trailer-tires": "trailer tires", "otr-tires": "OTR and construction tires",
+  "forklift-industrial-tires": "forklift and industrial tires", "agricultural-tires": "tractor and farm tires", "used-retread-tires": "used and retread truck tires",
+};
+const chips = (a: string[]) => `<div class="mchips">${a.join("")}</div>`;
+const stChip = (s: State) => `<a href="${statePath(s)}">${esc(s.name)}</a>`;
+const ctChip = (c: City) => `<a href="${cityPath(c)}">${esc(c.name)}, ${c.st}</a>`;
+
+/** /tires/<cat>: the state pages (and, for smaller lists, city pages) where this tire type is a main local demand. Built from locations.ts data. */
+export function catLocLinks(cat: CatSlug): string {
+  const sts = STATES.filter((s) => s.focus.includes(cat));
+  const cts = CITIES.filter((c) => (cat === "used-retread-tires" ? c.focus.includes(cat) : c.focus[0] === cat));
+  if (!sts.length) return "";
+  const name = PHRASE[cat];
+  return `<h2>${esc(name[0]!.toUpperCase() + name.slice(1))} by state</h2><p>These are the states where ${esc(name)} are among the main tire types buyers order. Each state page lists our usual gateways, the main freight routes and local conditions that change the tire choice — or see <a href="/usa">all states</a>.</p>`
+    + chips(sts.map(stChip)) + (cts.length && cts.length <= 40 ? `<h3>Cities and freight hubs</h3>${chips(cts.map(ctChip))}` : "");
+}
+
+/** /guides/<slug>: links to the state pages where the guide's tire type matters most. */
+export function guideLocLinks(slug: string): string {
+  if (!(slug in GUIDE_CAT)) return "";
+  const cat = GUIDE_CAT[slug]!;
+  let sts = cat ? STATES.filter((s) => s.focus.slice(0, 2).includes(cat)) : STATES;
+  if (cat && sts.length < 5) sts = STATES.filter((s) => s.focus.includes(cat));
+  const cts = cat === "used-retread-tires" ? CITIES.filter((c) => c.focus.includes(cat)) : [];
+  const what = cat ? `where ${PHRASE[cat]} are a main local demand` : "for every state we deliver to";
+  return `<h2>Buying for a specific state?</h2><p>Our state pages list the usual gateways, main freight routes and local conditions — here are the ones ${esc(what)}, or see <a href="/usa">all states</a>.</p>${chips(sts.map(stChip))}${cts.length ? chips(cts.map(ctChip)) : ""}`;
+}
 
 /** Short size lists for city pages (different wording from state pages). */
 const SIZES: Record<CatSlug, string> = {
@@ -153,7 +194,7 @@ ${s.focus.map((c) => `### ${CAT_BY.get(c)!.name}\n${CAT_LINE[c](s)} [See all: ${
 <div class="prose" data-reveal>${md(`## Delivery to ${s.name}
 - **Usual gateways:** ${list(gws)}
 - **Main freight routes:** ${s.roads}
-- **Door delivery:** trucking from the port to your yard, quoted with the tires
+${SEAPORTS[s.code] ? `- **Cargo seaports in ${s.name}:** ${list(SEAPORTS[s.code]!).replace(/ or ([^,]*)$/, " and $1")} — if one is closer to your yard than our usual gateway, name it on the quote form\n` : ""}- **Door delivery:** trucking from the port to your yard, quoted with the tires
 - **Order size:** from ${PROMISES.minOrder} to full 20 ft and 40 ft containers, mixed sizes welcome
 
 Every shipment comes with a commercial invoice, packing list and bill of lading for your customs broker. See [shipping to the USA](/shipping) and [how to order](/how-to-order).

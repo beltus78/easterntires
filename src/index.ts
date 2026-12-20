@@ -1,6 +1,6 @@
 import { BRANDS, BY_SLUG, CATS, MACHINES, TIRES } from "./catalog";
 import { GUIDES } from "./guides";
-import { CITIES, STATES } from "./locations";
+import { CITIES, SEAPORTS, STATES } from "./locations";
 import { cityPage, cityPath, statePage, statePath, usaHub } from "./locpages";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
@@ -91,6 +91,9 @@ const PAGE_UPDATED: Record<string, string> = {
   ].map((s) => [`/tire/${s}`, "2026-12-15"])),
   ...Object.fromEntries(["/tires", "/size-guide", "/tires/truck-tires", "/tires/trailer-tires", "/tires/otr-tires", "/tires/forklift-industrial-tires", "/tires/agricultural-tires", "/tires/used-retread-tires"].map((p) => [p, "2026-12-15"])),
   "/tires/truck-tires": "2026-12-18", // size-first wholesale hub (SD 132, CW 31/81)
+  // 2026-12-21 SC-040: category pages link their state/city pages; coastal state pages list their cargo seaports.
+  ...Object.fromEntries(CATS.map((c) => [`/tires/${c.slug}`, "2026-12-21"])),
+  ...Object.fromEntries(STATES.filter((s) => SEAPORTS[s.code]).map((s) => [statePath(s), "2026-12-21"])),
 };
 function sitemap() {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];
@@ -103,7 +106,7 @@ function sitemap() {
     u("/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
     u("/usa", LOC_UPDATED),
-    ...STATES.map((s) => u(statePath(s), LOC_UPDATED)),
+    ...STATES.map((s) => u(statePath(s), PAGE_UPDATED[statePath(s)] ?? LOC_UPDATED)),
     ...CITIES.map((c) => u(cityPath(c), LOC_UPDATED)),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,

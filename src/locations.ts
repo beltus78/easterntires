@@ -233,6 +233,17 @@ export const STATES: State[] = [
 export const STATE_BY = new Map(STATES.map((s) => [s.slug, s]));
 export const REGIONS = ["Northeast", "South", "Midwest", "West"] as const;
 
+/** Main ocean cargo ports inside each coastal state (public geography only; inland and Great Lakes-only states have none listed).
+ *  Shown as a fact on the state page. Our quoted gateways stay the PORTS list in src/site.ts. */
+export const SEAPORTS: Record<string, string[]> = {
+  AL: ["Mobile"], AK: ["Anchorage (Port of Alaska)"], CA: ["Los Angeles", "Long Beach", "Oakland", "San Diego", "Port Hueneme"],
+  CT: ["New Haven"], DE: ["Wilmington"], FL: ["Miami", "Port Everglades", "Jacksonville", "Tampa", "Port Manatee"], GA: ["Savannah", "Brunswick"],
+  HI: ["Honolulu", "Hilo", "Kahului"], LA: ["New Orleans", "Baton Rouge", "Lake Charles"], ME: ["Portland"], MD: ["Baltimore"], MA: ["Boston"],
+  MS: ["Gulfport", "Pascagoula"], NH: ["Portsmouth"], NJ: ["Port Newark–Elizabeth"], NY: ["the Brooklyn and Staten Island terminals of the Port of New York and New Jersey"],
+  NC: ["Wilmington", "Morehead City"], OR: ["Portland"], PA: ["Philadelphia"], RI: ["Providence", "Quonset"], SC: ["Charleston"],
+  TX: ["Houston", "Corpus Christi", "Freeport", "Galveston", "Beaumont"], VA: ["Norfolk, Portsmouth and Newport News (Port of Virginia)"], WA: ["Seattle", "Tacoma"],
+};
+
 // ---------- city pages: /usa/<state>/<city> ----------
 // Freight hubs, ports, farm and mining centers. Each city has its own intro and note (unique, factual, general).
 export type City = {

@@ -1,6 +1,8 @@
 import { BRANDS, BRAND_BY, BY_SLUG, CATS, CAT_BY, MACHINES, MACHINE_BY, TIRES, img, tiresFor, type Tire } from "./catalog";
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
+import { catLocLinks, guideLocLinks } from "./locpages";
+import type { CatSlug } from "./locations";
 import { ORN, card, crumbLd, crumbs, esc, type Page } from "./html";
 import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, US_STATES, addressLine, shown } from "./site";
 
@@ -249,7 +251,7 @@ export function category(slug: string): P | null {
   return {
     path: `/tires/${slug}`, title: c.title, rawTitle: true, description: c.intro, image: SITE.url + img(c.img),
     jsonLd: [listLd(c.name, items), ...(more ? [faqLd(more.qa)] : []), crumbLd([["/tires", "Tires"], [`/tires/${slug}`, c.name]])], scriptData: { tires: quoteData() },
-    body: listBody(items, slug, c.h1 ?? c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}</div>`),
+    body: listBody(items, slug, c.h1 ?? c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}${catLocLinks(slug as CatSlug)}</div>`),
   };
 }
 
@@ -614,7 +616,7 @@ export function guide(slug: string): P | null {
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#org` }, mainEntityOfPage: `${SITE.url}/guides/${slug}` },
       crumbLd([["/guides", "Guides"], [`/guides/${slug}`, g.title]])],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs([["/guides", "Guides"], [`/guides/${slug}`, g.title]])}<h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p><p class="note">Eastern Tires · ${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</p></div></section>
-<section class="sec tight"><div class="wrap narrow prose"><img class="wide-img" src="${img(g.img)}" alt="" width="1200" height="800">${md(g.body)}</div></section>
+<section class="sec tight"><div class="wrap narrow prose"><img class="wide-img" src="${img(g.img)}" alt="" width="1200" height="800">${md(g.body)}${guideLocLinks(slug)}</div></section>
 <section class="sec sec-paper"><div class="wrap"><h2 class="h2">More guides</h2><div class="gcards">${more.map((x) => `<a class="gcard" href="/guides/${x.slug}"><img src="${img(x.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(x.title)}</b><small>${esc(x.description)}</small></a>`).join("")}</div></div></section>${ctaBand()}`,
   };
 }

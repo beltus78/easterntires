@@ -249,6 +249,11 @@ export const SEAPORTS: Record<string, string[]> = {
 export type City = {
   st: string; name: string; slug: string; roads: string; focus: CatSlug[]; gw?: string[];
   intro: string; note: string;
+  // Optional, for cities with a strong search angle (hand-written, unique; no prices/stats/transit promises):
+  title?: string; h1?: string; desc?: string; // override the generated title / H1 / meta description
+  more?: string; // extra markdown section(s) shown full width under "Tires for <city> work"
+  faq?: [string, string][]; // extra questions (added to the page FAQ and FAQPage)
+  updated?: string; // sitemap lastmod when the page content really changed
 };
 const C = (c: Omit<City, "slug">): City => ({ ...c, slug: c.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") });
 
@@ -730,7 +735,38 @@ export const CITIES: City[] = [
     note: "Cold-storage needs forklift tires; port drayage favors regional drive treads." }),
   C({ st: "NM", name: "Las Cruces", roads: "I-10 and I-25", focus: ["agricultural-tires", "truck-tires", "trailer-tires"], gw: [G.la, G.dal],
     intro: "Las Cruces buyers are pecan, chile and dairy farms of the Mesilla Valley and carriers where I-10 meets I-25.",
-    note: "Farms need tractor tires; desert heat on I-10 calls for careful pressure checks." }),
+    note: "Farms need tractor tires; desert heat on I-10 calls for careful pressure checks.",
+    title: "Agricultural & Tractor Tires in Las Cruces, NM — Wholesale",
+    h1: "Agricultural tires in Las Cruces, New Mexico",
+    desc: "Wholesale agricultural tires for Las Cruces and Doña Ana County farms: R1/R1W tractor, orchard, dairy loader and farm-trailer tires by the pallet or container.",
+    updated: "2026-12-22",
+    more: `## Farm tires for Doña Ana County
+Las Cruces sits in the Mesilla Valley, the irrigated strip of the Rio Grande that runs from the Hatch area in the Rincon Valley down past Mesilla toward the Texas line. Water comes through the canals of the Elephant Butte Irrigation District, topped up with groundwater, and the valley grows pecans, chile, onions and other vegetables, cotton, alfalfa and hay, with dairies spread along the valley and the I-10 corridor. Each of those operations wears out a different set of tires, so a Las Cruces farm order is rarely a single size.
+
+### Pecan orchards
+Pecan orchards in the Mesilla Valley are still largely flood irrigated, and harvest is almost entirely mechanical: shakers, sweepers and harvesters work the orchard floor, and tractors pull trailers and carts of nuts out to the cleaning and buying stations. That mix is hard on tires in two ways. After an irrigation the ground is soft and muddy, which favors open, self-cleaning bar treads ([R1](/tire/14-9-28-tractor) or the deeper R1W, such as [380/85R34](/tire/380-85r34-tractor)). Once the floor is dry and packed for harvest, tractors spend long hours on firm ground and farm roads, where an R1 lug wears quickly and some growers prefer an R4 industrial tread. Tell us how many hours each tractor spends in each job and we will suggest the tread.
+
+### Chile, onions and row crops
+Chile and onion fields are planted on raised beds, so tractors need narrow tires that stay in the furrow and match your row spacing. Common rear sizes on utility and row-crop tractors include [11.2-24](/tire/11-2-24-tractor), [14.9-28](/tire/14-9-28-tractor), [18.4-34](/tire/18-4-34-tractor) and [18.4-38](/tire/18-4-38-tractor). Chile harvest runs from late summer into fall and pecans from late fall into winter, so order before those windows rather than during them — we cannot promise a delivery date until the quote is confirmed.
+
+### Dairies, feed and hay
+Dairies use more construction-type tires than tractor tires: skid steers scraping pens ([10-16.5](/tire/10-16-5-skid-steer) and [12-16.5](/tire/12-16-5-skid-steer)), wheel loaders on feed and manure ([17.5-25](/tire/17-5-25-loader) and [20.5-25](/tire/20-5-25-loader)) and telehandlers stacking hay ([405/70-24](/tire/405-70-24-telehandler)). Manure, concrete edges and feed-lane wear call for a cut-resistant tread, and many dairies run a solid or foam-filled option on skid steers to stop flats. Hay and alfalfa growers also need [235/75R17.5](/tire/235-75r17-5-trailer) tires for equipment and gooseneck trailers.
+
+### Farm trucks and produce haulers
+Chile, onions, pecans and milk all leave the valley by truck on I-10 and I-25. Farm trucks, feed trucks and the reefer and van trailers that carry produce use the same highway sizes as any fleet: [11R22.5](/tire/11r22-5-drive) and [295/75R22.5](/tire/295-75r22-5-drive) drives, steers and [trailer tires](/tire/295-75r22-5-trailer). Putting them in the same container as your tractor tires keeps freight per tire down.
+
+### Sizes we don't list
+Implement tires (planters, cultivators, discs, sprayers, nut carts), front tractor ribs (F-2) and orchard or narrow sizes are quoted on request. Type the size exactly as it reads on the sidewall on the [quote form](/quote), or read our [tractor tire sizes guide](/guides/tractor-tire-sizes-and-tread-types) first. See all [tractor and farm tires](/tires/agricultural-tires) and [tires by tractor](/equipment/tractors).
+
+### Mixing a Las Cruces farm container
+- **One pallet minimum** — larger orders go in a 20 ft or 40 ft container, and sizes can be mixed (tractor rears, skid steer, loader, trailer and truck tires together).
+- **Delivery** — to the port or rail ramp you prefer, or to your farm, orchard or dairy, quoted with the tires. Tell us if the yard can take a 40 ft container on a chassis or needs pallets on a liftgate truck.
+- **Paperwork** — commercial invoice, packing list and bill of lading for your customs broker. We don't quote duty amounts on the site; your broker confirms them.
+- **Photos before you pay** — you see the tires and the loaded pallets or container before it ships.`,
+    faq: [
+      ["What tractor tires do Mesilla Valley pecan orchards use?", "It depends on the job. Tractors working soft, flood-irrigated ground do best on R1 or deeper R1W bar treads; tractors that spend harvest on packed orchard floors and farm roads often wear an R4 industrial tread longer. Send the tractor models and sizes and we quote both options."],
+      ["Can I mix tractor, skid steer and truck tires in one Las Cruces order?", "Yes. Many farm and dairy buyers mix rear tractor tires, skid steer and loader tires and 22.5-inch truck or trailer tires on pallets or in one 20 ft or 40 ft container. The minimum is one pallet."],
+    ] }),
   C({ st: "NM", name: "Farmington", roads: "US-64 and US-550", focus: ["otr-tires", "truck-tires", "trailer-tires"], gw: [G.la],
     intro: "Farmington buyers are San Juan Basin oil and gas contractors and the haulers that serve the Four Corners.",
     note: "Lease roads need on/off-road treads; loaders and graders need cut-resistant tires." }),

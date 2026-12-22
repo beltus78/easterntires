@@ -102,20 +102,21 @@ export function cityPage(stateSlug: string, slug: string): Page | null {
   const [a, b, d] = c.focus;
   const where = `${c.name}, ${s.code}`;
   const gws = (c.gw ?? s.gw).map(short);
-  const title = `Wholesale ${LABEL[a!]} Tires in ${where}`;
+  const title = c.title ?? `Wholesale ${LABEL[a!]} Tires in ${where}`;
   const full = `${LABEL[a!]}, ${low(LABEL[b!])} and ${low(LABEL[d ?? "trailer-tires"])} tires for ${where} fleets, dealers and contractors, shipped from Thailand to ${gws[0]} or your yard. Quote only.`;
-  const desc = full.length > 160 ? full.replace(" fleets, dealers and contractors", " buyers") : full;
+  const desc = c.desc ?? (full.length > 160 ? full.replace(" fleets, dealers and contractors", " buyers") : full);
   const pick = rot(TIRES.filter((t) => t.cat === a), c.st + c.slug, 4);
   const others = CITIES.filter((x) => x.st === c.st && x.slug !== c.slug);
   const qa: [string, string][] = [
     [`Do you deliver tires to ${c.name}?`, `Yes. We quote door delivery to your yard in ${where}, or delivery to ${list(gws)} if you prefer to collect. ${s.code === "AK" || s.code === "HI" ? "Deliveries here are quoted case by case." : ""}`.trim()],
     [`Can I mix tire sizes in one ${c.name} order?`, `Yes. One pallet (${PROMISES.palletTires}) is the minimum, and you can mix ${low(LABEL[a!])}, ${low(LABEL[b!])} and other tires on a pallet or in a 20 ft or 40 ft container.`],
     [`How fast do you answer a quote request from ${c.name}?`, `We reply within ${PROMISES.replyHours} with prices, brand and model options and freight to ${c.name}. Delivery dates depend on vessel and trucking schedules, so we confirm them in the quote rather than promise them here.`],
+    ...(c.faq ?? []),
   ];
   return {
     path: cityPath(c), title, description: desc, image: SITE.url + img(s.img), scriptData: { tires: quoteData() },
     jsonLd: [listLd(`Tires for ${where}`, pick), faqLd(qa), crumbLd([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])],
-    body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])}<p class="kicker">${esc(c.name)} · ${esc(s.name)}</p><h1 class="h1">${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires in ${esc(c.name)}, ${esc(s.name)}</h1><p class="lead">${esc(c.intro)}</p></div></section>
+    body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])}<p class="kicker">${esc(c.name)} · ${esc(s.name)}</p><h1 class="h1">${c.h1 ? esc(c.h1) : `${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires in ${esc(c.name)}, ${esc(s.name)}`}</h1><p class="lead">${esc(c.intro)}</p></div></section>
 <section class="sec tight"><div class="wrap split top">
 <div class="prose" data-reveal>${md(`## Tires for ${c.name} work
 ${c.focus.map((k) => `### ${CAT_BY.get(k)!.name}
@@ -130,7 +131,7 @@ Need a size that isn't listed? Type it on the [quote form](/quote) — we quote 
 
 ## What to know in ${c.name}
 ${c.note}`)}</div>
-</div></section>
+</div></section>${c.more ? `<section class="sec tight"><div class="wrap"><div class="prose" data-reveal>${md(c.more)}</div></div></section>` : ""}
 <section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">${esc(CAT_BY.get(a!)!.name)} for ${esc(c.name)}</h2><a class="link" href="/tires/${a}">See all →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
 <section class="sec"><div class="wrap split top">
 <div data-reveal><h2 class="h3">More in ${esc(s.name)}</h2><p><a class="link" href="${statePath(s)}">Wholesale tires in ${esc(s.name)} →</a></p>${others.length ? `<div class="mchips">${others.map((x) => `<a href="${cityPath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}

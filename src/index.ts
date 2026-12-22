@@ -107,7 +107,7 @@ function sitemap() {
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
     u("/usa", LOC_UPDATED),
     ...STATES.map((s) => u(statePath(s), PAGE_UPDATED[statePath(s)] ?? LOC_UPDATED)),
-    ...CITIES.map((c) => u(cityPath(c), LOC_UPDATED)),
+    ...CITIES.map((c) => u(cityPath(c), c.updated ?? LOC_UPDATED)),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });

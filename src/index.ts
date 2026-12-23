@@ -79,6 +79,8 @@ function route(path: string, url: URL): Page | null {
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-04";
 const LOC_UPDATED = "2026-12-10"; // /usa and /usa/<state> pages
+const SEA_UPDATED = "2026-12-24"; // nearest-seaport lines on state and city pages (SC-040)
+const NO_SEA = new Set(["AK", "HI"]); // quoted case by case, no seaport line
 // Pages rewritten after launch (bump the date when a page's content really changes).
 const PAGE_UPDATED: Record<string, string> = {
   "/size-guide": "2026-12-09", "/shipping": "2026-12-10", "/tires/forklift-industrial-tires": "2026-12-11",
@@ -94,6 +96,8 @@ const PAGE_UPDATED: Record<string, string> = {
   // 2026-12-21 SC-040: category pages link their state/city pages; coastal state pages list their cargo seaports.
   ...Object.fromEntries(CATS.map((c) => [`/tires/${c.slug}`, "2026-12-21"])),
   ...Object.fromEntries(STATES.filter((s) => SEAPORTS[s.code]).map((s) => [statePath(s), "2026-12-21"])),
+  // 2026-12-24 SC-040: state and city pages (not AK/HI) show their nearest container seaports by straight-line distance (src/geo.ts).
+  ...Object.fromEntries(STATES.filter((s) => !NO_SEA.has(s.code)).map((s) => [statePath(s), SEA_UPDATED])),
 };
 function sitemap() {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];
@@ -107,7 +111,7 @@ function sitemap() {
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
     u("/usa", LOC_UPDATED),
     ...STATES.map((s) => u(statePath(s), PAGE_UPDATED[statePath(s)] ?? LOC_UPDATED)),
-    ...CITIES.map((c) => u(cityPath(c), c.updated ?? LOC_UPDATED)),
+    ...CITIES.map((c) => u(cityPath(c), NO_SEA.has(c.st) ? c.updated ?? LOC_UPDATED : [c.updated ?? LOC_UPDATED, SEA_UPDATED].sort().at(-1)!)),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`,
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });

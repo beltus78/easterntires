@@ -5,6 +5,7 @@ import { card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CITIES, REGIONS, SEAPORTS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
 import { ctaBand, faqHtml, faqLd, listLd, quoteData } from "./pages";
 import { PORTS, PROMISES, SITE } from "./site";
+import { nearestSeaports } from "./geo";
 
 const LABEL: Record<CatSlug, string> = {
   "truck-tires": "Truck", "trailer-tires": "Trailer", "otr-tires": "OTR", "forklift-industrial-tires": "Forklift",
@@ -27,6 +28,13 @@ const area = (s: State) => (s.code === "DC" ? "the District" : "the state");
 const rot = <T,>(arr: T[], seed: string, n: number) => { if (!arr.length) return arr; let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const k = h % arr.length; return [...arr.slice(k), ...arr.slice(0, k)].slice(0, n); };
 const short = (p: string) => p.replace(/ \(rail ramp\)/, " rail ramp");
 const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} or ${a.at(-1)}`);
+/** SC-040: nearest container seaports by straight-line distance (Census Gazetteer points, src/geo.ts). Not for Alaska/Hawaii (quoted case by case). */
+const dist = (mi: number, place: string) => (mi < 15 ? `in the ${place} area` : `about ${(Math.round(mi / 10) * 10).toLocaleString("en-US")} mi`);
+const seaLine = (st: string, name: string) => {
+  if (st === "AK" || st === "HI") return "";
+  const n = nearestSeaports(`${st}|${name}`, 2); if (!n.length) return "";
+  return n.map((x) => `${x.port} (${dist(x.mi, name)})`).join(" and ");
+};
 
 export const statePath = (s: State) => `/usa/${s.slug}`;
 const STATE_OF = new Map(STATES.map((s) => [s.code, s]));
@@ -126,7 +134,7 @@ Need a size that isn't listed? Type it on the [quote form](/quote) — we quote 
 <div class="prose" data-reveal>${md(`## Getting tires to ${c.name}
 - **Usual gateway:** ${list(gws)}
 - **Local routes:** ${c.roads}
-- **Door delivery:** to your yard, shop or job site in ${c.name}, quoted with the tires
+${seaLine(c.st, c.name) ? `- **Nearest major container seaports:** ${seaLine(c.st, c.name)}, straight-line from ${c.name} (road miles are longer)\n` : ""}- **Door delivery:** to your yard, shop or job site in ${c.name}, quoted with the tires
 - **Paperwork:** commercial invoice, packing list and bill of lading for your customs broker
 
 ## What to know in ${c.name}
@@ -199,7 +207,12 @@ ${SEAPORTS[s.code] ? `- **Cargo seaports in ${s.name}:** ${list(SEAPORTS[s.code]
 - **Order size:** from ${PROMISES.minOrder} to full 20 ft and 40 ft containers, mixed sizes welcome
 
 Every shipment comes with a commercial invoice, packing list and bill of lading for your customs broker. See [shipping to the USA](/shipping) and [how to order](/how-to-order).
+${s.code === "AK" || s.code === "HI" ? "" : `
+## Nearest major container seaports by city
+Straight-line distance from each city to the closest of the main US container seaports (road miles are longer). Name the port you prefer on the [quote form](/quote).
 
+${cities.filter((c) => seaLine(s.code, c)).map((c) => `- **${c}:** ${seaLine(s.code, c)}`).join("\n")}
+`}
 ## Local conditions
 ${s.local}`)}</div>
 </div></section>

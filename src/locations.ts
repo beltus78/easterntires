@@ -499,7 +499,44 @@ export const CITIES: City[] = [
     note: "Gravel lease roads and deep winters call for on/off-road drive treads and cold-weather compounds." }),
   C({ st: "ND", name: "Fargo", roads: "I-94 and I-29", focus: ["agricultural-tires", "truck-tires", "trailer-tires"], gw: [G.chi],
     intro: "Fargo is the trade center of the Red River Valley: sugar beet, wheat and soybean farms, ag dealers and carriers on I-94 and I-29.",
-    note: "Big farms need large tractor and floatation tires; very cold winters favor winter drive treads." }),
+    note: "Big farms need large tractor and floatation tires; very cold winters favor winter drive treads.",
+    title: "Tractor Tires in Fargo, ND — Farm & Semi Tires Wholesale",
+    h1: "Tractor & farm tires in Fargo, North Dakota",
+    desc: "Wholesale tractor and farm tires for Fargo and Red River Valley farms: R1/R1W rears, skid steer, loader and grain-truck tires by the pallet or container.",
+    updated: "2026-12-25",
+    more: `## Farm and tractor tires for the Red River Valley
+Fargo, West Fargo and Moorhead sit in the middle of the Red River Valley, the flat bed of old glacial Lake Agassiz that runs north along the North Dakota–Minnesota line toward Grand Forks and Canada. The valley grows sugar beets, spring wheat, soybeans, corn, dry edible beans, potatoes and sunflowers on heavy, fine-textured clay and silty clay soils. Ag dealers, co-ops, beet and grain haulers and farm-equipment shops along I-94 and I-29 all buy tires for those farms, and a Fargo farm order usually mixes several kinds: tractor rears, loader and skid steer tires, implement sizes and the truck and trailer tires that move the crop.
+
+### Rear tractor tires for heavy clay
+Valley clay holds water after snowmelt and heavy rain, and wet clay compacts easily. University of Minnesota Extension points out that heavy axle loads on wet soil push compaction deeper, and that radial tires can run at lower inflation pressures than bias tires — which is why many valley growers have moved to radials, duals and wide flotation sizes on their bigger tractors. When you choose rear tires, think about three things:
+- **Tread depth** — standard [R1 bar treads](/tire/18-4-38-tractor) suit most row-crop and utility work. The deeper R1W, such as [380/85R34](/tire/380-85r34-tractor) (the radial equivalent of 14.9R34), cleans out better in sticky clay and lasts longer on tractors that also run road miles.
+- **Bias or radial** — bias tires such as [18.4-38](/tire/18-4-38-tractor), [18.4-34](/tire/18-4-34-tractor), [14.9-28](/tire/14-9-28-tractor) and [11.2-24](/tire/11-2-24-tractor) are tough and simple for chore, loader and utility tractors. Radials carry the same load at lower pressure, which helps on soft spring ground.
+- **Singles, duals or flotation** — big 4WD and row-crop tractors in the valley often run duals or wide radial sizes in the 42-inch and larger range. Those are quoted on request: give us the full sidewall size and load index from your current tires.
+
+### Sugar beet harvest and the trucks behind it
+Beet harvest in the valley runs from early fall until the ground freezes, and it puts every tire on the farm under load at once: defoliators and lifters in the field, tractors pulling carts, and tandem and tri-axle trucks and semis hauling beets to the piling grounds. Field-to-pile trucks see mud, frozen ruts and short paved runs in the same day, so many operators run a deep drive tread such as [11R22.5 drive](/tire/11r22-5-drive) or [11R24.5 drive](/tire/11r24-5-drive) and match trailer axles with [295/75R22.5 trailer](/tire/295-75r22-5-trailer) or [11R24.5 trailer](/tire/11r24-5-trailer) tires. Order those before late summer rather than during harvest — we never promise a delivery date until a quote is confirmed.
+
+### Wheat, soybeans and grain hauling
+Grain moves from the field to bins, elevators and shuttle-loading terminals across the valley on hopper-bottom trailers and straight trucks. Those run the same highway sizes as any fleet, so it pays to add steer, drive and trailer tires to the same container as your tractor tires. See every [truck tire size](/tires/truck-tires) we quote, or the [steer vs drive vs trailer guide](/guides/steer-vs-drive-vs-trailer-tires) if you are not sure which position needs which tread.
+
+### Loaders, skid steers and the farmyard
+Farmyards, beet piles, feedlots and sugar and grain facilities use plenty of construction-type tires: skid steers on [10-16.5](/tire/10-16-5-skid-steer) and [12-16.5](/tire/12-16-5-skid-steer), wheel loaders on [17.5-25](/tire/17-5-25-loader) and [20.5-25](/tire/20-5-25-loader), and telehandlers stacking bales and seed on [405/70-24](/tire/405-70-24-telehandler). Frozen ruts and concrete edges in winter are hard on sidewalls, so ask for a cut-resistant tread or a solid or foam-filled option on skid steers.
+
+### Winter and storage
+Fargo winters are long and very cold. Rubber stiffens in deep cold, so mount and inflate tires in a heated shop where you can, and store spare tires indoors, out of sun and away from electric motors — our [tire storage guide](/guides/how-to-store-truck-and-otr-tires) covers stacking and racking. Winter is also a good time to order: you can plan a spring planting order without the rush of the season.
+
+### Sizes we don't list
+Implement and planter tires, front tractor ribs (F-2), narrow row-crop sizes, combine and grain-cart flotation tires, and large radial rears are all quoted on request. Type the size exactly as it reads on the sidewall on the [quote form](/quote), or read the [tractor tire sizes guide](/guides/tractor-tire-sizes-and-tread-types) first. Browse all [tractor and farm tires](/tires/agricultural-tires) and [tires by tractor](/equipment/tractors).
+
+### How a Fargo farm order works
+- **One pallet minimum** — larger orders go in a 20 ft or 40 ft container, and sizes can be mixed: tractor rears, skid steer, loader, truck and trailer tires together.
+- **Delivery** — containers for North Dakota usually come in by rail through the Chicago ramp; we quote delivery to the ramp, or on to your farm, shop or yard. Tell us if your yard can take a 40 ft container on a chassis or needs pallets on a liftgate truck.
+- **Paperwork** — commercial invoice, packing list and bill of lading for your customs broker. We don't quote duty amounts on the site; your broker confirms them.
+- **Photos before you pay** — you see the tires and the loaded pallets or container before it ships. See [how to order](/how-to-order) for the steps.`,
+    faq: [
+      ["Which tractor tires work best in Red River Valley clay?", "For most row-crop and utility tractors an R1 bar tread is fine; the deeper R1W cleans out better in sticky clay and lasts longer if the tractor also runs road miles. Radial tires can run at lower pressure than bias tires, which helps on wet spring ground. Send your tractor models and current sizes and we quote the options."],
+      ["Can I mix tractor tires with beet and grain truck tires in one order?", "Yes. Fargo-area farms often combine rear tractor tires, skid steer and loader tires and 22.5- or 24.5-inch truck and trailer tires on pallets or in one 20 ft or 40 ft container. The minimum is one pallet."],
+    ] }),
   C({ st: "OK", name: "Oklahoma City", roads: "I-35, I-40 and I-44", focus: ["truck-tires", "otr-tires", "trailer-tires"], gw: [G.dal],
     intro: "Oklahoma City buyers are carriers at the I-35 and I-40 crossing, oilfield service companies and construction contractors.",
     note: "Red clay lease roads favor on/off-road treads; summer heat makes pressure checks important." }),

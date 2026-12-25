@@ -50,7 +50,7 @@ export type Cond = "New" | "Used" | "Retread";
 export type Tire = {
   slug: string; name: string; size: string; cat: string; cond: Cond; img: string; img2?: string;
   position: string; blurb: string; about: string; fits: string[]; machines: string[]; also: string[];
-  specs: [string, string][]; badge?: string;
+  specs: [string, string][]; badge?: string; seoTitle?: string;
 };
 
 const DOT = "DOT-marked for US use";
@@ -246,7 +246,7 @@ export const TIRES: Tire[] = [
     fits: ["Single-drum soil compactors", "Vibratory rollers"], machines: ["bomag", "caterpillar"], also: ["23.1-26 R1", "16.9-24"],
     specs: [["Size", "23.1-26"], ["Tread", "R3 smooth or traction"], ["Ply rating", "12–16 PR"], ["Condition", "New"]] }),
   // ---------- forklift & industrial ----------
-  T({ slug: "6-50-10-forklift", name: "6.50-10 forklift tire", size: "6.50-10", cat: "forklift-industrial-tires", cond: "New", img: "forklift-warehouse", img2: "forklift", position: "Forklift drive / steer",
+  T({ slug: "6-50-10-forklift", name: "6.50-10 forklift tire", seoTitle: "6.50-10 Solid & Pneumatic Forklift Tires, Wholesale", size: "6.50-10", cat: "forklift-industrial-tires", cond: "New", img: "forklift-warehouse", img2: "forklift", position: "Forklift drive / steer",
     blurb: "The most common forklift size for 2–3 ton trucks — pneumatic or solid.",
     about: "6.50-10 is the standard drive tire on most 2–3 ton (4,000–6,000 lb) forklifts. Choose pneumatic for rough yards or solid (puncture-proof) for warehouses with debris.",
     fits: ["2–3 ton forklifts", "Tow tractors"], machines: ["forklifts"], also: ["5.00-8", "7.00-12"],

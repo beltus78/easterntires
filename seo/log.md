@@ -134,3 +134,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
 
 - 2026-12-17: GA4 WhatsApp tracking — every click on a WhatsApp link (wa.me / api.whatsapp.com) or WhatsApp button now sends the event whatsapp_click (link_url, link_text, page_path). GA tag and consent setup unchanged.
+
+## 2026-12-26 (Site check, Project of the day)
+- /tire/6-50-10-forklift: title now "6.50-10 Solid & Pneumatic Forklift Tires, Wholesale" (new optional seoTitle field on Tire) — Search Console: "6.50-10 solid forklift tire" 19 impressions at position 28, the old title did not say "solid".

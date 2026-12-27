@@ -5,7 +5,7 @@ import { card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CITIES, REGIONS, SEAPORTS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
 import { ctaBand, faqHtml, faqLd, listLd, quoteData } from "./pages";
 import { PORTS, PROMISES, SITE } from "./site";
-import { nearestSeaports } from "./geo";
+import { nearestRailHubs, nearestSeaports } from "./geo";
 
 const LABEL: Record<CatSlug, string> = {
   "truck-tires": "Truck", "trailer-tires": "Trailer", "otr-tires": "OTR", "forklift-industrial-tires": "Forklift",
@@ -34,6 +34,13 @@ const seaLine = (st: string, name: string) => {
   if (st === "AK" || st === "HI") return "";
   const n = nearestSeaports(`${st}|${name}`, 2); if (!n.length) return "";
   return n.map((x) => `${x.port} (${dist(x.mi, name)})`).join(" and ");
+};
+
+/** SC-040 (2026-12-28): nearest major intermodal rail hubs, same rules as seaLine (straight-line, no AK/HI). */
+const railLine = (st: string, name: string) => {
+  if (st === "AK" || st === "HI") return "";
+  const n = nearestRailHubs(`${st}|${name}`, 2); if (!n.length) return "";
+  return n.map((x) => `${x.hub} (${dist(x.mi, name)})`).join(" and ");
 };
 
 export const statePath = (s: State) => `/usa/${s.slug}`;
@@ -134,7 +141,7 @@ Need a size that isn't listed? Type it on the [quote form](/quote) — we quote 
 <div class="prose" data-reveal>${md(`## Getting tires to ${c.name}
 - **Usual gateway:** ${list(gws)}
 - **Local routes:** ${c.roads}
-${seaLine(c.st, c.name) ? `- **Nearest major container seaports:** ${seaLine(c.st, c.name)}, straight-line from ${c.name} (road miles are longer)\n` : ""}- **Door delivery:** to your yard, shop or job site in ${c.name}, quoted with the tires
+${seaLine(c.st, c.name) ? `- **Nearest major container seaports:** ${seaLine(c.st, c.name)}, straight-line from ${c.name} (road miles are longer)\n` : ""}${railLine(c.st, c.name) ? `- **Nearest major rail intermodal hubs:** ${railLine(c.st, c.name)}, straight-line — if one suits you better than our usual gateway, name it on the [quote form](/quote) and we'll check whether it can be quoted\n` : ""}- **Door delivery:** to your yard, shop or job site in ${c.name}, quoted with the tires
 - **Paperwork:** commercial invoice, packing list and bill of lading for your customs broker
 
 ## What to know in ${c.name}
@@ -212,6 +219,11 @@ ${s.code === "AK" || s.code === "HI" ? "" : `
 Straight-line distance from each city to the closest of the main US container seaports (road miles are longer). Name the port you prefer on the [quote form](/quote).
 
 ${cities.filter((c) => seaLine(s.code, c)).map((c) => `- **${c}:** ${seaLine(s.code, c)}`).join("\n")}
+
+## Nearest major rail intermodal hubs by city
+Inland buyers often take containers at a rail ramp instead of a seaport. Straight-line distance from each city to the closest major hubs where US Class I railroads run container terminals; we usually quote Chicago or Dallas, so name a closer hub on the quote form and we'll check whether it can be quoted.
+
+${cities.filter((c) => railLine(s.code, c)).map((c) => `- **${c}:** ${railLine(s.code, c)}`).join("\n")}
 `}
 ## Local conditions
 ${s.local}`)}</div>
@@ -219,7 +231,7 @@ ${s.local}`)}</div>
 <section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">Popular sizes for ${esc(s.name)}</h2><a class="link" href="/tires">All tires →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
 <section class="sec"><div class="wrap split top">
 <div data-reveal><h2 class="h3">Where we deliver in ${esc(s.name)}</h2><p>Door delivery is quoted to any address that can take a pallet or a container, including:</p><div class="mchips">${cities.map((c) => cityChip(s, c)).join("")}</div>
-${near.length ? `<h2 class="h3" style="margin-top:34px">Nearby states</h2><div class="mchips">${near.map((x) => `<a href="${statePath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
+${near.length ? `<h2 class="h3" style="margin-top:34px">Other ${esc(s.region)} states</h2><div class="mchips">${near.map((x) => `<a href="${statePath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
 ${guideLinks(s.focus)}
 <p class="note" style="margin-top:24px">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer — we name the brand and model in your quote.</p></div>
 <div data-reveal><h2 class="h3">Questions from ${esc(s.name)} buyers</h2>${faqHtml(qa)}</div>

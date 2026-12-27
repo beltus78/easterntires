@@ -21,6 +21,35 @@ export const SEA_LL: [string, number, number][] = [
   ["New York / New Jersey", 40.68, -74.15],
   ["Boston, MA", 42.34, -71.03],
 ];
+// RAIL_LL (2026-12-28, SC-040): major inland rail hubs where Class I railroads run intermodal (container) terminals — general, well-known
+// rail geography, placed at the approximate center of each metro's terminals. Used only for straight-line distances; never shown as road
+// miles, transit times or a promise that a ramp can be quoted (our usual quoted ramps stay Chicago and Dallas, PORTS in src/site.ts).
+export const RAIL_LL: [string, number, number][] = [
+  ["Chicago, IL", 41.75, -87.8],
+  ["Kansas City, MO/KS", 39.05, -94.6],
+  ["Memphis, TN", 35.1, -90.0],
+  ["Dallas–Fort Worth, TX", 32.8, -97.1],
+  ["Houston, TX", 29.75, -95.35],
+  ["El Paso, TX", 31.8, -106.45],
+  ["Atlanta, GA", 33.75, -84.5],
+  ["Birmingham, AL", 33.42, -87.03],
+  ["Charlotte, NC", 35.21, -80.94],
+  ["Jacksonville, FL", 30.35, -81.7],
+  ["Columbus, OH", 39.85, -82.95],
+  ["Louisville, KY", 38.2, -85.7],
+  ["St. Louis, MO", 38.62, -90.2],
+  ["Detroit, MI", 42.35, -83.1],
+  ["Minneapolis–St. Paul, MN", 44.97, -93.2],
+  ["Harrisburg, PA", 40.26, -76.83],
+  ["Northern New Jersey (NY/NJ)", 40.75, -74.1],
+  ["Worcester, MA", 42.27, -71.8],
+  ["Denver, CO", 39.77, -104.95],
+  ["Salt Lake City, UT", 40.76, -111.95],
+  ["Los Angeles, CA", 33.95, -118.2],
+  ["Stockton / Lathrop, CA", 37.85, -121.28],
+  ["Portland, OR", 45.5, -122.65],
+  ["Seattle / Tacoma, WA", 47.45, -122.3],
+];
 export const CITY_LL: Record<string, [number, number]> = {
   "AK|Anchorage": [61.1743, -149.2843],
   "AK|Fairbanks": [64.8365, -147.6517],
@@ -302,4 +331,10 @@ export function nearestSeaports(key: string, n = 2): { port: string; mi: number 
   const p = CITY_LL[key]; if (!p) return [];
   const all = SEA_LL.map(([port, a, b]) => ({ port: port === "Seattle, WA" || port === "Tacoma, WA" ? "Seattle / Tacoma, WA" : port, mi: miles(p[0], p[1], a, b) })).sort((x, y) => x.mi - y.mi);
   return all.filter((x, i) => all.findIndex((y) => y.port === x.port) === i).slice(0, n);
+}
+
+/** The n nearest major intermodal rail hubs to a city ("ST|City"), straight-line miles (raw). Empty if the city has no coordinates. */
+export function nearestRailHubs(key: string, n = 2): { hub: string; mi: number }[] {
+  const p = CITY_LL[key]; if (!p) return [];
+  return RAIL_LL.map(([hub, a, b]) => ({ hub, mi: miles(p[0], p[1], a, b) })).sort((x, y) => x.mi - y.mi).slice(0, n);
 }

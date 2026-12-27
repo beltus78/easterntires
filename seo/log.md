@@ -11,6 +11,7 @@ Every SEO change goes here (newest first): date, what changed, why.
   - State pages: "Nearby states" heading renamed "Other <region> states" (the list is the census-style region, not true neighbors — e.g. Nebraska listed Ohio).
   - Sitemap lastmod 2026-12-28 for the 51 state and 175 city pages changed.
   - Still open: indexing only confirmable in Search Console after recrawl; noindexing thin city pages left as Beltus's call (each city now carries its own seaport + rail distance facts).
+- IndexNow: the 226 changed /usa URLs POSTed after the deploy went live (commit 66d02e9) → HTTP 200.
 
 ## 2026-12-25 — SEO articles run: Fargo city page becomes the "tractor tires Fargo" page (page improvement)
 - Source: Search Demand row 126 ("tractor tires near me / tractor tires for sale near me", USA, 62 impressions, 0 clicks, avg position 11, opportunity "quick win" — the highest-impression New row; landing /usa/north-dakota/fargo). Main keyword: tractor tires Fargo (near-me intent). Search Console not pulled separately (sheet figures used).

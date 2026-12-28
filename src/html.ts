@@ -7,6 +7,8 @@ export const esc = (v: unknown) =>
 export type Page = {
   path: string; title: string; description: string; body: string;
   image?: string; jsonLd?: object[]; noindex?: boolean; ogType?: string; rawTitle?: boolean; scriptData?: Record<string, unknown>;
+  /** Quote link for the sticky mobile CTA bar (pre-fills the quote form), e.g. "/quote?tire=<slug>". Default "/quote". */
+  cta?: { href: string; label?: string; tire?: string };
 };
 export type Verify = { google?: string; bing?: string };
 let VERIFY: Verify = {};
@@ -79,6 +81,7 @@ export function layout(pg: Page) {
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   const nav: [string, string][] = [["/tires", "All tires"], ["/tires/truck-tires", "Truck"], ["/tires/otr-tires", "OTR"], ["/tires/used-retread-tires", "Used & retread"], ["/equipment", "By machine"], ["/brands", "Brands"], ["/shipping", "Shipping"]];
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
+  const bar = !["/quote", "/thanks", "/contact"].includes(pg.path);
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-HVJVE3KJH6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HVJVE3KJH6');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
 ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="canonical" href="${url}">`}
@@ -87,9 +90,9 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#14161B"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
-</head><body>
+</head><body${bar ? ' class="with-mbar"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap util-in"><span>Shipped from Thailand to US ports and yards · By the pallet or container · Quotes within one business day</span>
 <a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
@@ -110,8 +113,9 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 </div>
 <p class="small ft-pay">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer. Payment by bank wire, Zelle, Chime, Apple Pay or Cash App — details are sent with your confirmed quote only.</p>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}</p></div></footer>
-${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
+${wa ? `<a class="wa${bar ? " has-bar" : ""}" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
+${bar ? `<div class="mbar" role="region" aria-label="Get a quote"><a class="mbar-q" href="${esc(pg.cta?.href ?? "/quote")}" data-quote-cta${pg.cta?.tire ? ` data-tire="${esc(pg.cta.tire)}"` : ""}>${esc(pg.cta?.label ?? "Get a quote")}</a>${wa ? `<a class="mbar-wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WhatsApp</a>` : ""}</div>` : ""}
 ${pg.scriptData ? `<script>window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};</script>` : ""}
-<script src="/app.js?v=3" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=4" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }

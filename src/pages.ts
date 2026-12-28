@@ -251,6 +251,7 @@ export function category(slug: string): P | null {
   return {
     path: `/tires/${slug}`, title: c.title, rawTitle: true, description: c.intro, image: SITE.url + img(c.img),
     jsonLd: [listLd(c.name, items), ...(more ? [faqLd(more.qa)] : []), crumbLd([["/tires", "Tires"], [`/tires/${slug}`, c.name]])], scriptData: { tires: quoteData() },
+    cta: { href: quoteHref({ need: c.name }), label: `Get a quote: ${c.short} tires` },
     body: listBody(items, slug, c.h1 ?? c.name, c.intro, `<div class="prose cat-body" data-reveal><p>${esc(c.body)}</p>${more ? `${md(more.md)}<h2>Questions</h2>${faqHtml(more.qa)}` : ""}${catLocLinks(slug as CatSlug)}</div>`),
   };
 }
@@ -269,7 +270,7 @@ export function tire(slug: string): P | null {
   return {
     path: `/tire/${slug}`, title: t.seoTitle ?? `${t.name.replace(/ tire$/, " tires")} — Wholesale USA`,
     description: [`${t.blurb} ${t.cond} ${t.size} tires by the pallet or container for US buyers — request a quote.`, `${t.blurb} ${t.cond} ${t.size} tires for US buyers — request a quote.`, `${t.blurb} Wholesale quotes for US buyers.`, t.blurb].find((x) => x.length <= 160)!,
-    image: SITE.url + img(t.img), scriptData: { tires: quoteData() },
+    image: SITE.url + img(t.img), scriptData: { tires: quoteData() }, cta: { href: quoteHref({ tire: t.slug }), label: `Get a quote: ${t.size}`, tire: t.slug },
     jsonLd: [faqLd(qa), crumbLd([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])],
     body: `
 <section class="page-h slim"><div class="wrap">${crumbs([["/tires", "Tires"], [`/tires/${t.cat}`, c.name], [`/tire/${slug}`, t.name]])}</div></section>
@@ -278,7 +279,7 @@ export function tire(slug: string): P | null {
 <div class="pdp-info" data-reveal="right"><p class="kicker">${esc(c.name)} · ${t.cond}</p><h1 class="h1">${esc(t.name)}</h1><p class="lead">${esc(t.blurb)}</p>
 <div class="specs"><table>${t.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></div>
 <div class="buy"><label>Tires <span class="qty"><button type="button" data-q="-10" aria-label="Less">−</button><input type="number" min="1" max="20000" value="20" data-qty aria-label="Number of tires"><button type="button" data-q="10" aria-label="More">+</button></span></label>
-<button class="btn btn-gold" type="button" data-add="${t.slug}" data-withqty>Add to quote list</button></div>
+<button class="btn btn-gold" type="button" data-add="${t.slug}" data-withqty>Add to quote list</button> <a class="btn btn-dark" href="${quoteHref({ tire: t.slug })}" data-quote-cta data-tire="${t.slug}">Get a quote</a></div>
 <p class="note">Quote only — prices, brand options and freight to your US port or yard come by email within ${PROMISES.replyHours}. Minimum order: ${PROMISES.minOrder}.</p>
 </div></div></section>
 <section class="sec sec-paper"><div class="wrap split top">
@@ -335,7 +336,7 @@ export function brand(slug: string): P | null {
   return {
     path: `/brands/${slug}`, title: title.length > 65 ? `${bn} ${tw} Tires` : title,
     description: `Wholesale ${b.name} ${words.toLowerCase().replace("otr", "OTR").replace(", and", " and")} tires for US buyers: ${sizes.join(", ")} and more, by the pallet or container. Request a quote.`,
-    jsonLd: [faqLd(qa), crumbLd([["/brands", "Brands"], [`/brands/${slug}`, b.name]])], scriptData: { tires: quoteData() },
+    jsonLd: [faqLd(qa), crumbLd([["/brands", "Brands"], [`/brands/${slug}`, b.name]])], scriptData: { tires: quoteData() }, cta: { href: quoteHref({ need: b.name }) },
     body: `<section class="page-h"><div class="wrap">${crumbs([["/brands", "Brands"], [`/brands/${slug}`, b.name]])}<h1 class="h1">${esc(b.name)} ${esc(tw.toLowerCase().replace("otr", "OTR"))} tires</h1>
 <p class="lead">${esc(b.name)} (${esc(b.origin)}) — ${esc(b.note)}. US buyers usually ask us for ${esc(b.ask)}. Tell us the size and model and we'll quote it with freight to your US port or yard.</p>
 <nav class="pills" aria-label="${esc(b.name)} tire types">${cats.map((c) => `<a href="/tires/${c.slug}">${esc(c.short)}</a>`).join("")}</nav></div></section>
@@ -365,7 +366,7 @@ export function machine(slug: string): P | null {
   const items = tiresFor(slug);
   return {
     path: `/equipment/${slug}`, title: m.title, rawTitle: true, description: m.intro, image: SITE.url + img(m.img),
-    jsonLd: [listLd(`Tires for ${m.name}`, items), crumbLd([["/equipment", "By machine"], [`/equipment/${slug}`, m.name]])], scriptData: { tires: quoteData() },
+    jsonLd: [listLd(`Tires for ${m.name}`, items), crumbLd([["/equipment", "By machine"], [`/equipment/${slug}`, m.name]])], scriptData: { tires: quoteData() }, cta: { href: quoteHref({ need: `Tires for ${m.name}` }) },
     body: `<section class="page-h hero-img" style="--bg:url(${img(m.img)})"><div class="wrap">${crumbs([["/equipment", "By machine"], [`/equipment/${slug}`, m.name]])}<h1 class="h1">Tires for ${esc(m.name)}</h1><p class="lead">${esc(m.intro)}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="sec-h"><h2 class="h2">Sizes for ${esc(m.kind)}</h2></div><div class="grid" data-stagger>${items.map((t) => card(t)).join("")}</div>
 <div class="prose" data-reveal><h2>Check before you order</h2><ul><li>Read the size, ply rating or load range and tread code molded on your current tire.</li><li>Replace tires in pairs on the same axle so the diameters match.</li><li>Tell us the machine model and serial range if you're unsure — we'll help match the size.</li></ul>
@@ -374,6 +375,11 @@ export function machine(slug: string): P | null {
 }
 
 // ---------------- quote ----------------
+/** Link to /quote that pre-fills the form (public/app.js reads tire / need / state / city). */
+export const quoteHref = (p: Record<string, string | undefined>) => {
+  const qs = Object.entries(p).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v!)}`).join("&");
+  return qs ? `/quote?${qs}` : "/quote";
+};
 const opt = (v: string, label = v) => `<option value="${esc(v)}">${esc(label)}</option>`;
 export function quote(): P {
   return {
@@ -384,21 +390,22 @@ export function quote(): P {
 <section class="sec tight"><div class="wrap qwrap">
 <form class="form" data-quote novalidate>
 <fieldset><legend>1. Your tire list</legend>
-<div class="qlist" data-qlist><p class="note" data-qempty>Your list is empty. <a href="/tires">Browse tires</a> and press "+ Quote", or type the sizes below.</p></div>
-<label class="full">Other sizes, brands or details <textarea name="other" rows="4" placeholder="e.g. 40 × 11R22.5 drive, load range H, Bridgestone or equal; 8 × 23.5-25 L3 for CAT 966"></textarea></label>
-<div class="row3"><label>Condition<select name="condition">${["New", "Used", "Retread", "Mix of new and used/retread"].map((v) => opt(v)).join("")}</select></label>
+<div class="qlist" data-qlist><p class="note" data-qempty>Your list is empty. Type the sizes and quantities below, or <a href="/tires">browse tires</a> and press "+ Quote".</p></div>
+<label class="full">Tire sizes and quantities <span data-otherreq>*</span><textarea name="other" rows="4" maxlength="3000" placeholder="e.g. 40 × 11R22.5 drive, load range H, Bridgestone or equal; 8 × 23.5-25 L3 for CAT 966"></textarea></label></fieldset>
+<fieldset><legend>2. Your details</legend>
+<div class="row2"><label>Your name *<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>Email *<input name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></label></div>
+<label>US state for delivery *<select name="state" required><option value="">Choose…</option>${US_STATES.map(([c, n]) => opt(c, n)).join("")}</select></label>
+<details class="optd" data-optd><summary>Optional details <small>— company, phone, city, delivery, condition, brands</small></summary>
+<div class="row2"><label>Company<input name="company" maxlength="160" autocomplete="organization"></label><label>Phone / WhatsApp<input name="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label>
+<label>City / ZIP<input name="city" maxlength="120" autocomplete="postal-code"></label>
+<label>Deliver to<select name="delivery"><option value="port">Nearest US port / rail ramp</option><option value="door">My door / yard</option><option value="unsure">Not sure — advise me</option></select></label>
+<label>Preferred port<select name="port"><option value="">Nearest to me</option>${PORTS.map((p) => opt(p)).join("")}</select></label>
+<label>Condition<select name="condition">${["New", "Used", "Retread", "Mix of new and used/retread"].map((v) => opt(v)).join("")}</select></label>
 <label>Order size<select name="orderSize">${ORDER_SIZES.map((v) => opt(v)).join("")}</select></label>
-<label>Brand preference<input name="brands" maxlength="200" placeholder="Any, or e.g. Michelin, Hankook"></label></div></fieldset>
-<fieldset><legend>2. Delivery</legend>
-<div class="row3"><label>State *<select name="state" required><option value="">Choose…</option>${US_STATES.map(([c, n]) => opt(c, n)).join("")}</select></label>
-<label>City / ZIP *<input name="city" required maxlength="120" autocomplete="postal-code"></label>
-<label>Deliver to<select name="delivery"><option value="port">Nearest US port / rail ramp</option><option value="door">My door / yard</option><option value="unsure">Not sure — advise me</option></select></label></div>
-<label>Preferred port (optional)<select name="port"><option value="">Nearest to me</option>${PORTS.map((p) => opt(p)).join("")}</select></label></fieldset>
-<fieldset><legend>3. Your details</legend>
-<div class="row2"><label>Company *<input name="company" required maxlength="160" autocomplete="organization"></label><label>Your name *<input name="name" required maxlength="120" autocomplete="name"></label>
-<label>Email *<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label>Phone / WhatsApp *<input name="phone" required maxlength="40" autocomplete="tel"></label>
+<label>Brand preference<input name="brands" maxlength="200" placeholder="Any, or e.g. Michelin, Hankook"></label>
 <label>Business type<select name="bizType">${BIZ.map((v) => opt(v)).join("")}</select></label><label>Preferred payment<select name="payment">${PAY.map((p) => opt(p, PAY_LABEL[p])).join("")}</select></label></div>
-<label class="full">Message<textarea name="message" rows="3" maxlength="2000" placeholder="Timing, inspection needs, anything else"></textarea></label>
+<label class="full">Message<textarea name="message" rows="3" maxlength="2000" placeholder="Timing, inspection needs, anything else"></textarea></label></details>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
 <p class="err" data-err hidden role="alert"></p>
 <button class="btn btn-gold wide" type="submit">Send my quote request</button>

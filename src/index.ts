@@ -160,8 +160,9 @@ async function quoteReq(req: Request, env: Env) {
     if (d["website"]) return json({ ok: true, requestNumber: "ET-OK" });
     const c = v();
     const r = {
-      company: c.str(d["company"], 160), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40),
-      state: c.str(d["state"], 2).toUpperCase(), city: c.str(d["city"], 120),
+      // Required: name, email, US state and the tires (list or typed). Company, phone and city are optional (stored as "" when empty).
+      name: c.str(d["name"], 120), email: c.email(d["email"]), state: c.str(d["state"], 2, false).toUpperCase(),
+      company: c.str(d["company"], 160, false), phone: c.str(d["phone"], 40, false), city: c.str(d["city"], 120, false),
       delivery: one(d["delivery"], ["port", "door", "unsure"] as const, "port"), port: one(d["port"], ["", ...PORTS], ""),
       biz: one(d["bizType"], BIZ, "Other"), payment: one(d["payment"], PAY, "wire") as PayMethod,
       condition: c.str(d["condition"], 60, false), orderSize: one(d["orderSize"], ORDER_SIZES, "Not sure yet"),
@@ -181,13 +182,14 @@ async function quoteReq(req: Request, env: Env) {
       .bind(crypto.randomUUID(), n, r.company, r.name, r.email, r.phone, r.state, r.city, r.delivery, r.port || null, r.biz, r.payment, r.condition || null, r.orderSize, r.brands, JSON.stringify(items), r.other, r.message).run();
 
     const table = items.length ? `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #E3DCCB"><td>${esc(i.name)} <span style="color:#6B6B6B">(${esc(i.cond)})</span></td><td align="right"><b>${i.qty.toLocaleString("en-US")}</b> tires</td></tr>`).join("")}</table>` : "";
-    const deliv = r.delivery === "door" ? `Door delivery to ${r.city}, ${r.state}` : r.delivery === "port" ? `Port / rail ramp${r.port ? `: ${r.port}` : " nearest to " + r.city + ", " + r.state}` : `Not sure — advise (${r.city}, ${r.state})`;
+    const where = r.city ? `${r.city}, ${r.state}` : r.state;
+    const deliv = r.delivery === "door" ? `Door delivery to ${where}` : r.delivery === "port" ? `Port / rail ramp${r.port ? `: ${r.port}` : " nearest to " + where}` : `Not sure — advise (${where})`;
     await Promise.all([
-      sendEmail(env, env.SALES_EMAIL, `Quote request ${n} — ${r.company} (${r.city}, ${r.state}) — ${r.orderSize}`,
+      sendEmail(env, env.SALES_EMAIL, `Quote request ${n} — ${r.company || r.name} (${where}) — ${r.orderSize}`,
         mail("New quote request", fields([["Request", n], ["Company", r.company], ["Contact", r.name], ["Email", r.email], ["Phone / WhatsApp", r.phone], ["Business type", r.biz], ["Delivery", deliv], ["Order size", r.orderSize], ["Condition", r.condition], ["Brands", r.brands], ["Preferred payment", PAY_LABEL[r.payment]], ["Other sizes / details", r.other], ["Message", r.message]]) + table +
           `<p style="margin-top:16px">Next step: reply with the written quote (tires, brand/model, price, pallet or container plan, freight, what's included, payment terms, validity). Reference: ${n}.</p>`), r.email),
       sendEmail(env, r.email, `We received your tire quote request ${n} — ${SITE.name}`,
-        mail("Thank you — your quote request is in", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your quote request <b>${n}</b> for ${esc(r.company)}.</p>${table}${r.other ? `<p><b>Other sizes / details:</b> ${esc(r.other)}</p>` : ""}
+        mail("Thank you — your quote request is in", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your quote request <b>${n}</b>${r.company ? ` for ${esc(r.company)}` : ""}.</p>${table}${r.other ? `<p><b>Other sizes / details:</b> ${esc(r.other)}</p>` : ""}
 <p><b>Delivery:</b> ${esc(deliv)}</p><p>Within ${PROMISES.replyHours} we'll email your written quote: prices, brand and model, the pallet or container plan and freight to your port or yard. Nothing is charged until you accept it.</p>
 <p style="font-size:13px">Only pay to payment details sent from ${SITE.email}. We never ask for card numbers, passwords or one-time codes.</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
     ]);

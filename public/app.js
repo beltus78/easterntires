@@ -56,7 +56,7 @@
       renderList();
       return;
     }
-    var qb = t.closest && t.closest("[data-q]");
+    var qb = t.closest && t.closest("button[data-q]");
     if (qb) {
       var inp = qb.parentNode.querySelector("input");
       var min = +inp.min || 0, max = +inp.max || 20000;
@@ -66,6 +66,8 @@
     }
     var rm = t.closest && t.closest("[data-rm]");
     if (rm) { var o2 = read(); delete o2[rm.getAttribute("data-rm")]; write(o2); renderList(); return; }
+    var qc = t.closest && t.closest("[data-quote-cta][data-tire]");
+    if (qc) { var qn = $("[data-qty]"); if (qn) { var n0 = Math.floor(+qn.value); if (n0 > 0) qc.setAttribute("href", "/quote?tire=" + encodeURIComponent(qc.getAttribute("data-tire")) + "&qty=" + Math.min(20000, n0)); } return; }
     var bur = t.closest && t.closest("[data-burger]");
     if (bur) { var open = document.body.classList.toggle("nav-open"); bur.setAttribute("aria-expanded", open ? "true" : "false"); }
   });
@@ -93,11 +95,28 @@
     var emptyMsg = $("[data-qempty]", ql);
     $$(".qrow", ql).forEach(function (r) { r.remove(); });
     if (emptyMsg) emptyMsg.hidden = keys.length > 0;
+    var star = $("[data-otherreq]"); if (star) star.hidden = keys.length > 0;
     keys.forEach(function (k) {
       var t = T[k], row = document.createElement("div"); row.className = "qrow";
       row.innerHTML = '<img src="' + t.i + '" alt="" width="64" height="48"><span><b>' + escH(t.n) + "</b><small>" + escH(t.s) + " · " + escH(t.c) + '</small></span><span class="qty"><button type="button" data-q="-10" aria-label="Less">−</button><input type="number" min="1" max="20000" value="' + o[k] + '" data-slug="' + k + '" aria-label="Tires"><button type="button" data-q="10" aria-label="More">+</button></span><button type="button" class="rm" data-rm="' + k + '" aria-label="Remove">×</button>';
       ql.appendChild(row);
     });
+  }
+  // ---------- quote form pre-fill from links like /quote?tire=<slug>&qty=40, ?need=Truck%20tires, ?state=TX&city=Chicago ----------
+  var qform = $("[data-quote]");
+  if (qform && location.search) {
+    try {
+      var sp = new URLSearchParams(location.search), T0 = D.tires || {};
+      var pt = sp.get("tire"), pq = Math.floor(+sp.get("qty")) || 20;
+      if (pt && T0[pt]) { var o0 = read(); if (!o0[pt]) { o0[pt] = Math.max(1, Math.min(20000, pq)); write(o0); } }
+      var need = (sp.get("need") || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 120).trim();
+      if (need && qform.elements.other && !qform.elements.other.value) qform.elements.other.value = need + ": ";
+      var st = (sp.get("state") || "").toUpperCase(), sel = qform.elements.state;
+      if (st && sel && $$("option", sel).some(function (op) { return op.value === st; })) sel.value = st;
+      var city = (sp.get("city") || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 120).trim();
+      if (city && qform.elements.city) qform.elements.city.value = city;
+      if (history.replaceState) history.replaceState(null, "", location.pathname);
+    } catch (e) {}
   }
   if (ql) {
     renderList();
@@ -128,8 +147,11 @@
   if (qf) qf.addEventListener("submit", function (e) {
     e.preventDefault(); if (!valid(qf)) return;
     var d = formData(qf); d.items = read();
-    if (!Object.keys(d.items).length && !(d.other || "").trim()) { var er = $("[data-err]", qf); er.textContent = "Please add at least one tire to your list, or type the sizes you need."; er.hidden = false; return; }
-    post(qf, "/api/quote", d, function (j) { write({}); location.href = "/thanks?n=" + encodeURIComponent(j.requestNumber || ""); });
+    var oth = qf.elements.other;
+    if (!Object.keys(d.items).length && !(d.other || "").replace(/^[^:]*:\s*$/, "").trim()) { var er = $("[data-err]", qf); er.textContent = "Please type the tire sizes and quantities you need (or add tires to your list)."; er.hidden = false; if (oth) { oth.classList.add("bad"); oth.focus(); } return; }
+    if (oth) oth.classList.remove("bad");
+    // short pause before leaving so the GA4 lead event (sent on the successful response above) can go out
+    post(qf, "/api/quote", d, function (j) { write({}); setTimeout(function () { location.href = "/thanks?n=" + encodeURIComponent(j.requestNumber || ""); }, 400); });
   });
 
   var cf = $("[data-contact]");

@@ -3,7 +3,7 @@ import { CAT_BY, TIRES, img } from "./catalog";
 import { md } from "./content";
 import { card, crumbLd, crumbs, esc, type Page } from "./html";
 import { CITIES, REGIONS, SEAPORTS, STATES, STATE_BY, type CatSlug, type City, type State } from "./locations";
-import { ctaBand, faqHtml, faqLd, listLd, quoteData } from "./pages";
+import { ctaBand, faqHtml, faqLd, listLd, quoteData, quoteHref } from "./pages";
 import { PORTS, PROMISES, SITE } from "./site";
 import { nearestRailHubs, nearestSeaports } from "./geo";
 
@@ -129,7 +129,7 @@ export function cityPage(stateSlug: string, slug: string): Page | null {
     ...(c.faq ?? []),
   ];
   return {
-    path: cityPath(c), title, description: desc, image: SITE.url + img(s.img), scriptData: { tires: quoteData() },
+    path: cityPath(c), title, description: desc, image: SITE.url + img(s.img), scriptData: { tires: quoteData() }, cta: { href: quoteHref({ state: s.code, city: c.name }) },
     jsonLd: [listLd(`Tires for ${where}`, pick), faqLd(qa), crumbLd([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])],
     body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name], [cityPath(c), c.name]])}<p class="kicker">${esc(c.name)} · ${esc(s.name)}</p><h1 class="h1">${c.h1 ? esc(c.h1) : `${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires in ${esc(c.name)}, ${esc(s.name)}`}</h1><p class="lead">${esc(c.intro)}</p></div></section>
 <section class="sec tight"><div class="wrap split top">
@@ -201,7 +201,7 @@ export function statePage(slug: string): Page | null {
   const cities = s.cities;
   return {
     path: statePath(s), title, description: desc, image: SITE.url + img(s.img),
-    scriptData: { tires: quoteData() },
+    scriptData: { tires: quoteData() }, cta: { href: quoteHref({ state: s.code }) },
     jsonLd: [listLd(`Tires for ${s.name} buyers`, pick), faqLd(qa), crumbLd([["/usa", "Tires by state"], [statePath(s), s.name]])],
     body: `<section class="page-h hero-img" style="--bg:url(${img(s.img)})"><div class="wrap">${crumbs([["/usa", "Tires by state"], [statePath(s), s.name]])}<p class="kicker">${esc(s.region)} · ${esc(s.code)}</p><h1 class="h1">${esc(LABEL[a!])} &amp; ${esc(low(LABEL[b!]))} tires for ${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p></div></section>
 <section class="sec tight"><div class="wrap split top">

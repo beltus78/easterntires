@@ -148,3 +148,8 @@ Every SEO change goes here (newest first): date, what changed, why.
 
 ## 2026-12-26 (Site check, Project of the day)
 - /tire/6-50-10-forklift: title now "6.50-10 Solid & Pneumatic Forklift Tires, Wholesale" (new optional seoTitle field on Tire) — Search Console: "6.50-10 solid forklift tire" 19 impressions at position 28, the old title did not say "solid".
+
+## 2026-12-28 (Lead conversion)
+- Lead conversion: /quote form cut from 6 required fields (company, name, email, phone, state, city) + tires to 4: name, email, US state, tire sizes & quantities (typed or quote list). Company, phone/WhatsApp, city, delivery, port, condition, order size, brands, business type, payment and message moved into a collapsed "Optional details" group (still stored; empty optional text saved as ""). Server validation matches. Tested end to end locally (D1 row, thank-you page, generate_lead event, contact form).
+- Sticky mobile CTA bar (≤820px) on every page except /quote, /thanks, /contact: "Get a quote" + WhatsApp (+66 80 209 7336). Pre-fills the form: /tire/<slug> adds that tire (with the chosen quantity) to the list, /tires/<cat>, /brands/<slug> and /equipment/<slug> pre-type the category/brand/machine, /usa/<state> pre-selects the state, city pages also the city. Tire pages also get a "Get a quote" button next to "Add to quote list".
+- Fixed a JS error: clicking inside a tire card hit the qty +/- handler (cards carry data-q) and threw. Redirect to /thanks waits 400 ms so the GA4 lead hit can leave. styles.css v3, app.js v4.

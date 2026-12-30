@@ -92,7 +92,7 @@ export function productPage(slug: string, s: Settings): Page | null {
     body: `<section class="page-h slim"><div class="wrap">${crumbs(trail)}</div></section>
 <section class="sec tight"><div class="wrap pdp"><div class="pdp-media"><img src="${esc(img)}" alt="${esc(name)}" width="700" height="525" fetchpriority="high"></div>
 <div class="pdp-info"><p class="kicker">New · ${stock ? "In stock" : "Sold out"}</p><h1 class="h1">${esc(`${p.brand} ${p.model} ${p.size}`)}</h1><p class="lead">${esc(p.blurb)}</p>
-<p class="h2">${usd(minTotal(p, s))}</p><p>${s.minQty > 1 ? `for the minimum order of ${s.minQty} tires (${usd(p.cents)} per tire)` : "per tire"}</p>
+<p style="font-size:2.4rem;font-weight:700;line-height:1.1;margin:18px 0 4px">${usd(minTotal(p, s))}</p><p style="margin:0 0 18px">${s.minQty > 1 ? `for the minimum order of ${s.minQty} tires (${usd(p.cents)} per tire)` : "per tire"}</p>
 <div class="specs"><table>${([["Part number", p.mpn], ["Size", p.size], ["Ply", p.ply], ["Load index", p.load], ["Position", p.position], ["Shipping", shipText(s)], ["Minimum order", `${s.minQty} ${s.minQty === 1 ? "tire" : "tires"}`]] as const).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</table></div>
 ${stock ? `<form class="buy" id="buy" method="post" action="/api/checkout"><input type="hidden" name="slug" value="${p.slug}"><label>Tires <input type="number" name="qty" min="${s.minQty}" max="${MAX_QTY}" value="${s.minQty}" required></label> <button class="btn btn-gold" type="submit">Buy now</button></form>` : `<p class="buy" id="buy"><b>Sold out.</b> <a href="/quote">Ask for a quote</a></p>`}
 <p class="note">${esc(timeText(s))} US addresses only. You pay by card on Stripe's secure page. <a href="/returns">Returns and refunds</a>.</p>

@@ -1,0 +1,2 @@
+-- Online shop orders. The Worker also creates this table on first use.
+CREATE TABLE IF NOT EXISTS shop_orders (order_number TEXT PRIMARY KEY, mpn TEXT NOT NULL, qty INTEGER NOT NULL, total_cents INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', stripe_session TEXT, email TEXT, name TEXT, phone TEXT, address TEXT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), paid_at TEXT);

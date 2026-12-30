@@ -10,7 +10,9 @@
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "SALES_EMAIL": "sales@easterntiresco.com",
-    "EMAIL_FROM": "Eastern Tires <quotes@easterntiresco.com>"
+    "EMAIL_FROM": "Eastern Tires <quotes@easterntiresco.com>",
+    // Online shop: stays off until every value is confirmed by the owner (see src/shop.ts and AGENTS.md)
+    "SHOP_SETTINGS": "{\"live\":false}"
   },
   "observability": { "enabled": true }
 }

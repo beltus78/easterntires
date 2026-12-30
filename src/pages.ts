@@ -1,5 +1,5 @@
 import { BRANDS, BRAND_BY, BY_SLUG, CATS, CAT_BY, MACHINES, MACHINE_BY, TIRES, img, tiresFor, type Tire } from "./catalog";
-import { FAQ, PRIVACY, TERMS, md } from "./content";
+import { faqItems, md, privacyText, termsText } from "./content";
 import { GUIDES, GUIDE_BY } from "./guides";
 import { catLocLinks, guideLocLinks } from "./locpages";
 import type { CatSlug } from "./locations";
@@ -107,7 +107,7 @@ ${orn}
 <div class="gcards" data-stagger>${GUIDES.slice(0, 3).map((g) => `<a class="gcard" href="/guides/${g.slug}"><img src="${img(g.img)}" alt="" width="400" height="300" loading="lazy"><b>${esc(g.title)}</b><small>${esc(g.description)}</small></a>`).join("")}</div>
 </div></section>
 
-<section class="sec"><div class="wrap narrow"><div class="sec-h" data-reveal><p class="kicker">Questions</p><h2 class="h2">Good to know</h2></div>${faqHtml(FAQ.slice(0, 5))}<p><a class="link" href="/faq">All questions →</a></p></div></section>
+<section class="sec"><div class="wrap narrow"><div class="sec-h" data-reveal><p class="kicker">Questions</p><h2 class="h2">Good to know</h2></div>${faqHtml(faqItems().slice(0, 5))}<p><a class="link" href="/faq">All questions →</a></p></div></section>
 ${ctaBand()}`,
   };
 }
@@ -561,7 +561,7 @@ Bias tractor sizes such as **18.4-38** have metric radial equivalents (18.4R38 i
 
 export function faq(): P {
   return simple("/faq", "FAQ — Ordering Wholesale Tires From Eastern Tires", "Answers about minimum orders, DOT markings, used and retread tires, payment, shipping to US ports and import duties when buying tires from Eastern Tires.",
-    "Frequently asked questions", "Everything US buyers usually ask before their first order.", faqHtml(FAQ), [faqLd(FAQ)]);
+    "Frequently asked questions", "Everything US buyers usually ask before their first order.", faqHtml(faqItems()), [faqLd(faqItems())]);
 }
 
 export function about(): P {
@@ -602,8 +602,8 @@ export function contact(): P {
   };
 }
 
-export const terms = (): P => ({ path: "/terms", noindex: true, title: "Terms of Sale", description: "Terms of sale for wholesale tire orders from Eastern Tires Co., Ltd.", body: `<section class="page-h"><div class="wrap"><h1 class="h1">Terms of sale</h1></div></section><section class="sec tight"><div class="wrap narrow prose">${md(TERMS)}</div></section>` });
-export const privacy = (): P => ({ path: "/privacy", noindex: true, title: "Privacy Notice", description: "How Eastern Tires Co., Ltd. handles personal data from quote requests and messages.", body: `<section class="page-h"><div class="wrap"><h1 class="h1">Privacy notice</h1></div></section><section class="sec tight"><div class="wrap narrow prose">${md(PRIVACY)}</div></section>` });
+export const terms = (): P => ({ path: "/terms", noindex: true, title: "Terms of Sale", description: "Terms of sale for wholesale tire orders from Eastern Tires Co., Ltd.", body: `<section class="page-h"><div class="wrap"><h1 class="h1">Terms of sale</h1></div></section><section class="sec tight"><div class="wrap narrow prose">${md(termsText())}</div></section>` });
+export const privacy = (): P => ({ path: "/privacy", noindex: true, title: "Privacy Notice", description: "How Eastern Tires Co., Ltd. handles personal data from quote requests and messages.", body: `<section class="page-h"><div class="wrap"><h1 class="h1">Privacy notice</h1></div></section><section class="sec tight"><div class="wrap narrow prose">${md(privacyText())}</div></section>` });
 
 // ---------------- guides ----------------
 export function guides(): P {

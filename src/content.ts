@@ -1,5 +1,16 @@
-import { esc } from "./html";
+import { esc, shopOpen } from "./html";
 import { PROMISES, SITE, addressLine } from "./site";
+
+// Wording that changes only while the online shop is live (src/shop.ts).
+const SHOP_SCOPE = "These terms cover quote orders. Tires bought in our [online shop](/shop) are sold at the price and delivery terms shown on the product page, paid by card through Stripe, and covered by our [returns policy](/returns).";
+export const faqItems = (): [string, string][] => FAQ.map(([q, a]) => !shopOpen() ? [q, a]
+  : q.startsWith("Why are there no prices") ? ["Why do only some tires show prices?", `Five popular models have fixed prices in our [online shop](/shop). ${a}`]
+  : q === "How do I pay?" ? [q, `For quote orders: ${a} Orders in our [online shop](/shop) are paid by card on Stripe's secure page.`]
+  : q === "What is the minimum order?" ? [q, `${a} These minimums are for quote orders. Each product in our [online shop](/shop) shows its own minimum.`] : [q, a]);
+export const termsText = () => !shopOpen() ? TERMS : TERMS.replace("## Who we sell to", `## Online shop orders\n${SHOP_SCOPE}\n\n## Who we sell to`)
+  .replace("Prices are not shown on this website. Every order starts", "Outside the online shop, prices are not shown on this website and every order starts")
+  .replace("We never ask for card numbers, passwords or one-time codes.", "We never ask for card numbers, passwords or one-time codes by email, phone or WhatsApp.");
+export const privacyText = () => !shopOpen() ? PRIVACY : PRIVACY.replace("email delivery, and", "email delivery, Stripe (card payments in our online shop; we never see your card number), and");
 
 /** Tiny markdown: ## / ### headings, "- " lists, blank-line paragraphs, **bold**, [text](/link), | tables |. */
 export function md(src: string) {

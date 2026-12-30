@@ -14,5 +14,14 @@
     // Online shop: stays off until every value is confirmed by the owner (see src/shop.ts and AGENTS.md)
     "SHOP_SETTINGS": "{\"live\":false}"
   },
+  // Pull request previews (Cloudflare runs "wrangler preview" on branches). No database or email on purpose:
+  // forms on a preview fail with an error instead of touching real customer data or sending mail.
+  "previews": {
+    "vars": {
+      "SALES_EMAIL": "sales@easterntiresco.com",
+      "EMAIL_FROM": "Eastern Tires <quotes@easterntiresco.com>",
+      "SHOP_SETTINGS": "{\"live\":false}"
+    }
+  },
   "observability": { "enabled": true }
 }

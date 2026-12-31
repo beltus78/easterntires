@@ -5,7 +5,7 @@
 // Link real pages only: /tires, /tires/<cat>, /tire/<slug>, /equipment/<slug>, /brands/<slug>, /quote, /shipping, /how-to-order, /size-guide, /faq, /guides/<slug>.
 // Never: prices, invented statistics, transit-time promises, legal/duty advice stated as fact for a buyer's case, promises beyond src/site.ts PROMISES.
 
-export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string };
+export type Guide = { slug: string; title: string; description: string; seoTitle?: string; seoDesc?: string; published: string; updated?: string; img: string; body: string };
 
 export const GUIDES: Guide[] = [
   {
@@ -315,6 +315,8 @@ When you buy [used truck tires](/tires/used-retread-tires), agree a minimum trea
     slug: "11r24-5-vs-285-75r24-5",
     title: "11R24.5 vs 285/75R24.5: Differences and When to Swap",
     description: "How 11R24.5 and 285/75R24.5 truck tires compare in height, rim fit and use, why fleets choose 24.5-inch tires, and the rules for mixing them on a truck.",
+    seoTitle: "11R24.5 vs 285/75R24.5: Size, Height & Can You Mix Them?",
+    seoDesc: "11R24.5 vs 285/75R24.5 compared: same 24.5 x 8.25 rim, but the 11R24.5 is slightly taller. Why not to mix them on one axle, and how to get a quote.",
     published: "2026-12-10",
     updated: "2026-12-15",
     img: "semi-front",

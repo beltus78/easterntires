@@ -153,3 +153,9 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Lead conversion: /quote form cut from 6 required fields (company, name, email, phone, state, city) + tires to 4: name, email, US state, tire sizes & quantities (typed or quote list). Company, phone/WhatsApp, city, delivery, port, condition, order size, brands, business type, payment and message moved into a collapsed "Optional details" group (still stored; empty optional text saved as ""). Server validation matches. Tested end to end locally (D1 row, thank-you page, generate_lead event, contact form).
 - Sticky mobile CTA bar (≤820px) on every page except /quote, /thanks, /contact: "Get a quote" + WhatsApp (+66 80 209 7336). Pre-fills the form: /tire/<slug> adds that tire (with the chosen quantity) to the list, /tires/<cat>, /brands/<slug> and /equipment/<slug> pre-type the category/brand/machine, /usa/<state> pre-selects the state, city pages also the city. Tire pages also get a "Get a quote" button next to "Add to quote list".
 - Fixed a JS error: clicking inside a tire card hit the qty +/- handler (cards carry data-q) and threw. Redirect to /thanks waits 400 ms so the GA4 lead hit can leave. styles.css v3, app.js v4.
+
+## 2027-01-01 — Snippet rewrite: /guides/11r24-5-vs-285-75r24-5 (low CTR)
+- Search Console (Dec 2026): 277 impressions, 2 clicks, avg position 9.
+- New optional `seoTitle`/`seoDesc` on Guide (used for <title>/meta description only; H1, lead and Article headline still use `title`/`description`).
+- Title "11R24.5 vs 285/75R24.5: Differences and When to Swap" → "11R24.5 vs 285/75R24.5: Size, Height & Can You Mix Them?". Description → "11R24.5 vs 285/75R24.5 compared: same 24.5 x 8.25 rim, but the 11R24.5 is slightly taller. Why not to mix them on one axle, and how to get a quote." (147 chars). Facts taken from the guide body; no prices, stock or transit times.
+- Checks: `npm run check`; local page 200, one H1, canonical OK. IndexNow ping after deploy.

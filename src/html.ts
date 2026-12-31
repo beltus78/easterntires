@@ -12,6 +12,10 @@ export type Page = {
 };
 export type Verify = { google?: string; bing?: string };
 let VERIFY: Verify = {};
+let SHOP_OPEN = false;
+/** Shows the shop links and shop wording only while the online shop is live. */
+export const setShopOpen = (on: boolean) => { SHOP_OPEN = on; };
+export const shopOpen = () => SHOP_OPEN;
 export const setVerify = (v: Verify) => { VERIFY = v; };
 
 // Logo: a tire seen side-on (tread notches) around a gold Thai lotus — "Eastern" + rubber country.
@@ -79,7 +83,7 @@ export function layout(pg: Page) {
   let d = pg.description;
   d = fitDesc(d);
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
-  const nav: [string, string][] = [["/tires", "All tires"], ["/tires/truck-tires", "Truck"], ["/tires/otr-tires", "OTR"], ["/tires/used-retread-tires", "Used & retread"], ["/equipment", "By machine"], ["/brands", "Brands"], ["/shipping", "Shipping"]];
+  const nav: [string, string][] = [["/tires", "All tires"], ["/tires/truck-tires", "Truck"], ["/tires/otr-tires", "OTR"], ["/tires/used-retread-tires", "Used & retread"], ["/equipment", "By machine"], ["/brands", "Brands"], ["/shipping", "Shipping"], ...(SHOP_OPEN ? [["/shop", "Buy online"] as [string, string]] : [])];
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   const bar = !["/quote", "/thanks", "/contact"].includes(pg.path);
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-HVJVE3KJH6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HVJVE3KJH6');</script>
@@ -108,10 +112,10 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.district}, ${SITE.province}`)}<br>${esc(SITE.country)}<br>Company reg. no. ${SITE.regNo}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}</p></div>
 <div><h4>Tires</h4><a href="/tires">All tires</a>${CATS.map((c) => `<a href="/tires/${c.slug}">${esc(c.name)}</a>`).join("")}<a href="/size-guide">Tire size guide</a></div>
-<div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Shipping to the USA</a><a href="/usa">Tires by state</a><a href="/equipment">Tires by machine</a><a href="/brands">Brands</a><a href="/faq">FAQ</a></div>
+<div><h4>Buy</h4><a href="/quote">Request a quote</a>${SHOP_OPEN ? `<a href="/shop">Buy online</a><a href="/returns">Returns</a>` : ""}<a href="/how-to-order">How to order &amp; pay</a><a href="/shipping">Shipping to the USA</a><a href="/usa">Tires by state</a><a href="/equipment">Tires by machine</a><a href="/brands">Brands</a><a href="/faq">FAQ</a></div>
 <div><h4>Company</h4><a href="/about">About Eastern Tires</a><a href="/guides">Tire guides</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
-<p class="small ft-pay">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer. Payment by bank wire, Zelle, Chime, Apple Pay or Cash App — details are sent with your confirmed quote only.</p>
+<p class="small ft-pay">Brand names are trademarks of their owners. Eastern Tires is an independent supplier, not affiliated with any tire manufacturer. Payment by bank wire, Zelle, Chime, Apple Pay or Cash App — details are sent with your confirmed quote only.${SHOP_OPEN ? " Online shop orders are paid by card through Stripe." : ""}</p>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}</p></div></footer>
 ${wa ? `<a class="wa${bar ? " has-bar" : ""}" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WA</a>` : ""}
 ${bar ? `<div class="mbar" role="region" aria-label="Get a quote"><a class="mbar-q" href="${esc(pg.cta?.href ?? "/quote")}" data-quote-cta${pg.cta?.tire ? ` data-tire="${esc(pg.cta.tire)}"` : ""}>${esc(pg.cta?.label ?? "Get a quote")}</a>${wa ? `<a class="mbar-wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp">WhatsApp</a>` : ""}</div>` : ""}

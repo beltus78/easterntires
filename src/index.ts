@@ -2,8 +2,9 @@ import { BRANDS, BY_SLUG, CATS, MACHINES, TIRES } from "./catalog";
 import { GUIDES } from "./guides";
 import { CITIES, SEAPORTS, STATES } from "./locations";
 import { cityPage, cityPath, statePage, statePath, usaHub } from "./locpages";
-import { esc, layout, setVerify, type Page } from "./html";
+import { esc, layout, setShopOpen, setVerify, type Page } from "./html";
 import * as P from "./pages";
+import * as S from "./shop";
 import { BIZ, ORDER_SIZES, PAY, PAY_LABEL, PORTS, PROMISES, SITE, STATE_CODES, addressLine, type PayMethod } from "./site";
 
 export interface Env {
@@ -14,6 +15,10 @@ export interface Env {
   EMAIL_FROM: string;
   GOOGLE_SITE_VERIFICATION?: string;
   BING_SITE_VERIFICATION?: string;
+  SHOP_SETTINGS?: string;
+  STRIPE_SECRET_KEY?: string; // secret
+  STRIPE_WEBHOOK_SECRET?: string; // secret
+  STRIPE_API?: string; // tests only
 }
 const SEC = {
   "x-content-type-options": "nosniff",
@@ -33,18 +38,31 @@ export default {
     if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
     setVerify({ google: env.GOOGLE_SITE_VERIFICATION, bing: env.BING_SITE_VERIFICATION });
 
+    const shop = S.shopSettings(env);
+    setShopOpen(!!shop);
+
     if (req.method === "POST") {
+      if (path === "/api/checkout" && shop) return checkout(req, env, shop);
+      if (path === "/api/stripe-webhook" && env.STRIPE_WEBHOOK_SECRET) return stripeWebhook(req, env);
       if (path === "/api/quote") return quoteReq(req, env);
       if (path === "/api/contact") return contactMsg(req, env);
       return json({ ok: false }, 405);
     }
     if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thanks\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
-    if (path === "/sitemap.xml") return sitemap();
+    if (path === "/sitemap.xml") return sitemap(!!shop);
+    if (path === "/merchant-feed.xml" && shop) return new Response(S.feed(shop), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=900" } });
     if (/\.[a-z0-9]+$/i.test(path)) return env.ASSETS.fetch(req);
-    const pg = route(path, url);
+    const pg = (shop && shopRoute(path, shop)) || route(path, url);
     return pg ? html(pg) : html(P.notFound(), 404);
   },
 };
+
+function shopRoute(path: string, s: S.Settings): Page | null {
+  if (path === "/shop") return S.shopIndex(s);
+  if (path === "/returns") return S.returnsPage(s);
+  if (path === "/order-complete") return S.orderDone();
+  return path.startsWith("/shop/") ? S.productPage(path.slice(6), s) : null;
+}
 
 function route(path: string, url: URL): Page | null {
   switch (path) {
@@ -78,6 +96,7 @@ function route(path: string, url: URL): Page | null {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-04";
+const SHOP_UPDATED = "2026-12-30"; // set to the launch date when the shop goes live
 const LOC_UPDATED = "2026-12-10"; // /usa and /usa/<state> pages
 const SEA_UPDATED = "2026-12-24"; // nearest-seaport lines on state and city pages (SC-040)
 const RAIL_UPDATED = "2026-12-28"; // nearest rail-intermodal-hub lines on state and city pages + "Other <region> states" heading (SC-040)
@@ -102,10 +121,11 @@ const PAGE_UPDATED: Record<string, string> = {
   // 2026-12-28 SC-040: state pages get nearest rail intermodal hubs by city; all state pages say "Other <region> states" (was "Nearby states").
   ...Object.fromEntries(STATES.map((s) => [statePath(s), RAIL_UPDATED])),
 };
-function sitemap() {
+function sitemap(shop: boolean) {
   const u = (p: string, d = PAGE_UPDATED[p] ?? CONTENT_UPDATED) => [p, d] as [string, string];
   const pages: [string, string][] = [
     ...["/", "/tires", "/brands", "/equipment", "/quote", "/how-to-order", "/shipping", "/size-guide", "/faq", "/about", "/contact"].map((p) => u(p)),
+    ...(shop ? ["/shop", "/returns", ...S.PRODUCTS.map((p) => `/shop/${p.slug}`)].map((p) => u(p, SHOP_UPDATED)) : []),
     ...CATS.map((c) => u(`/tires/${c.slug}`)),
     ...TIRES.map((t) => u(`/tire/${t.slug}`)),
     ...BRANDS.map((b) => u(`/brands/${b.slug}`)),
@@ -124,6 +144,7 @@ function sitemap() {
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS quote_requests (id TEXT PRIMARY KEY, request_number TEXT NOT NULL UNIQUE, company TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, state TEXT NOT NULL, city TEXT NOT NULL, delivery TEXT NOT NULL, port TEXT, biz_type TEXT, payment TEXT, condition TEXT, order_size TEXT, brands TEXT, items TEXT NOT NULL, other TEXT, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`,
   `CREATE TABLE IF NOT EXISTS contact_messages (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, topic TEXT, message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))`,
+  `CREATE TABLE IF NOT EXISTS shop_orders (order_number TEXT PRIMARY KEY, mpn TEXT NOT NULL, qty INTEGER NOT NULL, total_cents INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', stripe_session TEXT, email TEXT, name TEXT, phone TEXT, address TEXT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), paid_at TEXT)`,
 ];
 let schemaReady = false;
 async function ensureSchema(env: Env) {
@@ -207,6 +228,43 @@ async function contactMsg(req: Request, env: Env) {
     await sendEmail(env, env.SALES_EMAIL, `Website message: ${m.topic ?? "General"} — ${m.name}`, mail("New contact message", fields([["Name", m.name], ["Email", m.email], ["Phone", m.phone], ["Topic", m.topic], ["Message", m.message]])), m.email);
     return json({ ok: true });
   });
+}
+
+// ---------- online shop ----------
+async function checkout(req: Request, env: Env, s: S.Settings) {
+  try {
+    await ensureSchema(env);
+    const o = S.makeOrder(new URLSearchParams(await req.text()), s, `ETS-${ymd()}-${rnd()}`);
+    await env.DB.prepare("INSERT INTO shop_orders (order_number, mpn, qty, total_cents) VALUES (?,?,?,?)").bind(o.number, o.product.mpn, o.qty, o.totalCents).run();
+    const session = await S.stripeSession(o, s, env.STRIPE_SECRET_KEY!, env.STRIPE_API);
+    await env.DB.prepare("UPDATE shop_orders SET stripe_session = ? WHERE order_number = ?").bind(session.id, o.number).run();
+    return new Response(null, { status: 303, headers: { location: session.url, "cache-control": "no-store" } });
+  } catch (e) {
+    if (e instanceof S.ShopError) return html(S.checkoutError(e.message), 400);
+    console.error(e);
+    return html(S.checkoutError(`Something went wrong and you were not charged. Please try again or email ${SITE.email}.`), 502);
+  }
+}
+
+async function stripeWebhook(req: Request, env: Env) {
+  const body = await req.text();
+  if (!(await S.verifyStripe(body, req.headers.get("stripe-signature") ?? "", env.STRIPE_WEBHOOK_SECRET!))) return json({ ok: false }, 400);
+  const ev = JSON.parse(body) as { type: string; data: { object: any } };
+  if (ev.type !== "checkout.session.completed" || ev.data.object.payment_status !== "paid") return json({ ok: true });
+  const c = ev.data.object, who = c.customer_details ?? {}, ship = c.collected_information?.shipping_details ?? c.shipping_details ?? {};
+  const a = ship.address ?? {}, address = [ship.name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(", ");
+  await ensureSchema(env);
+  // Only the first delivery of an event moves the order to paid, so repeats send no second email.
+  const row = await env.DB.prepare("UPDATE shop_orders SET status='paid', paid_at=?, email=?, name=?, phone=?, address=? WHERE order_number=? AND status='pending' AND total_cents=? RETURNING mpn, qty, total_cents")
+    .bind(new Date().toISOString(), who.email ?? null, who.name ?? null, who.phone ?? null, address, c.client_reference_id ?? "", c.amount_total).first<{ mpn: string; qty: number; total_cents: number }>();
+  if (!row) { console.warn(`Stripe payment without a matching pending order: ${c.id}`); return json({ ok: true }); }
+  const p = S.PRODUCTS.find((x) => x.mpn === row.mpn), n = String(c.client_reference_id);
+  const rows = fields([["Order", n], ["Tire", p ? S.productName(p) : row.mpn], ["Part number", row.mpn], ["Quantity", row.qty], ["Total paid", S.usd(row.total_cents)], ["Ship to", address]]);
+  await Promise.all([
+    sendEmail(env, env.SALES_EMAIL, `PAID online order ${n}`, mail("New paid order", rows + fields([["Email", who.email], ["Phone", who.phone]])), who.email),
+    who.email ? sendEmail(env, who.email, `Your order ${n} — ${SITE.name}`, mail("Thank you for your order", `${rows}<p>We'll email you when your tires ship. You can cancel for a full refund before then by replying to this email.</p><p><a href="${SITE.url}/returns">Returns and refunds</a></p>`), env.SALES_EMAIL) : null,
+  ]);
+  return json({ ok: true });
 }
 
 const fields = (rows: [string, unknown][]) => rows.filter(([, x]) => x != null && x !== "").map(([k, x]) => `<p style="margin:0 0 6px"><b>${esc(k)}:</b> ${esc(x)}</p>`).join("");

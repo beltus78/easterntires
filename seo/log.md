@@ -154,6 +154,9 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Sticky mobile CTA bar (≤820px) on every page except /quote, /thanks, /contact: "Get a quote" + WhatsApp (+66 80 209 7336). Pre-fills the form: /tire/<slug> adds that tire (with the chosen quantity) to the list, /tires/<cat>, /brands/<slug> and /equipment/<slug> pre-type the category/brand/machine, /usa/<state> pre-selects the state, city pages also the city. Tire pages also get a "Get a quote" button next to "Add to quote list".
 - Fixed a JS error: clicking inside a tire card hit the qty +/- handler (cards carry data-q) and threw. Redirect to /thanks waits 400 ms so the GA4 lead hit can leave. styles.css v3, app.js v4.
 
+## 2026-12-30 (Online shop for Google Merchant Center, built but OFF)
+- Added five product pages (/shop/<slug>) with Product + Offer markup, /shop, /returns, card checkout through Stripe and /merchant-feed.xml. All are 404 and out of the sitemap until the owner's settings and Stripe keys are in place (AGENTS.md, Online shop). No live page changes until then, so no Search Console or IndexNow submission yet.
+
 ## 2027-01-01 — Snippet rewrite: /guides/11r24-5-vs-285-75r24-5 (low CTR)
 - Search Console (Dec 2026): 277 impressions, 2 clicks, avg position 9.
 - New optional `seoTitle`/`seoDesc` on Guide (used for <title>/meta description only; H1, lead and Article headline still use `title`/`description`).

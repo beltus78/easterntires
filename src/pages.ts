@@ -619,7 +619,7 @@ export function guide(slug: string): P | null {
   const g = GUIDE_BY.get(slug); if (!g) return null;
   const more = GUIDES.filter((x) => x.slug !== slug).slice(0, 3);
   return {
-    path: `/guides/${slug}`, title: g.title, rawTitle: true, description: g.description, image: SITE.url + img(g.img), ogType: "article",
+    path: `/guides/${slug}`, title: g.seoTitle ?? g.title, rawTitle: true, description: g.seoDesc ?? g.description, image: SITE.url + img(g.img), ogType: "article",
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: SITE.url + img(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#org` }, mainEntityOfPage: `${SITE.url}/guides/${slug}` },
       crumbLd([["/guides", "Guides"], [`/guides/${slug}`, g.title]])],
     body: `<section class="page-h"><div class="wrap narrow">${crumbs([["/guides", "Guides"], [`/guides/${slug}`, g.title]])}<h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p><p class="note">Eastern Tires · ${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</p></div></section>

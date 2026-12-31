@@ -156,3 +156,9 @@ Every SEO change goes here (newest first): date, what changed, why.
 
 ## 2026-12-30 (Online shop for Google Merchant Center, built but OFF)
 - Added five product pages (/shop/<slug>) with Product + Offer markup, /shop, /returns, card checkout through Stripe and /merchant-feed.xml. All are 404 and out of the sitemap until the owner's settings and Stripe keys are in place (AGENTS.md, Online shop). No live page changes until then, so no Search Console or IndexNow submission yet.
+
+## 2027-01-01 — Snippet rewrite: /guides/11r24-5-vs-285-75r24-5 (low CTR)
+- Search Console (Dec 2026): 277 impressions, 2 clicks, avg position 9.
+- New optional `seoTitle`/`seoDesc` on Guide (used for <title>/meta description only; H1, lead and Article headline still use `title`/`description`).
+- Title "11R24.5 vs 285/75R24.5: Differences and When to Swap" → "11R24.5 vs 285/75R24.5: Size, Height & Can You Mix Them?". Description → "11R24.5 vs 285/75R24.5 compared: same 24.5 x 8.25 rim, but the 11R24.5 is slightly taller. Why not to mix them on one axle, and how to get a quote." (147 chars). Facts taken from the guide body; no prices, stock or transit times.
+- Checks: `npm run check`; local page 200, one H1, canonical OK. IndexNow ping after deploy.

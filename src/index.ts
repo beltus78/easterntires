@@ -94,6 +94,7 @@ const PAGE_UPDATED: Record<string, string> = {
   ].map((s) => [`/tire/${s}`, "2026-12-15"])),
   ...Object.fromEntries(["/tires", "/size-guide", "/tires/truck-tires", "/tires/trailer-tires", "/tires/otr-tires", "/tires/forklift-industrial-tires", "/tires/agricultural-tires", "/tires/used-retread-tires"].map((p) => [p, "2026-12-15"])),
   "/tires/truck-tires": "2026-12-18", // size-first wholesale hub (SD 132, CW 31/81)
+  "/tires": "2027-01-01", // commercial truck & trailer tires hub (SD 221)
   // 2026-12-21 SC-040: category pages link their state/city pages; coastal state pages list their cargo seaports.
   ...Object.fromEntries(CATS.map((c) => [`/tires/${c.slug}`, "2026-12-21"])),
   ...Object.fromEntries(STATES.filter((s) => SEAPORTS[s.code]).map((s) => [statePath(s), "2026-12-21"])),

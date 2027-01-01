@@ -125,12 +125,75 @@ ${extra}
 <p class="note">Don't see your size? We list the most requested sizes only. Type any size, brand or machine into the <a href="/quote">quote form</a>.</p>
 </div></section>${ctaBand()}`;
 
+// /tires hub copy: "commercial truck & trailer tires" (Search Demand row 221, 2027-01-01). Facts only — no prices, transit times, duty or stock claims.
+const TIRES_HUB_MD = `## Commercial tires for US fleets, dealers and job sites
+"Commercial tires" covers every tire that earns its keep on a business vehicle or machine: steer, drive and trailer tires for semi trucks, tires for box trucks and buses, and the off-the-road, forklift and tractor tires that keep yards, job sites and farms moving. They differ from passenger and light-truck tires in three ways that matter when you buy: heavier **load ranges** (G, H, J, L), **casings built to be retreaded**, and sizes made for steel commercial rims (17.5, 19.5, 22.5 and 24.5 inch, plus the OTR and industrial rim sizes).
+
+Eastern Tires supplies all of them from Chonburi, Thailand to US buyers in all 50 states, by the pallet or the container. Every size above links to its own page; the guide below helps you find the right one.
+
+## Commercial tires by vehicle and job
+
+| Vehicle or job | Common sizes | Start here |
+|---|---|---|
+| Class 8 tractors — steer and drive | 295/75R22.5, 11R22.5, 11R24.5, 285/75R24.5 | [Semi truck tires](/tires/truck-tires) |
+| Dry van, reefer and flatbed trailers | 295/75R22.5, 11R22.5, 275/70R22.5 | [Trailer tires](/tires/trailer-tires) |
+| Tankers and wide-base trailer axles | 385/65R22.5, 445/50R22.5 | [385/65R22.5](/tire/385-65r22-5-wide-base) |
+| Dump, mixer and vocational trucks | 315/80R22.5, 11R22.5 | [315/80R22.5 mixed service](/tire/315-80r22-5-mixed-service) |
+| Box trucks and medium-duty trucks | 245/70R19.5, 225/70R19.5, 215/75R17.5 | [245/70R19.5](/tire/245-70r19-5) |
+| Equipment and gooseneck trailers | 235/75R17.5, 215/75R17.5 | [235/75R17.5 trailer](/tire/235-75r17-5-trailer) |
+| Loaders, graders and construction | 20.5-25, 17.5-25, 14.00-24 | [OTR tires](/tires/otr-tires) |
+| Forklifts and telehandlers | 6.50-10, 7.00-12, 28x9-15, 405/70-24 | [Forklift & industrial tires](/tires/forklift-industrial-tires) |
+| Tractors and farm equipment | 18.4-38, 14.9-28, 11.2-24 | [Tractor & farm tires](/tires/agricultural-tires) |
+| Budget trailer and vocational fitments | Used and retread 22.5 and 24.5 | [Used & retread tires](/tires/used-retread-tires) |
+
+If your size isn't in the table or the list above, type it on the [quote form](/quote). We list the sizes US buyers ask for most and source many more.
+
+## Trailer tires: what each trailer type usually runs
+Trailer tires are free-rolling, so they don't need the deep lugs of a drive tire. They need a rib tread that resists **scrub** — the sideways drag tandem axles put on tires in tight turns — and a sidewall that shrugs off curbing at docks and fuel islands.
+
+- **Dry vans and reefers** mostly run 295/75R22.5 or 11R22.5 duals with a trailer rib tread. A reefer carries the weight of its refrigeration unit and often runs long, steady routes, so match the load range to your real axle weights rather than to the lightest tire that fits. Many fleets put retreads on trailer axles, where the rules and the wear pattern suit them.
+- **Flatbeds and step-decks** use the same 22.5-inch sizes, or the low-profile 275/70R22.5 when deck height matters.
+- **Tankers and bulk trailers** often use wide-base singles such as 385/65R22.5 or 445/50R22.5 in place of duals — see [wide-base single vs dual tires](/guides/wide-base-single-vs-dual-truck-tires) before you switch.
+- **Lowboys, equipment and gooseneck trailers** lean on 17.5-inch sizes like 235/75R17.5 and 215/75R17.5, which keep the deck low. Read the [235/75R17.5 trailer tire guide](/guides/235-75r17-5-trailer-tires-guide) for load ranges.
+
+More trailer fitments are on the [trailers equipment page](/equipment/trailers). Whatever the trailer, keep every tire on an axle the same size and, in duals, matched for diameter — mismatched tires fight each other and wear out fast.
+
+## Searching "commercial tires near me"? How buying from us works
+We're not a local tire shop with a service bay. We're an exporter that ships commercial tires to businesses anywhere in the United States, which is why fleets, tire dealers, equipment dealers, contractors and farms buy from us in volume:
+
+- **You send sizes and quantities** — a single pallet is the minimum (${PROMISES.palletTires}), and one order can mix truck, trailer, OTR, forklift and farm tires.
+- **We quote within ${PROMISES.replyHours}**, with brand and model options and freight to where you want the tires.
+- **Delivery** goes to a US seaport, a rail ramp or your own door — yard, shop or job site. Each shipment comes with a commercial invoice, packing list and bill of lading for your customs broker. See [shipping to the USA](/shipping) and [how to order](/how-to-order).
+- **Your local shop mounts them.** Most buyers already work with a mounting and service partner — buying the tires in bulk and paying only for the labor locally is the point.
+
+If you need one tire today after a roadside blowout, a local service truck is the right call. If you're stocking a fleet, a shop or a dealership, start with a quote. Buyers in a particular state can see local gateways, seaports and rail hubs on our [tires by state](/usa) pages.
+
+## What to put on your quote request
+- **Size exactly as on the sidewall** — for example 295/75R22.5, not "22.5 tires".
+- **Position** — steer, drive, trailer or all-position (OTR: the tread code such as L3 or E3).
+- **Load range** — G, H, J or L; see [11R22.5 load range G vs H](/guides/11r22-5-load-range-g-vs-h) if you're unsure.
+- **Condition** — new, used casings or retreads, and the minimum tread depth you accept for used tires.
+- **Quantity per size** and your **delivery state or ZIP**.
+- **Brand preferences**, if any. Brand names are trademarks of their owners; Eastern Tires is an independent supplier and is not affiliated with any tire maker.
+
+## Filling a pallet or container
+A pallet suits a dealer or a small fleet testing a size. A 20 ft or 40 ft container suits a full fleet change or a dealer restocking several lines, and it can mix sizes, positions and tire types. Our [container buying checklist](/guides/buying-tires-by-the-container-checklist) walks through planning a mixed load, and the [tire size guide](/size-guide) covers how to read every size on this page.`;
+
+const TIRES_HUB_QA: [string, string][] = [
+  ["What are commercial tires?", "Tires made for business vehicles and machines — semi trucks, trailers, box trucks, buses, loaders, forklifts and tractors. They carry heavier load ranges than passenger or light-truck tires, fit commercial rims and are usually built so the casing can be retreaded."],
+  ["Do you sell commercial tires near me?", `We deliver to businesses in all 50 states and Washington, DC — to a US seaport, a rail ramp or your door. We're an exporter, not a walk-in shop, so orders start at ${PROMISES.minOrder} and your local shop mounts the tires.`],
+  ["Which tires do dry van and reefer trailers use?", "Most run 295/75R22.5 or 11R22.5 duals with a trailer rib tread; some fleets use wide-base singles such as 445/50R22.5. Match the load range to your axle weights and keep each axle on one size."],
+  ["Can I mix truck, trailer and forklift tires in one order?", "Yes. One pallet is the minimum, and a pallet or a 20 ft or 40 ft container can mix sizes and tire types — truck, trailer, OTR, forklift and farm."],
+  ["Do you list prices for commercial tires?", `No. Prices depend on size, brand, quantity and delivery point, so every order is quoted. Send your sizes and quantities and we reply within ${PROMISES.replyHours}.`],
+];
+
 export function tiresAll(): P {
   return {
-    path: "/tires", title: "Wholesale Tires — Truck, Trailer, OTR, Forklift & Farm",
-    description: "Browse wholesale truck, trailer, OTR, forklift, tractor, used and retread tires for US buyers. Add sizes to your quote list for prices within one business day.",
-    jsonLd: [listLd("All tires", TIRES), crumbLd([["/tires", "Tires"]])], scriptData: { tires: quoteData() },
-    body: listBody(TIRES, "", "All tires", "Truck, trailer, OTR, forklift, farm, used and retread tires — shipped from Thailand to US buyers by the pallet or container."),
+    path: "/tires", title: "Commercial Truck & Trailer Tires — Wholesale to All 50 States", rawTitle: true,
+    description: "Commercial truck and trailer tires wholesale for US fleets and dealers: steer, drive, trailer, OTR, forklift and farm sizes by the pallet or container.",
+    jsonLd: [listLd("Commercial truck & trailer tires", TIRES), faqLd(TIRES_HUB_QA), crumbLd([["/tires", "Tires"]])], scriptData: { tires: quoteData() },
+    body: listBody(TIRES, "", "Commercial truck & trailer tires, wholesale", "Commercial tires for US businesses — truck, trailer, OTR, forklift, farm, used and retread — shipped from Thailand by the pallet or container and delivered to your port, rail ramp or door in all 50 states.",
+      `<div class="prose cat-body" data-reveal>${md(TIRES_HUB_MD)}<h2>Questions</h2>${faqHtml(TIRES_HUB_QA)}</div>`),
   };
 }
 // Size-first hub for /tires/truck-tires: one row per size, links to every steer/drive/trailer/used/retread page we list.

@@ -137,7 +137,7 @@ export function cityPage(stateSlug: string, slug: string): Page | null {
 ${c.focus.map((k) => `### ${CAT_BY.get(k)!.name}
 ${SIZES[k]} · [${k === "truck-tires" ? "all wholesale semi truck tire sizes" : "all sizes"}](/tires/${k})`).join("\n\n")}
 
-Need a size that isn't listed? Type it on the [quote form](/quote) — we quote most truck, OTR, forklift and farm sizes. Not sure of your size? Use the [tire size guide](/size-guide).`)}</div>
+Need a size that isn't listed? Browse all [commercial truck & trailer tires](/tires) or type it on the [quote form](/quote) — we quote most truck, OTR, forklift and farm sizes. Not sure of your size? Use the [tire size guide](/size-guide).`)}</div>
 <div class="prose" data-reveal>${md(`## Getting tires to ${c.name}
 - **Usual gateway:** ${list(gws)}
 - **Local routes:** ${c.roads}
@@ -228,7 +228,7 @@ ${cities.filter((c) => railLine(s.code, c)).map((c) => `- **${c}:** ${railLine(s
 ## Local conditions
 ${s.local}`)}</div>
 </div></section>
-<section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">Popular sizes for ${esc(s.name)}</h2><a class="link" href="/tires">All tires →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
+<section class="sec sec-paper"><div class="wrap"><div class="sec-h row"><h2 class="h2">Popular sizes for ${esc(s.name)}</h2><a class="link" href="/tires">All commercial truck &amp; trailer tires →</a></div><div class="grid" data-stagger>${pick.map((t) => card(t)).join("")}</div></div></section>
 <section class="sec"><div class="wrap split top">
 <div data-reveal><h2 class="h3">Where we deliver in ${esc(s.name)}</h2><p>Door delivery is quoted to any address that can take a pallet or a container, including:</p><div class="mchips">${cities.map((c) => cityChip(s, c)).join("")}</div>
 ${near.length ? `<h2 class="h3" style="margin-top:34px">Other ${esc(s.region)} states</h2><div class="mchips">${near.map((x) => `<a href="${statePath(x)}">${esc(x.name)}</a>`).join("")}</div>` : ""}
